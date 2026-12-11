@@ -1,6 +1,6 @@
 /* المحتوى للطلبة اللي معاهم حساب بس: لو الطالب مش داخل، يروح لصفحة الدخول */
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbwrDLTFy0deh4snVKeRDPE_OxnQXBFlFtn2tSohZdJDtpmgSCFcQhu95cbMmQ0s3JiU/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbyiXBftwX0YpaCnIqAvH6v6P6SgPQOaG7TayophHD5wn1seVtMHCcucSHRJAbMEeSCF5Q/exec';
   var LOGIN = '/portal/?back=' + encodeURIComponent(location.pathname);
   var tok = null; try { tok = localStorage.getItem('eg_token'); } catch (e) {}
   if (!tok) { location.replace(LOGIN); return; }
