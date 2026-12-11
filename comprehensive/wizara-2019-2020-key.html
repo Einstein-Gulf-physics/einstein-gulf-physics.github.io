@@ -15,7 +15,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px
 .msg{color:var(--bad);min-height:1.4em}
 .pg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .small{color:var(--muted);font-size:.93rem}[hidden]{display:none!important}
-</style></head>
+</style><script src="/portal/nocode.js" data-c="8264"></script>
+</head>
 <body>
 <header class="top"><div class="in"><div class="brand">منصة أينشتاين الخليج في الفيزياء</div><div class="sub"><b>امتحان الوزارة 2019-2020</b> · نموذج الإجابة · الصف 12 متقدم · بريدج</div></div></header><div class="band"></div>
 <main class="wrap">
@@ -43,5 +44,4 @@ $('go').onclick=()=>{const c=$('cd').value.replace(/[\u0660-\u0669]/g,d=>d.charC
 $('cd').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 $('dl').onclick=()=>{const blob=new Blob([b64(pdf)],{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=NAME;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)};
 })();
-</script><script src="/portal/nocode.js" data-c="8264"></script>
-</body></html>
+</script></body></html>

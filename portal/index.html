@@ -177,7 +177,10 @@ function doLogin(e){
   api({action:'login',phone:$('lPhone').value,password:$('lPass').value}).then(function(r){
     busy(f,false);
     if (!r.ok) return show(r.msg,false);
-    store('eg_token', r.token); home(r.student);
+    store('eg_token', r.token);
+    var bk = (location.search.match(/[?&]back=([^&]+)/) || [])[1];
+    if (bk) { bk = decodeURIComponent(bk); if (/^\/[^\/]/.test(bk)) { location.href = bk; return; } }
+    home(r.student);
   });
 }
 
