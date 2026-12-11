@@ -90,9 +90,9 @@ function message(s){
   var lines=['السلام عليكم ورحمة الله،','معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.','',
     'تقرير الطالب/ة: '+s.name+' ('+s.track+')',''];
   var done=s.items.filter(function(i){return i.done});
-  if(done.length){ lines.push('الدرجات:'); done.forEach(function(i){ lines.push('• '+i.title+': '+i.score+' من '+i.total+(i.late?' (اتسلّم متأخر '+dayWord(i.late)+')':'')); }); lines.push(''); }
+  if(done.length){ lines.push('الدرجات:'); done.forEach(function(i){ lines.push('• '+i.title+': '+i.score+' من '+i.total+(i.late?' (تم التسليم متأخرًا '+dayWord(i.late)+')':'')); }); lines.push(''); }
   var miss=s.warnings.filter(function(x){return !x.done});
-  if(miss.length){ lines.push('⚠️ واجبات لم تُسلَّم:'); miss.forEach(function(x){ lines.push('• '+x.title+' (متأخر '+dayWord(x.days)+')'); }); lines.push(''); }
+  if(miss.length){ lines.push('⚠️ واجبات لم يتم تسليمها:'); miss.forEach(function(x){ lines.push('• '+x.title+' (متأخر '+dayWord(x.days)+')'); }); lines.push(''); }
   if(!done.length && !miss.length) lines.push('لا توجد درجات أو إنذارات حتى الآن.','');
   lines.push('شاكرين متابعتكم.');
   return lines.join('\n');
@@ -108,18 +108,18 @@ function draw(){
   var wc=ALL.filter(function(s){return s.warnings.some(function(x){return !x.done})}).length;
   var pc=ALL.filter(function(s){return s.status==='بانتظار الموافقة'}).length;
   $('sum').innerHTML='<span>الطلبة: '+ALL.length+'</span><span>عندهم إنذارات: '+wc+'</span><span>بانتظار الموافقة: '+pc+'</span>';
-  if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6783">مافيش طلبة هنا</div>'; return; }
+  if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6783">لا يوجد طلبة هنا</div>'; return; }
   $('list').innerHTML=L.map(function(s){
     var cls=s.status==='موافق'?'p-ok':(s.status==='موقوف'?'p-stop':'p-wait');
     var miss=s.warnings.filter(function(x){return !x.done});
     var rows=s.items.map(function(i){
-      var v=i.done?esc(i.score)+' / '+esc(i.total):(i.late?'<span style="color:#c0392b">متأخر '+dayWord(i.late)+'</span>':'—');
+      var v=i.done?esc(i.score)+' / '+esc(i.total):(i.late?'<span style="color:#c0392b">لم يتم التسليم · متأخر '+dayWord(i.late)+'</span>':'—');
       return '<tr><td>'+esc(i.title)+'</td><td>'+v+'</td></tr>';
     }).join('');
     var fa=waLink(s.father,s), mo=waLink(s.mother,s);
     return '<div class="card st"><div class="top"><div><div class="n">'+esc(s.name)+'</div><div class="k">'+esc(s.track)+' · '+esc(s.phone)+'</div></div>'+
       '<span class="pill '+cls+'">'+esc(s.status)+'</span></div>'+
-      (miss.length?'<div class="w">⚠️ '+miss.length+' واجب ناقص: '+miss.map(function(x){return esc(x.title)+' ('+dayWord(x.days)+')'}).join('، ')+'</div>':'')+
+      (miss.length?'<div class="w">⚠️ '+miss.length+' واجب لم يتم تسليمه: '+miss.map(function(x){return esc(x.title)+' ('+dayWord(x.days)+')'}).join('، ')+'</div>':'')+
       (rows?'<table>'+rows+'</table>':'')+
       '<div class="wa"><a href="'+esc(fa)+'" target="_blank" rel="noopener" class="'+(fa?'':'off')+'">واتساب الأب</a>'+
       '<a href="'+esc(mo)+'" target="_blank" rel="noopener" class="'+(mo?'':'off')+'">واتساب الأم</a></div></div>';

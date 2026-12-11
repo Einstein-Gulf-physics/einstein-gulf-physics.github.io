@@ -170,9 +170,12 @@ function doLogin(e){
 var DATA = null, CUR = 'واجب';
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dayWord(n){return n==1?'يوم':(n==2?'يومين':n+' أيام')}
+function dmy(d){var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+'-'+(+m[2])+'-'+m[1]:''}
+function dueOf(t){var x=(DATA&&DATA.items||[]).filter(function(i){return i.title===t})[0];return x?dmy(x.due):''}
 function home(s){
   $('authBox').classList.add('hide'); $('homeBox').classList.remove('hide');
   $('hName').textContent = s.name; $('hTrack').textContent = s.trackLabel;
+  $('list').innerHTML = '<div class="empty">جاري التحميل…</div>';
   if (DEMO) return render({items:[],warnings:[]});
   api({action:'home',token:load('eg_token')}).then(function(r){ if (r.ok) render(r); else if (r.code==='auth') logout(); });
 }
@@ -180,17 +183,18 @@ function render(r){
   DATA = r;
   var w = r.warnings||[], ul = $('warnList');
   ul.innerHTML = w.map(function(x){
-    return '<li>'+(x.done?'سلّمت واجب «'+esc(x.title)+'» متأخر '+dayWord(x.days)
-      :'واجب «'+esc(x.title)+'» ناقصك، ومتأخر '+dayWord(x.days))+'</li>';
+    var d=dueOf(x.title);
+    return '<li>'+(x.done?'تم تسليم واجب «'+esc(x.title)+'» متأخرًا '+dayWord(x.days)+(d?' (آخر موعد كان '+d+')':'')
+      :'لم يتم تسليم واجب «'+esc(x.title)+'»'+(d?'، وكان آخر موعد لتسليمه '+d:'')+' (متأخر '+dayWord(x.days)+')')+'</li>';
   }).join('');
   $('warnBox').classList.toggle('hide', !w.length);
   ['واجب','امتحان','مراجعة'].forEach(function(k){
     var all = r.items.filter(function(i){return i.type===k}), left = all.filter(function(i){return !i.done}).length;
     var late = (k==='واجب') ? w.filter(function(x){return !x.done}).length : 0;
-    $('c-'+k).innerHTML = all.length ? (left ? left+' مش متسلّم' : 'كله متسلّم ✅')+(late?' <b>'+late+'</b>':'') : 'لسه مافيش';
+    $('c-'+k).innerHTML = all.length ? (left ? left+' لم يتم تسليمه' : 'تم تسليم الكل ✅')+(late?' <b>'+late+'</b>':'') : 'لا يوجد بعد';
   });
   var g = r.items.filter(function(i){return i.done}).length;
-  $('c-درجاتي').textContent = g ? g+' درجة' : 'لسه مافيش';
+  $('c-درجاتي').textContent = g ? g+' درجة' : 'لا يوجد بعد';
   show_(CUR);
 }
 function pick(b){ CUR = b.getAttribute('data-k'); show_(CUR); }
@@ -198,14 +202,14 @@ function show_(k){
   [].forEach.call(document.querySelectorAll('.tile'), function(t){ t.classList.toggle('on', t.getAttribute('data-k')===k); });
   var items = DATA ? DATA.items : [];
   var list = k==='درجاتي' ? items.filter(function(i){return i.done}) : items.filter(function(i){return i.type===k});
-  if (!list.length) { $('list').innerHTML = '<div class="empty">'+(k==='درجاتي'?'لسه مافيش درجات':'لسه مافيش حاجة هنا')+'</div>'; return; }
+  if (!list.length) { $('list').innerHTML = '<div class="empty">'+(k==='درجاتي'?'لا توجد درجات بعد':'لا يوجد شيء هنا بعد')+'</div>'; return; }
   $('list').innerHTML = list.map(function(i){
-    var b = i.done ? '<span class="badge b-ok">اتسلّم · '+esc(i.score)+' من '+esc(i.total)+'</span>'
-      : (i.late ? '<span class="badge b-late">متأخر '+dayWord(i.late)+'</span>' : '<span class="badge b-wait">مش متسلّم</span>');
-    var late2 = (i.done && i.late) ? ' <span class="badge b-late">اتسلّم متأخر '+dayWord(i.late)+'</span>' : '';
+    var b = i.done ? '<span class="badge b-ok">تم التسليم · '+esc(i.score)+' من '+esc(i.total)+'</span>'
+      : (i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر '+dayWord(i.late)+'</span>' : '<span class="badge b-wait">لم يتم التسليم بعد</span>');
+    var late2 = (i.done && i.late) ? ' <span class="badge b-late">تم التسليم متأخرًا '+dayWord(i.late)+'</span>' : '';
     var btn = (!i.done && i.url && k!=='درجاتي') ? '<a class="open" href="'+esc(i.url)+'">افتح</a>' : '';
     return '<div class="item"><div class="t">'+esc(i.title)+'</div>'+
-      (i.due?'<div class="m">آخر موعد: '+esc(i.due)+'</div>':'')+b+late2+'<br>'+btn+'</div>';
+      (i.due?'<div class="m">آخر موعد للتسليم: '+esc(dmy(i.due))+'</div>':'')+b+late2+'<br>'+btn+'</div>';
   }).join('');
 }
 function logout(){ store('eg_token',null); location.reload(); }
