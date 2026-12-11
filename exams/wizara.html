@@ -151,7 +151,7 @@ const KEY = {"m3": 2823716875, "m4": 1133839984, "m8": 1850392132, "m9": 3017936
 const NUMK = {"m1": [373959, 373859], "m2": [369947, 370039], "m5": [373417, 373361], "m6": [376451, 376345], "m7": [376885, 380901]};
 const CODE = 941434138;
 const SALT = "c69028ddd7be";
-const SHEET = "https://script.google.com/macros/s/AKfycbwBFsTNVFggIouRn-4CEC03PIBEmkcp_sFdsfON97besBRYvymoEonDYd-p8qS4ZwcLqA/exec";
+const SHEET = "https://script.google.com/macros/s/AKfycbzOqiB4x_5uHAjuCDKjAgD3JVcaObJmOClOOpS_wDc_HvgWDqmkdVghk3h5mAQafLWpdw/exec";
 async function sheetTaken(name){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),7000);const r=await fetch(SHEET+'?exam='+encodeURIComponent(TITLE)+'&name='+encodeURIComponent(name),{signal:c.signal});clearTimeout(t);const j=await r.json();return !!j.taken;}catch(e){return null;}}
 function sheetMsg(k){const el=document.getElementById('sheetMsg');if(!el)return;el.textContent={ok:'✔ وصلت نتيجتك إلى الأستاذ رامي عبد الفتاح تلقائيًا. أرسلها على واتساب أيضًا للاحتياط.',dup:'تنبيه: هذا الاسم مسجّل من قبل في هذا الامتحان، ولم تُسجَّل هذه المحاولة.',maybe:'تم إرسال نتيجتك تلقائيًا. أرسلها على واتساب أيضًا للاحتياط.',fail:'لم تصل النتيجة تلقائيًا (لا يوجد إنترنت). أرسلها على واتساب.',wait:'جارٍ إرسال النتيجة تلقائيًا…'}[k]||'';el.style.color=(k==='ok'||k==='maybe')?'#1d7a46':(k==='wait'?'':'#b3261e');el.style.fontWeight='700';}
 function sendSheet(){
