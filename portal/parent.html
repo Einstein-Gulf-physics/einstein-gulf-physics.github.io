@@ -101,9 +101,9 @@ function kidHtml(k){
     return '<div class="item"><div class="t">'+esc(i.title)+'</div>'+(i.due?'<div class="m">آخر موعد للتسليم: '+esc(dmy(i.due))+'</div>':'')+b+'</div>'}).join('')
     :'<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
   return '<div class="kid"><div class="card"><p class="n">'+esc(k.student.name)+'</p><span class="trk">'+esc(k.student.trackLabel)+'</span>'+
-    '<div class="vis"><span>🚪 دخل المنصة: '+k.visits+' مرة</span><span>🕒 آخر دخول: '+esc(k.lastSeen||'لم يدخل بعد')+'</span></div></div>'+
-    ((k.news||[]).length?'<div class="card news"><h3>📢 إعلانات الأستاذ رامي عبد الفتاح</h3>'+k.news.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('')+'</div>':'')+
-    (w?'<div class="card warn"><h3>⚠️ إنذارات</h3><ul>'+w+'</ul></div>':'')+
+    '<div class="vis"><span>دخل المنصة: '+k.visits+' مرة</span><span>آخر دخول: '+esc(k.lastSeen||'لم يدخل بعد')+'</span></div></div>'+
+    ((k.news||[]).length?'<div class="card news"><h3>إعلانات الأستاذ رامي عبد الفتاح</h3>'+k.news.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('')+'</div>':'')+
+    (w?'<div class="card warn"><h3>إنذارات</h3><ul>'+w+'</ul></div>':'')+
     '<div class="card"><h2>الدرجات والواجبات</h2>'+list+'</div></div>';
 }
 function load(){

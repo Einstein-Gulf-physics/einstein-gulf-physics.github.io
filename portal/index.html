@@ -134,8 +134,8 @@ input[type=tel]{direction:ltr;text-align:right}
       <button class="btn" type="submit">سجّل</button>
     </form>
     <div id="msg" class="msg"></div>
-    <button class="sup" type="button" onclick="openSup()">🛟 مش عارف تسجّل أو تدخل؟ كلّم الدعم</button>
-    <a class="plink" href="parent.html">👨‍👩‍👦 ولي أمر؟ ادخل من هنا</a>
+    <button class="sup" type="button" onclick="openSup()">مش عارف تسجّل أو تدخل؟ كلّم الدعم</button>
+    <a class="plink" href="parent.html">‍‍ولي أمر؟ ادخل من هنا</a>
   </section>
 
   <!-- صفحة الطالب -->
@@ -144,10 +144,10 @@ input[type=tel]{direction:ltr;text-align:right}
     <span id="hTrack" class="trk"></span>
     <div id="wkBox" class="wk hide"></div>
     <div id="newsBox" class="news hide"></div>
-    <div id="warnBox" class="warn hide"><h3>⚠️ إنذارات</h3><ul id="warnList"></ul></div>
-    <div class="term"><button class="th" onclick="tg(this)">📷 اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
+    <div id="warnBox" class="warn hide"><h3>إنذارات</h3><ul id="warnList"></ul></div>
+    <div class="term"><button class="th" onclick="tg(this)">اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
       <div id="askForm">
-        <label class="upl pick">📷 صوّر السؤال اللي مش فاهمه<input id="askFile" type="file" accept="image/*" onchange="askPick(this)"></label>
+        <label class="upl pick">صوّر السؤال اللي مش فاهمه<input id="askFile" type="file" accept="image/*" onchange="askPick(this)"></label>
         <img id="askPrev" class="hide" alt="">
         <textarea id="askNote" maxlength="500" placeholder="اكتب رقم السؤال، وإيه بالظبط اللي مش فاهمه"></textarea>
         <button class="btn" id="askBtn" onclick="askSend()">ابعت السؤال للأستاذ</button>
@@ -178,7 +178,7 @@ input[type=tel]{direction:ltr;text-align:right}
 </div></div>
 <div id="supM" class="mod hide" onclick="if(event.target===this)closeSup()"><div class="bx">
   <button class="cl" onclick="closeSup()" aria-label="إغلاق">✕</button>
-  <h3>🛟 الدعم · الأستاذ رامي عبد الفتاح</h3>
+  <h3>الدعم · الأستاذ رامي عبد الفتاح</h3>
   <label>اسمك</label><input id="sName" autocomplete="name">
   <label>رقم موبايلك</label><input id="sPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
   <label>المشكلة</label>
@@ -267,7 +267,7 @@ function tg(b){ b.classList.toggle('on'); b.nextElementSibling.classList.toggle(
 function renderWk(track){
   var w = (window.WEEKLY && WEEKLY[track]) || null, b = $('wkBox');
   if (!w || !(w.items||[]).length) { b.classList.add('hide'); return; }
-  b.innerHTML = '<h3>📌 المطلوب مذاكرته هذا الأسبوع</h3>'+(w.week?'<small>'+esc(w.week)+'</small>':'')+
+  b.innerHTML = '<h3>المطلوب مذاكرته هذا الأسبوع</h3>'+(w.week?'<small>'+esc(w.week)+'</small>':'')+
     '<ol>'+w.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>';
   b.classList.remove('hide');
 }
@@ -284,7 +284,7 @@ function render(r){
   DATA = r;
   renderAsk(r.questions);
   var nw = r.news||[];
-  $('newsBox').innerHTML = '<h3>📢 إعلانات الأستاذ رامي عبد الفتاح</h3>'+nw.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('');
+  $('newsBox').innerHTML = '<h3>إعلانات الأستاذ رامي عبد الفتاح</h3>'+nw.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('');
   $('newsBox').classList.toggle('hide', !nw.length);
   var has = (r.items||[]).length > 0;
   $('t2soon').classList.toggle('hide', has); $('t2box').classList.toggle('hide', !has);
@@ -298,7 +298,7 @@ function render(r){
   ['واجب','امتحان','مراجعة'].forEach(function(k){
     var all = r.items.filter(function(i){return i.type===k}), left = all.filter(function(i){return !i.done}).length;
     var late = (k==='واجب') ? w.filter(function(x){return !x.done}).length : 0;
-    $('c-'+k).innerHTML = all.length ? (left ? left+' لم يتم تسليمه' : 'تم تسليم الكل ✅')+(late?' <b>'+late+'</b>':'') : 'لا يوجد بعد';
+    $('c-'+k).innerHTML = all.length ? (left ? left+' لم يتم تسليمه' : 'تم تسليم الكل ')+(late?' <b>'+late+'</b>':'') : 'لا يوجد بعد';
   });
   var g = r.items.filter(function(i){return i.done}).length;
   $('c-درجاتي').textContent = g ? g+' درجة' : 'لا يوجد بعد';
@@ -346,7 +346,7 @@ function picHtml(i){
   return '<div class="qs">'+i.questions.map(function(q){
     var st = q.grade!=='' ? '<span class="badge b-ok">'+esc(q.grade)+' من 10</span>'
       : (q.up ? '<span class="badge b-wait">تم الرفع · بانتظار التصحيح</span>' : '<span class="badge b-late">لم ترفع الحل بعد</span>');
-    var up = (q.grade==='' && !VIEWDATA) ? '<label class="upl">📷 '+(q.up?'غيّر الصورة':'ارفع صورة الحل')+
+    var up = (q.grade==='' && !VIEWDATA) ? '<label class="upl">'+(q.up?'غيّر الصورة':'ارفع صورة الحل')+
       '<input type="file" accept="image/*" onchange="upPic(this,\''+esc(i.id)+'\','+q.q+')"></label>' : '';
     return '<div class="qrow"><b>السؤال '+q.q+'</b> '+st+up+'</div>';
   }).join('')+'</div>';
@@ -362,10 +362,10 @@ function upPic(inp,id,q){
     var data=c.toDataURL('image/jpeg',0.75).split(',')[1];
     api({action:'upload',token:load('eg_token'),id:id,q:q,data:data}).then(function(r){
       alert(r.msg||'حصل خطأ'); if(r.ok) home({name:$('hName').textContent,trackLabel:$('hTrack').textContent});
-      else lab.firstChild.textContent='📷 ارفع صورة الحل ';
+      else lab.firstChild.textContent='ارفع صورة الحل ';
     });
   };
-  img.onerror=function(){ alert('الملف ده مش صورة'); lab.firstChild.textContent='📷 ارفع صورة الحل '; };
+  img.onerror=function(){ alert('الملف ده مش صورة'); lab.firstChild.textContent='ارفع صورة الحل '; };
   img.src=url;
 }
 function show_(k){
@@ -392,7 +392,7 @@ if (VIEWDATA) {
   $('authBox').classList.add('hide'); $('homeBox').classList.remove('hide');
   $('hName').textContent = VIEWDATA.student.name; $('hTrack').textContent = VIEWDATA.student.trackLabel;
   var vb = document.createElement('div'); vb.className = 'viewbar';
-  vb.innerHTML = '👁 دي صفحة الطالب زي ما هو شايفها بالظبط · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
+  vb.innerHTML = 'دي صفحة الطالب زي ما هو شايفها بالظبط · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
   document.body.insertBefore(vb, document.body.firstChild);
   document.querySelector('.out').classList.add('hide');
   $('askForm').classList.add('hide');
@@ -411,7 +411,7 @@ function demoApi(b){
     else if (String(b.password).length<6) r={ok:false,msg:'الباسورد لازم يكون 6 حروف أو أرقام على الأقل'};
     else if (b.password!==b.password2) r={ok:false,msg:'الباسورد مش متطابق في المرتين'};
     else { window._demo={name:b.name.trim(),trackLabel:T[b.track]};
-      r={ok:true,msg:'تم التسجيل ✅ حسابك بانتظار موافقة الأستاذ رامي عبد الفتاح (في التجربة: ادخل على طول)'}; }
+      r={ok:true,msg:'تم التسجيل حسابك بانتظار موافقة الأستاذ رامي عبد الفتاح (في التجربة: ادخل على طول)'}; }
   } else if (b.action==='login'){
     r={ok:true,token:'',student:window._demo||{name:'طالب تجربة',trackLabel:'12 متقدم بريدج'}};
   } else r={ok:false};
