@@ -54,6 +54,12 @@ input[type=tel]{direction:ltr;text-align:right}
 .open{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:10px}
 .empty{color:var(--dim);text-align:center;padding:18px 0;font-weight:600}
 .viewbar{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;font-size:15px;padding:10px}.viewbar a{color:#0e2a5c}
+.term{border:1.5px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
+.th{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border:0;font:800 18px "Cairo";padding:13px 16px;cursor:pointer}
+.th span{color:var(--gold);transition:transform .2s}.th.on span{transform:rotate(180deg)}
+.tb{padding:12px 14px}
+.soon{text-align:center;color:var(--dim);font-weight:800;font-size:17px;padding:16px 0}
+.sec h4{margin:12px 0 8px;font-size:16px;color:var(--navy);border-inline-start:4px solid var(--gold);padding-inline-start:8px}
 </style>
 </head>
 <body>
@@ -113,6 +119,10 @@ input[type=tel]{direction:ltr;text-align:right}
     <p class="hello">أهلاً <span id="hName"></span></p>
     <span id="hTrack" class="trk"></span>
     <div id="warnBox" class="warn hide"><h3>⚠️ إنذارات</h3><ul id="warnList"></ul></div>
+    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الأول<span>▾</span></button><div class="tb hide" id="t1"></div></div>
+    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb hide" id="t2">
+    <div id="t2soon" class="soon">قريبًا إن شاء الله</div>
+    <div id="t2box" class="hide">
     <div class="grid">
       <button class="tile" data-k="واجب" onclick="pick(this)">الواجبات<small id="c-واجب"></small></button>
       <button class="tile" data-k="امتحان" onclick="pick(this)">الامتحانات<small id="c-امتحان"></small></button>
@@ -120,10 +130,13 @@ input[type=tel]{direction:ltr;text-align:right}
       <button class="tile" data-k="درجاتي" onclick="pick(this)">درجاتي<small id="c-درجاتي"></small></button>
     </div>
     <div id="list" class="list"></div>
+    </div></div></div>
+    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div></div></div>
     <button class="out" onclick="logout()">تسجيل الخروج</button>
   </section>
 </main>
 
+<script src="term1.js"></script>
 <script>
 /* رابط نظام الحسابات (Google Apps Script) — لو فاضي الصفحة بتشتغل تجربة */
 var API = 'https://script.google.com/macros/s/AKfycbwrDLTFy0deh4snVKeRDPE_OxnQXBFlFtn2tSohZdJDtpmgSCFcQhu95cbMmQ0s3JiU/exec';
@@ -176,12 +189,23 @@ function dueOf(t){var x=(DATA&&DATA.items||[]).filter(function(i){return i.title
 function home(s){
   $('authBox').classList.add('hide'); $('homeBox').classList.remove('hide');
   $('hName').textContent = s.name; $('hTrack').textContent = s.trackLabel;
-  $('list').innerHTML = '<div class="empty">جاري التحميل…</div>';
+  renderT1(s.track || ({'12 متقدم بريدج':'b12','12 متقدم إنسباير':'i12','11 متقدم بريدج':'b11','11 متقدم إنسباير':'i11'})[s.trackLabel] || '');
   if (DEMO) return render({items:[],warnings:[]});
   api({action:'home',token:load('eg_token')}).then(function(r){ if (r.ok) render(r); else if (r.code==='auth') logout(); });
 }
+function tg(b){ b.classList.toggle('on'); b.nextElementSibling.classList.toggle('hide'); }
+function renderT1(track){
+  var secs = (window.TERM1 && TERM1[track]) || [];
+  $('t1').innerHTML = secs.length ? secs.map(function(sc){
+    return '<div class="sec"><h4>'+esc(sc.t)+'</h4>'+sc.items.map(function(i){
+      return '<div class="item"><div class="t">'+esc(i.nm)+'</div><div class="m">'+esc(i.meta)+'</div><a class="open" href="../'+esc(i.href)+'">'+esc(i.btn||'افتح')+'</a></div>';
+    }).join('')+'</div>';
+  }).join('') : '<div class="soon">لا يوجد محتوى لصفك في الفصل الأول</div>';
+}
 function render(r){
   DATA = r;
+  var has = (r.items||[]).length > 0;
+  $('t2soon').classList.toggle('hide', has); $('t2box').classList.toggle('hide', !has);
   var w = r.warnings||[], ul = $('warnList');
   ul.innerHTML = w.map(function(x){
     var d=dueOf(x.title);
@@ -225,6 +249,7 @@ if (VIEWDATA) {
   vb.innerHTML = '👁 دي صفحة الطالب زي ما هو شايفها بالظبط · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
   document.body.insertBefore(vb, document.body.firstChild);
   document.querySelector('.out').classList.add('hide');
+  renderT1(({'12 متقدم بريدج':'b12','12 متقدم إنسباير':'i12','11 متقدم بريدج':'b11','11 متقدم إنسباير':'i11'})[VIEWDATA.student.trackLabel] || '');
   render(VIEWDATA);
 } else if (tok) api({action:'me',token:tok}).then(function(r){ if (r.ok) home(r.student); else store('eg_token',null); });
 

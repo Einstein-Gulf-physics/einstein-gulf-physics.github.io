@@ -323,7 +323,7 @@ $('startBtn').addEventListener('click',async()=>{
   const name=clean($('studentName').value), code=$('entryCode').value.trim();
   const m=$('startMsg');
   if(!name){m.textContent='اكتب اسمك أولًا.';$('studentName').focus();return;}
-  if(h('code:'+code)!==CODE){m.textContent='كود الدخول غير صحيح. اطلب الكود من الأستاذ رامي عبد الفتاح.';$('entryCode').focus();return;}
+  
   const sb=$('startBtn');sb.disabled=true;m.textContent='جارٍ التحقق…';const tk=await sheetTaken(name);sb.disabled=false;m.textContent='';
   if(tk){m.textContent='هذا الاسم أدّى هذا الامتحان من قبل، ولا يمكن الدخول مرة ثانية. راجع الأستاذ رامي عبد الفتاح.';return;}
   const order=shuffle(Q.map((_,i)=>i));
@@ -351,5 +351,6 @@ var st=document.createElement('style');st.textContent='.egfold{font:inherit;font
 fold();new MutationObserver(fold).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script src="/portal/nocode.js"></script>
 </body>
 </html>

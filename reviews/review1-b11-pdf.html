@@ -43,4 +43,5 @@ $('go').onclick=()=>{const c=$('cd').value.replace(/[\u0660-\u0669]/g,d=>d.charC
 $('cd').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 $('dl').onclick=()=>{const blob=new Blob([b64(pdf)],{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=NAME;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)};
 })();
-</script></body></html>
+</script><script src="/portal/nocode.js" data-c="2511"></script>
+</body></html>
