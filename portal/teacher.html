@@ -5,6 +5,11 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="teacher.webmanifest">
+<meta name="theme-color" content="#0e2a5c">
+<link rel="apple-touch-icon" href="icon-teacher-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>صفحة الأستاذ · منصة أينشتاين الخليج</title>
 <style>
 :root{--navy:#0e2a5c;--gold:#f6b21a;--paper:#f5f7fc;--ink:#0f1d3a;--dim:#5a6783;--line:#dde3f0;--ok:#1f8a4c;--bad:#c0392b;--wa:#1fa855}
@@ -109,12 +114,14 @@ function go(){
     body:JSON.stringify({action:'teacher',password:$('pw').value})})
   .then(function(r){return r.json()})
   .then(function(r){
-    if(!r.ok){ $('msg').textContent=r.msg; return; }
+    if(!r.ok){ try{localStorage.removeItem('eg_tpw')}catch(e){} $('lock').classList.remove('hide'); $('msg').textContent=r.msg; return; }
+    try{localStorage.setItem('eg_tpw',$('pw').value)}catch(e){}
     ALL=r.students; QS=r.questions||[]; NEWS=r.news||[]; drawQ(); drawAnn(); drawStats(); $('lock').classList.add('hide'); $('box').classList.remove('hide'); draw();
   })
   .catch(function(){ $('msg').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'; });
 }
 $('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+(function(){ var p=null; try{p=localStorage.getItem('eg_tpw')}catch(e){} if(p){ $('pw').value=p; $('lock').classList.add('hide'); go(); } })();
 
 function message(s){
   var lines=['السلام عليكم ورحمة الله،','معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.','',
