@@ -7,8 +7,8 @@
 <title>واجب أسطح تساوي الجهد</title>
 <style>
 :root{
-  --bg:#eef2f7; --paper:#ffffff; --ink:#13294b; --muted:#55627a; --line:#d3dbe6;
-  --navy:#13294b; --accent:#1f5fae; --accent-soft:#e3edf9; --warn:#c2410c; --bad:#b3261e;
+  --bg:#eff3ef; --paper:#ffffff; --ink:#16352a; --muted:#56655c; --line:#d4e0d8;
+  --navy:#16352a; --accent:#8a6a2a; --accent-soft:#e8efe9; --warn:#c2410c; --bad:#b3261e;
   --font:"Arimo","Tajawal","Segoe UI",Tahoma,sans-serif;
   color-scheme:light;
 }
@@ -69,7 +69,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-off
 .rqt{line-height:1.8}
 .rmine{color:var(--muted)}
 .rok{font-weight:700;color:#1d7a46}
-.rst{background:#f4f7fb;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.rst{background:#f3f7f4;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .eq{direction:ltr;text-align:left;font-family:"Cambria Math","Times New Roman","DejaVu Serif",serif;font-size:.98rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:1px 0}
 .eqi{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:"Cambria Math","Times New Roman","DejaVu Serif",serif}
 .st{line-height:1.8}
@@ -78,8 +78,8 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-off
 .rp{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
 .mk{font-weight:700}
 .timer .num span{font-size:1.02rem}
-.btn.pdf{background:#14284b;width:100%}
-.pdfbox{display:flex;flex-direction:column;gap:8px;border:1.5px solid #14284b;border-radius:10px;padding:12px;margin-top:6px}
+.btn.pdf{background:#1b4535;width:100%}
+.pdfbox{display:flex;flex-direction:column;gap:8px;border:1.5px solid #1b4535;border-radius:10px;padding:12px;margin-top:6px}
 @media print{body.printrev .wm,body.printrev #startCard,body.printrev #examArea,body.printrev #endArea>.card:not(.rev){display:none!important}
 body.printrev .rq{break-inside:avoid}body.printrev{background:#fff}}
 .wm{position:absolute;inset:-40%;pointer-events:none;z-index:2;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:34px 46px;transform:rotate(-24deg);opacity:.11;color:var(--navy);font-weight:700;font-size:1.05rem;white-space:nowrap;overflow:hidden}
@@ -94,6 +94,7 @@ body.printrev .rq{break-inside:avoid}body.printrev{background:#fff}}
 noscript p{direction:rtl;text-align:center;padding:16px;font-size:18px;color:#b3261e}
 .low60{background:#fdecea;color:#b3261e;border:2px solid #b3261e;border-radius:10px;padding:12px;font-weight:800;text-align:center;font-size:1.1rem}</style>
 <script src="/portal/nocode.js"></script>
+<style>.band{background:#d4ab5a!important}</style>
 </head>
 <body>
 <noscript><p>افتح هذا الملف في متصفح Chrome أو Safari حتى يظهر الامتحان.</p></noscript>
@@ -610,7 +611,7 @@ window.LOW60 = true;
   steps.style.gridTemplateColumns = `repeat(${Q.length},minmax(0,1fr))`;
   steps.innerHTML = Q.map((_, i) => `<i class="${i < k ? "done" : i === k ? "now" : ""}"></i>`).join("");
   const card = $("qCard");
-  let html = `<div class="qhead"><div class="qtext"></div>\n    <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="none" stroke="#d3dbe6" stroke-width="6"/><circle id="ring" cx="38" cy="38" r="33" fill="none" stroke="#1f5fae" stroke-width="6" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="0"/></svg><div class="num"><span id="secs">${fmtLeft(gsec(gi))}</span><small>دقيقة</small></div></div></div>`;
+  let html = `<div class="qhead"><div class="qtext"></div>\n    <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="none" stroke="#d4e0d8" stroke-width="6"/><circle id="ring" cx="38" cy="38" r="33" fill="none" stroke="#8a6a2a" stroke-width="6" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="0"/></svg><div class="num"><span id="secs">${fmtLeft(gsec(gi))}</span><small>دقيقة</small></div></div></div>`;
   if (g.fig) html += `<div class="fig">${g.fig}</div>`;
   html += `<div class="marks">الدرجة: ${GP(g)}</div>`;
   g.parts.forEach((p, pi) => {
@@ -675,7 +676,7 @@ window.LOW60 = true;
    if (s) s.textContent = fmtLeft(left);
    if (ring) {
     ring.setAttribute("stroke-dashoffset", (207.35 * (1 - left / T)).toFixed(2));
-    ring.setAttribute("stroke", left <= 15 ? "#b3261e" : left <= 45 ? "#c2410c" : "#1f5fae");
+    ring.setAttribute("stroke", left <= 15 ? "#b3261e" : left <= 45 ? "#c2410c" : "#8a6a2a");
    }
    if (t) t.classList.toggle("low", left <= 15);
    if (left <= 0) next();
@@ -792,7 +793,7 @@ window.LOW60 = true;
   });
  }
  var st = document.createElement("style");
- st.textContent = ".egfold{font:inherit;font-weight:700;font-size:.92rem;background:none;border:1.5px solid #c9d3e6;color:#1f5fae;border-radius:8px;padding:8px 14px;margin:2px 0 6px;cursor:pointer;align-self:flex-start}";
+ st.textContent = ".egfold{font:inherit;font-weight:700;font-size:.92rem;background:none;border:1.5px solid #cfdcd3;color:#8a6a2a;border-radius:8px;padding:8px 14px;margin:2px 0 6px;cursor:pointer;align-self:flex-start}";
  document.head.appendChild(st);
  fold();
  new MutationObserver(fold).observe(document.body, {

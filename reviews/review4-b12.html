@@ -7,8 +7,8 @@
 <title>مراجعة الأسئلة الإلكترونية (4) · قانون كولوم والتدفق الكهربائي وقانون جاوس وتطبيقاته</title>
 <style>
 :root{
-  --bg:#eef2f7; --paper:#ffffff; --ink:#13294b; --muted:#55627a; --line:#d3dbe6;
-  --navy:#13294b; --accent:#1f5fae; --accent-soft:#e3edf9; --warn:#c2410c; --bad:#b3261e;
+  --bg:#eff3ef; --paper:#ffffff; --ink:#16352a; --muted:#56655c; --line:#d4e0d8;
+  --navy:#16352a; --accent:#8a6a2a; --accent-soft:#e8efe9; --warn:#c2410c; --bad:#b3261e;
   --font:"Arimo","Tajawal","Segoe UI",Tahoma,sans-serif;
   color-scheme:light;
 }
@@ -73,12 +73,13 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-off
 .lock{border:2px solid var(--bad);text-align:center;align-items:center}
 .lock h2{color:var(--bad)}
 noscript p{direction:rtl;text-align:center;padding:16px;font-size:18px;color:#b3261e}
-.mhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mbadge{background:#13294b;color:#fff;font-weight:800;padding:3px 14px;border-radius:6px;font-size:1rem}.mtopic{color:#a5781d;font-weight:700;font-size:.98rem}.opt{background:#fffbef;border-color:#eadcb0;border-radius:10px}.opt:has(input:checked){background:#fdf1cf;border-color:#c9a23f}.opt .t{flex:1;text-align:center}.mtab{border-collapse:collapse;margin:8px auto 2px;font-size:.98rem;min-width:280px}.mtab th,.mtab td{border:1.5px solid #333;padding:5px 12px;text-align:center}.mtab tr:first-child th{background:#f6e3a1}.wm{opacity:.08!important;color:#4b5563!important;font-family:"DejaVu Sans Mono",monospace;font-weight:600!important}
-.part{margin:12px 0 4px;font-weight:700;color:#13294b}.pdg{color:#55627a;font-weight:500;font-size:.9rem}.plb{display:inline-block;background:#a5781d;color:#fff;border-radius:5px;padding:0 8px;margin-inline-end:4px}
-.cov{border:2px solid #c9a23f;background:#fffbef;border-radius:10px;padding:10px 12px;margin-bottom:12px;text-align:center}.cov .covn{font-size:1.35rem;font-weight:800;color:#13294b;direction:ltr;margin:4px 0;word-spacing:4px}.cov small{color:#55627a}.pdfb{display:block;text-align:center;margin-top:10px;background:#a5781d!important;color:#fff!important}
+.mhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mbadge{background:#16352a;color:#fff;font-weight:800;padding:3px 14px;border-radius:6px;font-size:1rem}.mtopic{color:#a5781d;font-weight:700;font-size:.98rem}.opt{background:#fffbef;border-color:#eadcb0;border-radius:10px}.opt:has(input:checked){background:#fdf1cf;border-color:#c9a23f}.opt .t{flex:1;text-align:center}.mtab{border-collapse:collapse;margin:8px auto 2px;font-size:.98rem;min-width:280px}.mtab th,.mtab td{border:1.5px solid #333;padding:5px 12px;text-align:center}.mtab tr:first-child th{background:#f6e3a1}.wm{opacity:.08!important;color:#4b5563!important;font-family:"DejaVu Sans Mono",monospace;font-weight:600!important}
+.part{margin:12px 0 4px;font-weight:700;color:#16352a}.pdg{color:#56655c;font-weight:500;font-size:.9rem}.plb{display:inline-block;background:#a5781d;color:#fff;border-radius:5px;padding:0 8px;margin-inline-end:4px}
+.cov{border:2px solid #c9a23f;background:#fffbef;border-radius:10px;padding:10px 12px;margin-bottom:12px;text-align:center}.cov .covn{font-size:1.35rem;font-weight:800;color:#16352a;direction:ltr;margin:4px 0;word-spacing:4px}.cov small{color:#56655c}.pdfb{display:block;text-align:center;margin-top:10px;background:#a5781d!important;color:#fff!important}
 .qtext bdi,.opt .t bdi,.ptx bdi,.rq bdi{white-space:nowrap}
 </style>
 <script src="/portal/nocode.js"></script>
+<style>.band{background:#d4ab5a!important}</style>
 </head>
 <body>
 <noscript><p>افتح هذا الملف في متصفح Chrome أو Safari حتى يظهر الامتحان.</p></noscript>
@@ -757,7 +758,7 @@ noscript p{direction:rtl;text-align:center;padding:16px;font-size:18px;color:#b3
   steps.style.gridTemplateColumns = `repeat(${Q.length},minmax(0,1fr))`;
   steps.innerHTML = Q.map((_, i) => `<i class="${i < k ? "done" : i === k ? "now" : ""}"></i>`).join("");
   const card = $("qCard");
-  let html = `<div class="mhead"><span class="mbadge">السؤال ${k + 1}</span><span class="mtopic">${q.topic || ""}</span></div><div class="qhead"><div class="qtext"></div>\n    <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="none" stroke="#d3dbe6" stroke-width="6"/><circle id="ring" cx="38" cy="38" r="33" fill="none" stroke="#1f5fae" stroke-width="6" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="0"/></svg><div class="num"><span id="secs">${SEC}</span><small>ثانية</small></div></div></div>`;
+  let html = `<div class="mhead"><span class="mbadge">السؤال ${k + 1}</span><span class="mtopic">${q.topic || ""}</span></div><div class="qhead"><div class="qtext"></div>\n    <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="none" stroke="#d4e0d8" stroke-width="6"/><circle id="ring" cx="38" cy="38" r="33" fill="none" stroke="#8a6a2a" stroke-width="6" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="0"/></svg><div class="num"><span id="secs">${SEC}</span><small>ثانية</small></div></div></div>`;
   if (q.fig) html += `<div class="fig">${q.fig}</div>`;
   html += `<div class="marks">الدرجة: ${maxPts(q)}</div>`;
   if (q.type === "mp") q.parts.forEach((p, j) => {
@@ -851,7 +852,7 @@ noscript p{direction:rtl;text-align:center;padding:16px;font-size:18px;color:#b3
    if (s) s.textContent = left;
    if (ring) {
     ring.setAttribute("stroke-dashoffset", (207.35 * (1 - left / T)).toFixed(2));
-    ring.setAttribute("stroke", left <= 10 ? "#b3261e" : left <= 25 ? "#c2410c" : "#1f5fae");
+    ring.setAttribute("stroke", left <= 10 ? "#b3261e" : left <= 25 ? "#c2410c" : "#8a6a2a");
    }
    if (t) t.classList.toggle("low", left <= 10);
    if (left <= 0) next();
@@ -974,7 +975,7 @@ noscript p{direction:rtl;text-align:center;padding:16px;font-size:18px;color:#b3
   });
  }
  var st = document.createElement("style");
- st.textContent = ".egfold{font:inherit;font-weight:700;font-size:.92rem;background:none;border:1.5px solid #c9d3e6;color:#1f5fae;border-radius:8px;padding:8px 14px;margin:2px 0 6px;cursor:pointer;align-self:flex-start}";
+ st.textContent = ".egfold{font:inherit;font-weight:700;font-size:.92rem;background:none;border:1.5px solid #cfdcd3;color:#8a6a2a;border-radius:8px;padding:8px 14px;margin:2px 0 6px;cursor:pointer;align-self:flex-start}";
  document.head.appendChild(st);
  fold();
  new MutationObserver(fold).observe(document.body, {
