@@ -59,7 +59,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .stt td{white-space:normal;text-align:center;font-size:13px}.stt td:first-child{text-align:right}.stt tr.h td{font-weight:800;background:#eef4f0}
 .miss{font-size:13px;color:var(--bad);text-align:right!important}
 
-/* خطوط راقية */
+
 body,button,input,select,textarea{font-family:"Plex Arabic","Arimo",Tahoma,sans-serif!important}
 h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messiri","Plex Arabic",serif!important;letter-spacing:0!important}
 </style>
@@ -105,191 +105,456 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </main>
 
 <script>
-var API = 'https://script.google.com/macros/s/AKfycbyiXBftwX0YpaCnIqAvH6v6P6SgPQOaG7TayophHD5wn1seVtMHCcucSHRJAbMEeSCF5Q/exec';
+var API = "https://script.google.com/macros/s/AKfycbyiXBftwX0YpaCnIqAvH6v6P6SgPQOaG7TayophHD5wn1seVtMHCcucSHRJAbMEeSCF5Q/exec";
+
 var ALL = [], VIEW = [];
-function $(i){return document.getElementById(i)}
-function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function dayWord(n){return n==1?'يوم':(n==2?'يومين':n+' أيام')}
-function intl(p){ p=String(p||''); if(/^05\d{8}$/.test(p)) return '971'+p.slice(1); return p.replace(/^0+/,''); }
 
-function go(){
-  $('msg').textContent='لحظة…';
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'teacher',password:$('pw').value})})
-  .then(function(r){return r.json()})
-  .then(function(r){
-    if(!r.ok){ try{localStorage.removeItem('eg_tpw')}catch(e){} $('lock').classList.remove('hide'); $('msg').textContent=r.msg; return; }
-    try{localStorage.setItem('eg_tpw',$('pw').value)}catch(e){}
-    ALL=r.students; QS=r.questions||[]; NEWS=r.news||[]; drawQ(); drawAnn(); drawStats(); $('lock').classList.add('hide'); $('box').classList.remove('hide'); draw();
+function $(i) {
+ return document.getElementById(i);
+}
+
+function esc(t) {
+ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c) {
+  return {
+   "&": "&amp;",
+   "<": "&lt;",
+   ">": "&gt;",
+   '"': "&quot;",
+   "'": "&#39;"
+  }[c];
+ });
+}
+
+function dayWord(n) {
+ return n == 1 ? "يوم" : n == 2 ? "يومين" : n + " أيام";
+}
+
+function intl(p) {
+ p = String(p || "");
+ if (/^05\d{8}$/.test(p)) return "971" + p.slice(1);
+ return p.replace(/^0+/, "");
+}
+
+function go() {
+ $("msg").textContent = "لحظة…";
+ fetch(API, {
+  method: "POST",
+  headers: {
+   "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify({
+   action: "teacher",
+   password: $("pw").value
   })
-  .catch(function(){ $('msg').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'; });
+ }).then(function(r) {
+  return r.json();
+ }).then(function(r) {
+  if (!r.ok) {
+   try {
+    localStorage.removeItem("eg_tpw");
+   } catch (e) {}
+   $("lock").classList.remove("hide");
+   $("msg").textContent = r.msg;
+   return;
+  }
+  try {
+   localStorage.setItem("eg_tpw", $("pw").value);
+  } catch (e) {}
+  ALL = r.students;
+  QS = r.questions || [];
+  NEWS = r.news || [];
+  drawQ();
+  drawAnn();
+  drawStats();
+  $("lock").classList.add("hide");
+  $("box").classList.remove("hide");
+  draw();
+ }).catch(function() {
+  $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+ });
 }
-$('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
-(function(){ var p=null; try{p=localStorage.getItem('eg_tpw')}catch(e){} if(p){ $('pw').value=p; $('lock').classList.add('hide'); go(); } })();
 
-function message(s){
-  var lines=['السلام عليكم ورحمة الله،','معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.','',
-    'تقرير الطالب/ة: '+s.name+' ('+s.track+')',''];
-  var done=s.items.filter(function(i){return i.done});
-  if(done.length){ lines.push('الدرجات:'); done.forEach(function(i){ lines.push('• '+i.title+': '+i.score+' من '+i.total+(i.late?' (تم التسليم متأخرًا '+dayWord(i.late)+')':'')); }); lines.push(''); }
-  var miss=s.warnings.filter(function(x){return !x.done});
-  if(miss.length){ lines.push('واجبات لم يتم تسليمها:'); miss.forEach(function(x){ lines.push('• '+x.title+' (متأخر '+dayWord(x.days)+')'); }); lines.push(''); }
-  if(!done.length && !miss.length) lines.push('لا توجد درجات أو إنذارات حتى الآن.','');
-  lines.push('شاكرين متابعتكم.');
-  return lines.join('\n');
-}
-function waLink(phone,s){ return phone ? 'https://wa.me/'+intl(phone)+'?text='+encodeURIComponent(message(s)) : ''; }
+$("pw").addEventListener("keydown", function(e) {
+ if (e.key === "Enter") go();
+});
 
-function draw(){
-  var t=$('fTrack').value, f=$('fShow').value, q=$('fName').value.trim();
-  var L=ALL.filter(function(s){
-    return (!t||s.track===t) && (!q||s.name.indexOf(q)>-1) &&
-      (f!=='w'||s.warnings.some(function(x){return !x.done})) && (f!=='p'||s.status==='بانتظار الموافقة');
+(function() {
+ var p = null;
+ try {
+  p = localStorage.getItem("eg_tpw");
+ } catch (e) {}
+ if (p) {
+  $("pw").value = p;
+  $("lock").classList.add("hide");
+  go();
+ }
+})();
+
+function message(s) {
+ var lines = [ "السلام عليكم ورحمة الله،", "معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.", "", "تقرير الطالب/ة: " + s.name + " (" + s.track + ")", "" ];
+ var done = s.items.filter(function(i) {
+  return i.done;
+ });
+ if (done.length) {
+  lines.push("الدرجات:");
+  done.forEach(function(i) {
+   lines.push("• " + i.title + ": " + i.score + " من " + i.total + (i.late ? " (تم التسليم متأخرًا " + dayWord(i.late) + ")" : ""));
   });
-  var wc=ALL.filter(function(s){return s.warnings.some(function(x){return !x.done})}).length;
-  var pc=ALL.filter(function(s){return s.status==='بانتظار الموافقة'}).length;
-  $('sum').innerHTML='<span>الطلبة: '+ALL.length+'</span><span>عندهم إنذارات: '+wc+'</span><span>بانتظار الموافقة: '+pc+'</span>';
-  if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6b62">لا يوجد طلبة هنا</div>'; return; }
-  VIEW=L;
-  $('list').innerHTML=L.map(function(s,ix){
-    var cls=s.status==='موافق'?'p-ok':(s.status==='موقوف'?'p-stop':'p-wait');
-    var miss=s.warnings.filter(function(x){return !x.done});
-    var rows=s.items.map(function(i){
-      var v=i.done?(i.pending||i.score===''?'<span style="color:#7a5a00">بانتظار التصحيح</span>':esc(i.score)+' / '+esc(i.total)):(i.late?'<span style="color:#c0392b">لم يتم التسليم · متأخر '+dayWord(i.late)+'</span>':'—');
-      var extra='';
-      if(i.mode==='صور'&&i.questions) extra='<tr><td colspan="2">'+i.questions.filter(function(q){return q.up}).map(function(q){
-        return '<div class="pq"><b>السؤال '+q.q+'</b> <button class="sm" onclick="pic(this,\''+esc(q.fileId)+'\')">اعرض الصورة</button>'+
-          ' <input class="gr" type="number" min="0" max="10" step="0.5" inputmode="decimal" value="'+esc(q.grade)+'" placeholder="؟"> من 10 '+
-          '<button class="sm" onclick="saveG(this,\''+esc(s.phone)+'\',\''+esc(i.id)+'\','+q.q+')">حفظ</button><div class="pimg"></div></div>';
-      }).join('')+'</td></tr>';
-      return '<tr><td>'+esc(i.title)+'</td><td>'+v+'</td></tr>'+extra;
-    }).join('');
-    var fa=waLink(s.father,s), mo=waLink(s.mother,s);
-    return '<div class="card st"><div class="top"><div><div class="n">'+esc(s.name)+'</div><div class="k">'+esc(s.track)+' · '+esc(s.phone)+'</div></div>'+
-      '<span class="pill '+cls+'">'+esc(s.status)+'</span></div>'+
-      (s.status!=='موافق'?'<button class="ok2" onclick="setSt('+ix+',\'موافق\')">وافق على الطالب</button>':'')+
-      '<div class="vis"><span>الأجهزة: '+(s.devices||0)+' من 2</span><span>حساب ولي الأمر: '+((s.fatherAcc||s.motherAcc)?'عامل':'لسه')+'</span></div>'+
-      '<div class="vis"><span>سجّل: '+esc(s.created||'—')+'</span><span>دخل المنصة: '+(s.visits||0)+' مرة</span><span>آخر دخول: '+esc(s.lastSeen||'لسه مادخلش')+'</span></div>'+
-      (miss.length?'<div class="w">'+miss.length+' واجب لم يتم تسليمه: '+miss.map(function(x){return esc(x.title)+' ('+dayWord(x.days)+')'}).join('، ')+'</div>':'')+
-      (rows?'<table>'+rows+'</table>':'')+
-      '<button class="see" onclick="see('+ix+')">شوف صفحته زي ما هو شايفها</button>'+
-      '<div class="wa"><a href="'+esc(fa)+'" target="_blank" rel="noopener" class="'+(fa?'':'off')+'">واتساب ولي الأمر</a>'+
-      (mo&&s.mother!==s.father?'<a href="'+esc(mo)+'" target="_blank" rel="noopener">واتساب الرقم التاني</a>':'')+'</div>'+
-      '<div class="row2b"><button class="sm2" onclick="resetDev('+ix+')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass('+ix+',\'student\')">باسورد جديد للطالب</button></div>'+
-      ((s.fatherAcc||s.motherAcc)?'<div class="row2b">'+(s.fatherAcc?'<button class="sm2" onclick="newPass('+ix+',\'father\')">باسورد جديد لولي الأمر</button>':'')+(s.motherAcc&&s.mother!==s.father?'<button class="sm2" onclick="newPass('+ix+',\'mother\')">باسورد جديد للرقم التاني</button>':'')+'</div>':'')+
-      (s.status==='موافق'?'<button class="lnk" style="color:#c0392b" onclick="setSt('+ix+',\'موقوف\')">إيقاف الحساب مؤقتًا</button>':'')+''+
-      '<button class="del" onclick="del('+ix+')">امسح الطالب من المنصة</button></div>';
-  }).join('');
-}
-function post(o){ o.password=$('pw').value;
-  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})
-    .then(function(r){return r.json()}).catch(function(){return {ok:false,msg:'مشكلة في الاتصال بالإنترنت، حاول تاني'}}); }
-var QS=[], SHOWDONE=false, NEWS=[];
-function setSt(i,st){
-  var s=VIEW[i]; if(st!=='موافق'&&!confirm('إيقاف حساب «'+s.name+'»؟ مش هيقدر يدخل لحد ما توافق تاني.')) return;
-  post({action:'setStatus',phone:s.phone,status:st}).then(function(r){ if(!r.ok) return alert(r.msg); s.status=st; draw(); });
-}
-function newPass(i,who){
-  var s=VIEW[i], nm=who==='student'?s.name:'ولي أمر '+s.name;
-  var p=prompt('اكتب الباسورد الجديد لـ «'+nm+'» (6 حروف أو أرقام على الأقل):'); if(p===null) return;
-  post({action:'setPass',kind:who==='student'?'student':'parent',phone:who==='father'?s.father:(who==='mother'?s.mother:s.phone),newPass:p}).then(function(r){alert(r.msg)});
-}
-function drawAnn(){
-  $('annList').innerHTML=NEWS.map(function(a,i){
-    return '<div class="ai"><div class="k">'+esc(a.time)+' · '+(a.to==='الكل'?'لكل الطلبة':esc(a.to))+' <button class="sm" onclick="annDel('+i+')">امسح</button></div>'+esc(a.text)+'</div>';
-  }).join('');
-}
-function annSend(){
-  var t=$('annText').value.trim(); if(!t) return alert('اكتب الإعلان الأول');
-  post({action:'announce',to:$('annTo').value,text:t}).then(function(r){
-    alert(r.msg); if(r.ok){ NEWS.unshift({time:'الآن',to:$('annTo').value,text:t,row:0}); $('annText').value=''; drawAnn(); go(); }
+  lines.push("");
+ }
+ var miss = s.warnings.filter(function(x) {
+  return !x.done;
+ });
+ if (miss.length) {
+  lines.push("واجبات لم يتم تسليمها:");
+  miss.forEach(function(x) {
+   lines.push("• " + x.title + " (متأخر " + dayWord(x.days) + ")");
   });
+  lines.push("");
+ }
+ if (!done.length && !miss.length) lines.push("لا توجد درجات أو إنذارات حتى الآن.", "");
+ lines.push("شاكرين متابعتكم.");
+ return lines.join("\n");
 }
-function annDel(i){
-  if(!confirm('تمسح الإعلان ده؟')) return;
-  post({action:'delAnn',row:NEWS[i].row}).then(function(r){ if(!r.ok) return alert(r.msg); go(); });
+
+function waLink(phone, s) {
+ return phone ? "https://wa.me/" + intl(phone) + "?text=" + encodeURIComponent(message(s)) : "";
 }
-function drawStats(){
-  var tr=$('stTrack').value, st=ALL.filter(function(s){return s.track===tr&&s.status==='موافق'}), map={}, order=[];
-  st.forEach(function(s){ s.items.forEach(function(i){
-    if(!map[i.id]){ map[i.id]={t:i.title,sc:[],tot:i.total,done:0,miss:[]}; order.push(i.id); }
-    var m=map[i.id];
-    if(i.done){ m.done++; if(!i.pending&&i.score!==''&&i.score!=null) m.sc.push(Number(i.score)); if(i.total) m.tot=i.total; }
-    else m.miss.push(s.name);
-  }); });
-  if(!st.length){ $('stats').innerHTML='<div style="color:#5a6b62;margin-top:8px">لا يوجد طلبة في الصف ده</div>'; return; }
-  if(!order.length){ $('stats').innerHTML='<div style="color:#5a6b62;margin-top:8px">لا يوجد واجبات أو امتحانات بعد</div>'; return; }
-  $('stats').innerHTML='<table class="stt"><colgroup><col style="width:34%"><col><col style="width:22%"><col><col></colgroup><tr class="h"><td>العنوان</td><td>سلّم</td><td>المتوسط</td><td>أعلى</td><td>أقل</td></tr>'+order.map(function(id){
-    var m=map[id], n=m.sc.length, avg=n?(m.sc.reduce(function(a,b){return a+b},0)/n):null;
-    var f=function(x){return Math.round(x*10)/10};
-    return '<tr><td>'+esc(m.t)+'</td><td style="white-space:nowrap">'+m.done+' من '+st.length+'</td><td>'+(n?f(avg)+' من '+esc(m.tot):'—')+'</td><td>'+(n?f(Math.max.apply(0,m.sc)):'—')+'</td><td>'+(n?f(Math.min.apply(0,m.sc)):'—')+'</td></tr>'+
-      (m.miss.length?'<tr><td colspan="5" class="miss">لم يسلّم: '+m.miss.map(esc).join('، ')+'</td></tr>':'');
-  }).join('')+'</table>';
+
+function draw() {
+ var t = $("fTrack").value, f = $("fShow").value, q = $("fName").value.trim();
+ var L = ALL.filter(function(s) {
+  return (!t || s.track === t) && (!q || s.name.indexOf(q) > -1) && (f !== "w" || s.warnings.some(function(x) {
+   return !x.done;
+  })) && (f !== "p" || s.status === "بانتظار الموافقة");
+ });
+ var wc = ALL.filter(function(s) {
+  return s.warnings.some(function(x) {
+   return !x.done;
+  });
+ }).length;
+ var pc = ALL.filter(function(s) {
+  return s.status === "بانتظار الموافقة";
+ }).length;
+ $("sum").innerHTML = "<span>الطلبة: " + ALL.length + "</span><span>عندهم إنذارات: " + wc + "</span><span>بانتظار الموافقة: " + pc + "</span>";
+ if (!L.length) {
+  $("list").innerHTML = '<div class="card" style="text-align:center;color:#5a6b62">لا يوجد طلبة هنا</div>';
+  return;
+ }
+ VIEW = L;
+ $("list").innerHTML = L.map(function(s, ix) {
+  var cls = s.status === "موافق" ? "p-ok" : s.status === "موقوف" ? "p-stop" : "p-wait";
+  var miss = s.warnings.filter(function(x) {
+   return !x.done;
+  });
+  var rows = s.items.map(function(i) {
+   var v = i.done ? i.pending || i.score === "" ? '<span style="color:#7a5a00">بانتظار التصحيح</span>' : esc(i.score) + " / " + esc(i.total) : i.late ? '<span style="color:#c0392b">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : "—";
+   var extra = "";
+   if (i.mode === "صور" && i.questions) extra = '<tr><td colspan="2">' + i.questions.filter(function(q) {
+    return q.up;
+   }).map(function(q) {
+    return '<div class="pq"><b>السؤال ' + q.q + '</b> <button class="sm" onclick="pic(this,\'' + esc(q.fileId) + "')\">اعرض الصورة</button>" + ' <input class="gr" type="number" min="0" max="10" step="0.5" inputmode="decimal" value="' + esc(q.grade) + '" placeholder="؟"> من 10 ' + '<button class="sm" onclick="saveG(this,\'' + esc(s.phone) + "','" + esc(i.id) + "'," + q.q + ')">حفظ</button><div class="pimg"></div></div>';
+   }).join("") + "</td></tr>";
+   return "<tr><td>" + esc(i.title) + "</td><td>" + v + "</td></tr>" + extra;
+  }).join("");
+  var fa = waLink(s.father, s), mo = waLink(s.mother, s);
+  return '<div class="card st"><div class="top"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(s.track) + " · " + esc(s.phone) + "</div></div>" + '<span class="pill ' + cls + '">' + esc(s.status) + "</span></div>" + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">وافق على الطالب</button>" : "") + '<div class="vis"><span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + (s.fatherAcc || s.motherAcc ? "عامل" : "لسه") + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>دخل المنصة: " + (s.visits || 0) + " مرة</span><span>آخر دخول: " + esc(s.lastSeen || "لسه مادخلش") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
+   return esc(x.title) + " (" + dayWord(x.days) + ")";
+  }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div>';
+ }).join("");
 }
-function drawQ(){
-  var nw=QS.filter(function(q){return q.status!=='تم الرد'}), dn=QS.filter(function(q){return q.status==='تم الرد'});
-  var one=function(q){
-    var i=QS.indexOf(q), done=q.status==='تم الرد';
-    return '<div class="qi"><div><b>'+esc(q.name)+'</b> <span class="k">· '+esc(q.track)+' · '+esc(q.time)+'</span></div>'+
-      '<div class="note">'+esc(q.note)+'</div>'+
-      '<div class="acts"><button class="sm" onclick="qpic(this,'+i+')">اعرض صورة السؤال</button>'+
-      '<a class="sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+intl(q.phone)+'">واتساب الطالب</a></div><div class="pimg"></div>'+
-      (done?'<div class="rep">'+esc(q.reply||'تم الرد')+'</div>'
-        :'<textarea placeholder="ردّك يظهر للطالب في صفحته (اختياري)"></textarea><div class="acts"><button class="sm" onclick="qdone(this,'+i+')">تم الرد</button></div>')+'</div>';
+
+function post(o) {
+ o.password = $("pw").value;
+ return fetch(API, {
+  method: "POST",
+  headers: {
+   "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify(o)
+ }).then(function(r) {
+  return r.json();
+ }).catch(function() {
+  return {
+   ok: false,
+   msg: "مشكلة في الاتصال بالإنترنت، حاول تاني"
   };
-  $('qbox').innerHTML='<h2>أسئلة الطلبة'+(nw.length?'<span class="nw">'+nw.length+' جديد</span>':'')+'</h2>'+
-    (nw.length?nw.map(one).join(''):'<div class="k" style="color:#5a6b62">مفيش أسئلة جديدة</div>')+
-    (dn.length?'<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">'+(SHOWDONE?'إخفاء':'عرض')+' الأسئلة اللي اترد عليها ('+dn.length+')</button>'+(SHOWDONE?dn.map(one).join(''):''):'');
+ });
 }
-function qpic(b,i){
-  var box=b.parentNode.nextElementSibling; if(box.firstChild){box.innerHTML='';return;}
-  box.textContent='جاري التحميل…';
-  post({action:'photo',fileId:QS[i].fileId}).then(function(r){
-    if(!r.ok){box.textContent=r.msg;return;}
-    box.innerHTML='<img alt="صورة السؤال" src="data:'+r.mime+';base64,'+r.data+'">';
+
+var QS = [], SHOWDONE = false, NEWS = [];
+
+function setSt(i, st) {
+ var s = VIEW[i];
+ if (st !== "موافق" && !confirm("إيقاف حساب «" + s.name + "»؟ مش هيقدر يدخل لحد ما توافق تاني.")) return;
+ post({
+  action: "setStatus",
+  phone: s.phone,
+  status: st
+ }).then(function(r) {
+  if (!r.ok) return alert(r.msg);
+  s.status = st;
+  draw();
+ });
+}
+
+function newPass(i, who) {
+ var s = VIEW[i], nm = who === "student" ? s.name : "ولي أمر " + s.name;
+ var p = prompt("اكتب الباسورد الجديد لـ «" + nm + "» (6 حروف أو أرقام على الأقل):");
+ if (p === null) return;
+ post({
+  action: "setPass",
+  kind: who === "student" ? "student" : "parent",
+  phone: who === "father" ? s.father : who === "mother" ? s.mother : s.phone,
+  newPass: p
+ }).then(function(r) {
+  alert(r.msg);
+ });
+}
+
+function drawAnn() {
+ $("annList").innerHTML = NEWS.map(function(a, i) {
+  return '<div class="ai"><div class="k">' + esc(a.time) + " · " + (a.to === "الكل" ? "لكل الطلبة" : esc(a.to)) + ' <button class="sm" onclick="annDel(' + i + ')">امسح</button></div>' + esc(a.text) + "</div>";
+ }).join("");
+}
+
+function annSend() {
+ var t = $("annText").value.trim();
+ if (!t) return alert("اكتب الإعلان الأول");
+ post({
+  action: "announce",
+  to: $("annTo").value,
+  text: t
+ }).then(function(r) {
+  alert(r.msg);
+  if (r.ok) {
+   NEWS.unshift({
+    time: "الآن",
+    to: $("annTo").value,
+    text: t,
+    row: 0
+   });
+   $("annText").value = "";
+   drawAnn();
+   go();
+  }
+ });
+}
+
+function annDel(i) {
+ if (!confirm("تمسح الإعلان ده؟")) return;
+ post({
+  action: "delAnn",
+  row: NEWS[i].row
+ }).then(function(r) {
+  if (!r.ok) return alert(r.msg);
+  go();
+ });
+}
+
+function drawStats() {
+ var tr = $("stTrack").value, st = ALL.filter(function(s) {
+  return s.track === tr && s.status === "موافق";
+ }), map = {}, order = [];
+ st.forEach(function(s) {
+  s.items.forEach(function(i) {
+   if (!map[i.id]) {
+    map[i.id] = {
+     t: i.title,
+     sc: [],
+     tot: i.total,
+     done: 0,
+     miss: []
+    };
+    order.push(i.id);
+   }
+   var m = map[i.id];
+   if (i.done) {
+    m.done++;
+    if (!i.pending && i.score !== "" && i.score != null) m.sc.push(Number(i.score));
+    if (i.total) m.tot = i.total;
+   } else m.miss.push(s.name);
   });
+ });
+ if (!st.length) {
+  $("stats").innerHTML = '<div style="color:#5a6b62;margin-top:8px">لا يوجد طلبة في الصف ده</div>';
+  return;
+ }
+ if (!order.length) {
+  $("stats").innerHTML = '<div style="color:#5a6b62;margin-top:8px">لا يوجد واجبات أو امتحانات بعد</div>';
+  return;
+ }
+ $("stats").innerHTML = '<table class="stt"><colgroup><col style="width:34%"><col><col style="width:22%"><col><col></colgroup><tr class="h"><td>العنوان</td><td>سلّم</td><td>المتوسط</td><td>أعلى</td><td>أقل</td></tr>' + order.map(function(id) {
+  var m = map[id], n = m.sc.length, avg = n ? m.sc.reduce(function(a, b) {
+   return a + b;
+  }, 0) / n : null;
+  var f = function(x) {
+   return Math.round(x * 10) / 10;
+  };
+  return "<tr><td>" + esc(m.t) + '</td><td style="white-space:nowrap">' + m.done + " من " + st.length + "</td><td>" + (n ? f(avg) + " من " + esc(m.tot) : "—") + "</td><td>" + (n ? f(Math.max.apply(0, m.sc)) : "—") + "</td><td>" + (n ? f(Math.min.apply(0, m.sc)) : "—") + "</td></tr>" + (m.miss.length ? '<tr><td colspan="5" class="miss">لم يسلّم: ' + m.miss.map(esc).join("، ") + "</td></tr>" : "");
+ }).join("") + "</table>";
 }
-function qdone(b,i){
-  var t=b.parentNode.previousElementSibling.value.trim(); b.textContent='…';
-  post({action:'answer',row:QS[i].row,reply:t}).then(function(r){
-    if(!r.ok){alert(r.msg);b.textContent='تم الرد';return;}
-    QS[i].status='تم الرد'; QS[i].reply=t; drawQ();
-  });
+
+function drawQ() {
+ var nw = QS.filter(function(q) {
+  return q.status !== "تم الرد";
+ }), dn = QS.filter(function(q) {
+  return q.status === "تم الرد";
+ });
+ var one = function(q) {
+  var i = QS.indexOf(q), done = q.status === "تم الرد";
+  return '<div class="qi"><div><b>' + esc(q.name) + '</b> <span class="k">· ' + esc(q.track) + " · " + esc(q.time) + "</span></div>" + '<div class="note">' + esc(q.note) + "</div>" + '<div class="acts"><button class="sm" onclick="qpic(this,' + i + ')">اعرض صورة السؤال</button>' + '<a class="sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + intl(q.phone) + '">واتساب الطالب</a></div><div class="pimg"></div>' + (done ? '<div class="rep">' + esc(q.reply || "تم الرد") + "</div>" : '<textarea placeholder="ردّك يظهر للطالب في صفحته (اختياري)"></textarea><div class="acts"><button class="sm" onclick="qdone(this,' + i + ')">تم الرد</button></div>') + "</div>";
+ };
+ $("qbox").innerHTML = "<h2>أسئلة الطلبة" + (nw.length ? '<span class="nw">' + nw.length + " جديد</span>" : "") + "</h2>" + (nw.length ? nw.map(one).join("") : '<div class="k" style="color:#5a6b62">مفيش أسئلة جديدة</div>') + (dn.length ? '<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">' + (SHOWDONE ? "إخفاء" : "عرض") + " الأسئلة اللي اترد عليها (" + dn.length + ")</button>" + (SHOWDONE ? dn.map(one).join("") : "") : "");
 }
-function resetDev(i){
-  var s=VIEW[i]; if(!confirm('تسمح لـ «'+s.name+'» يدخل من جهاز جديد؟')) return;
-  post({action:'resetDevices',phone:s.phone}).then(function(r){alert(r.msg)});
+
+function qpic(b, i) {
+ var box = b.parentNode.nextElementSibling;
+ if (box.firstChild) {
+  box.innerHTML = "";
+  return;
+ }
+ box.textContent = "جاري التحميل…";
+ post({
+  action: "photo",
+  fileId: QS[i].fileId
+ }).then(function(r) {
+  if (!r.ok) {
+   box.textContent = r.msg;
+   return;
+  }
+  box.innerHTML = '<img alt="صورة السؤال" src="data:' + r.mime + ";base64," + r.data + '">';
+ });
 }
-function pic(b,id){
-  var box=b.parentNode.querySelector('.pimg'); if(box.firstChild){box.innerHTML='';return;}
-  box.textContent='جاري التحميل…';
-  post({action:'photo',fileId:id}).then(function(r){
-    if(!r.ok){box.textContent=r.msg;return;}
-    box.innerHTML='<img alt="صورة الحل" src="data:'+r.mime+';base64,'+r.data+'">';
-  });
+
+function qdone(b, i) {
+ var t = b.parentNode.previousElementSibling.value.trim();
+ b.textContent = "…";
+ post({
+  action: "answer",
+  row: QS[i].row,
+  reply: t
+ }).then(function(r) {
+  if (!r.ok) {
+   alert(r.msg);
+   b.textContent = "تم الرد";
+   return;
+  }
+  QS[i].status = "تم الرد";
+  QS[i].reply = t;
+  drawQ();
+ });
 }
-function saveG(b,phone,id,q){
-  var inp=b.parentNode.querySelector('.gr'), g=inp.value;
-  if(g===''){alert('اكتب الدرجة الأول');return;}
-  b.textContent='…';
-  post({action:'setGrade',phone:phone,id:id,q:q,grade:g}).then(function(r){ b.textContent=r.ok?'اتحفظت':'حفظ'; if(!r.ok) alert(r.msg); });
+
+function resetDev(i) {
+ var s = VIEW[i];
+ if (!confirm("تسمح لـ «" + s.name + "» يدخل من جهاز جديد؟")) return;
+ post({
+  action: "resetDevices",
+  phone: s.phone
+ }).then(function(r) {
+  alert(r.msg);
+ });
 }
-function del(i){
-  var s=VIEW[i];
-  if(!confirm('هتمسح «'+s.name+'» من المنصة نهائيًا؟\nمش هيقدر يدخل تاني غير لو سجّل من الأول.')) return;
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'remove',password:$('pw').value,phone:s.phone})})
-  .then(function(r){return r.json()})
-  .then(function(r){ alert(r.msg); if(r.ok){ ALL=ALL.filter(function(x){return x.phone!==s.phone}); draw(); } })
-  .catch(function(){ alert('مشكلة في الاتصال بالإنترنت، حاول تاني'); });
+
+function pic(b, id) {
+ var box = b.parentNode.querySelector(".pimg");
+ if (box.firstChild) {
+  box.innerHTML = "";
+  return;
+ }
+ box.textContent = "جاري التحميل…";
+ post({
+  action: "photo",
+  fileId: id
+ }).then(function(r) {
+  if (!r.ok) {
+   box.textContent = r.msg;
+   return;
+  }
+  box.innerHTML = '<img alt="صورة الحل" src="data:' + r.mime + ";base64," + r.data + '">';
+ });
 }
-function see(i){
-  var s=VIEW[i];
-  var mq=QS.filter(function(q){return q.phone===s.phone}).slice().reverse().map(function(q){return {time:q.time,note:q.note,status:q.status,reply:q.reply}});
-  try{ sessionStorage.setItem('eg_view', JSON.stringify({student:{name:s.name,trackLabel:s.track},items:s.items,warnings:s.warnings,questions:mq})); }catch(e){}
-  location.href='index.html#view';
+
+function saveG(b, phone, id, q) {
+ var inp = b.parentNode.querySelector(".gr"), g = inp.value;
+ if (g === "") {
+  alert("اكتب الدرجة الأول");
+  return;
+ }
+ b.textContent = "…";
+ post({
+  action: "setGrade",
+  phone: phone,
+  id: id,
+  q: q,
+  grade: g
+ }).then(function(r) {
+  b.textContent = r.ok ? "اتحفظت" : "حفظ";
+  if (!r.ok) alert(r.msg);
+ });
+}
+
+function del(i) {
+ var s = VIEW[i];
+ if (!confirm("هتمسح «" + s.name + "» من المنصة نهائيًا؟\nمش هيقدر يدخل تاني غير لو سجّل من الأول.")) return;
+ fetch(API, {
+  method: "POST",
+  headers: {
+   "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify({
+   action: "remove",
+   password: $("pw").value,
+   phone: s.phone
+  })
+ }).then(function(r) {
+  return r.json();
+ }).then(function(r) {
+  alert(r.msg);
+  if (r.ok) {
+   ALL = ALL.filter(function(x) {
+    return x.phone !== s.phone;
+   });
+   draw();
+  }
+ }).catch(function() {
+  alert("مشكلة في الاتصال بالإنترنت، حاول تاني");
+ });
+}
+
+function see(i) {
+ var s = VIEW[i];
+ var mq = QS.filter(function(q) {
+  return q.phone === s.phone;
+ }).slice().reverse().map(function(q) {
+  return {
+   time: q.time,
+   note: q.note,
+   status: q.status,
+   reply: q.reply
+  };
+ });
+ try {
+  sessionStorage.setItem("eg_view", JSON.stringify({
+   student: {
+    name: s.name,
+    trackLabel: s.track
+   },
+   items: s.items,
+   warnings: s.warnings,
+   questions: mq
+  }));
+ } catch (e) {}
+ location.href = "index.html#view";
 }
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('teacher-sw.js',{scope:'/portal/teacher.html'}).catch(function(){});}</script>
+<script>
+if ("serviceWorker" in navigator) {
+ navigator.serviceWorker.register("teacher-sw.js", {
+  scope: "/portal/teacher.html"
+ }).catch(function() {});
+}
+</script>
 </body>
 </html>

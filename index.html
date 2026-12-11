@@ -4,9 +4,8 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منصة أينشتاين الخليج</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: teacher-platform landing — bold navy hero with emblem, stats strip, motto ribbon, 3 section cards, how-to, contact, footer */
+
 :root{
   --navy:#1b4535; --navy2:#2a5f4b; --gold:#d4ab5a; --gold2:#e8cd8c;
   --paper:#f5f7f4; --card:#ffffff; --ink:#14261f; --dim:#5a6b62; --line:#dce5df;
@@ -16,13 +15,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.75}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-/* nav */
+
 .nav{background:var(--navy);color:#fff}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900}
 .logo{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;direction:ltr}
 .nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px}
-/* hero */
+
 .hero{background:radial-gradient(1200px 400px at 85% -10%,var(--navy2),transparent),var(--navy);color:#fff;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:22px 22px;opacity:.35;pointer-events:none}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:24px;align-items:center;padding-block:34px 56px}
@@ -292,16 +291,16 @@ h1 .sub i:last-child,.h1 .sub i:last-child{flex:1;max-width:120px;opacity:.4}
 
 .chip{position:absolute;background:#fff;color:var(--navy);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}
 .chip.a{top:8%;inset-inline-start:-4%}.chip.b{bottom:10%;inset-inline-end:-6%}
-/* stats */
+
 .stats{position:relative;z-index:2;margin-top:-30px}
 .stats .box{background:var(--card);border-radius:18px;box-shadow:0 14px 40px rgba(27,69,53,.12);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
 .stat{padding:16px 8px;border-inline-start:1px solid var(--line)}.stat:first-child{border-inline-start:0}
 .stat b{display:block;font-size:1.6rem;font-weight:900;color:var(--navy2);font-variant-numeric:tabular-nums}
 .stat span{color:var(--dim);font-size:.88rem;font-weight:600}
-/* motto */
+
 .motto{margin-top:26px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--navy);border-radius:18px;padding:18px 20px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
 .motto b{font-weight:900;font-size:clamp(1.35rem,4.8vw,2rem)}
-/* sections */
+
 section.block{margin-top:34px}
 .head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
 .head h2{margin:0;font-weight:900;font-size:1.6rem}
@@ -335,7 +334,7 @@ section.block{margin-top:34px}
 .go{font:inherit;font-weight:800;background:var(--navy);color:#fff;border-radius:10px;padding:8px 18px;text-decoration:none}
 .go[aria-disabled="true"]{opacity:.5;pointer-events:none}
 .note{color:var(--dim);font-size:.85rem;margin:6px 0 0}
-/* why */
+
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .why b{display:block;font-weight:900}.why span{color:var(--dim);font-size:.9rem}
@@ -354,12 +353,12 @@ section.block{margin-top:34px}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 @keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.25)}60%{transform:scale(.95)}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(212,171,90,.6)}50%{box-shadow:0 0 0 8px rgba(212,171,90,0)}}
-/* steps */
+
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
 .steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;margin-bottom:6px}
 .steps b{font-weight:800}
-/* contact */
+
 .contact{margin-top:34px;background:var(--navy);color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:10px 10px 8px;text-decoration:none;color:var(--navy);font-weight:800;font-size:.8rem;border:3px solid #25d366;justify-self:center}
 .qrbox img{display:block;width:132px;height:132px;image-rendering:pixelated}
@@ -380,7 +379,7 @@ footer .eqs{font-family:var(--mono);direction:ltr;color:#3b5a99;margin-bottom:4p
   .contact{grid-template-columns:1fr}.chip.a{inset-inline-start:0}.chip.b{inset-inline-end:0}
 }
 
-/* الفصول الدراسية */
+
 .terms{display:flex;flex-direction:column;gap:14px}
 .term{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 10px rgba(27,69,53,.06);transition:box-shadow .3s}
 .term.on{box-shadow:0 18px 40px rgba(27,69,53,.12)}
@@ -399,18 +398,18 @@ footer .eqs{font-family:var(--mono);direction:ltr;color:#3b5a99;margin-bottom:4p
 .term-in .cards{padding:4px 16px 18px;opacity:0;transform:translateY(-10px);transition:opacity .35s .1s,transform .45s .05s cubic-bezier(.2,.8,.2,1)}
 .term.on .term-in .cards{opacity:1;transform:none}
 
-/* ===== Apple-style preview ===== */
+
 :root{--paper:#f5f5f7;--card:#fff;--ink:#1d1d1f;--dim:#6e6e73;--line:#e3e3e8;--blue:#1b4535;
   --font:"Arimo","Tajawal",-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Display","IBM Plex Sans Arabic","Arimo","Tajawal","Segoe UI",Tahoma,sans-serif}
 body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
-/* nav: sticky glass */
+
 .nav{position:sticky;top:0;z-index:40;background:rgba(20,52,41,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
 .nav .wrap{padding-block:8px}
 .logo{border-radius:9px;box-shadow:none;animation:none}
 .nav a,.nav .lng{border-radius:980px;font-weight:600;font-size:.82rem;padding:5px 14px}
 .nav a{background:var(--blue);color:#fff}
 .nav .lng{background:rgba(255,255,255,.14);color:#fff}
-/* hero */
+
 .hero{background:radial-gradient(900px 500px at 50% 0%,#1d4a9e 0%,#173c2f 45%,#0f2a20 100%)}
 .hero::after{opacity:.18}
 .hero .wrap{padding-block:40px 70px}
@@ -422,20 +421,20 @@ h1 .g,.tflip .h1 .g{background:linear-gradient(90deg,#ffe29a,#d4ab5a 60%,#ffcf5c
 .gt .gn{border-radius:14px}
 .btn{border-radius:980px}
 .btn.line{border:1px solid rgba(255,255,255,.4)}
-/* countdown tile */
+
 .cdown{border-radius:28px;box-shadow:0 30px 60px -20px rgba(15,42,32,.45)}
 .cd-card{border-radius:20px}
 .cd-num div{border-radius:14px}
-/* motto: big gradient words, no box */
+
 .motto{background:none;box-shadow:none;padding:46px 10px 10px}
 .motto blockquote{font-size:clamp(1.9rem,7vw,3rem);letter-spacing:-.02em;background:linear-gradient(90deg,#173c2f,#2a5f4b 55%,#c9871a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .motto blockquote .h{-webkit-text-fill-color:initial}
-/* section headings like apple.com */
+
 section.block{margin-top:56px}
 .head{justify-content:center;text-align:center;margin-bottom:22px}
 .head h2{font-size:clamp(1.9rem,6.5vw,2.8rem);font-weight:800;letter-spacing:-.025em}
 .head h2::after{display:none}
-/* term tiles */
+
 .terms{gap:16px}
 .term{border:0;border-radius:28px;box-shadow:0 2px 12px rgba(0,0,0,.05);transition:box-shadow .35s,transform .35s}
 .term:hover{box-shadow:0 18px 40px rgba(0,0,0,.09)}
@@ -443,7 +442,7 @@ section.block{margin-top:56px}
 .tn-n{border-radius:16px;width:56px;height:56px}
 .tn-t b{font-weight:800;letter-spacing:-.015em}
 .chev{background:#f0f0f3;stroke:var(--blue)}
-/* section cards inside terms: apple tiles */
+
 .term-in .cards{gap:12px}
 .term .card{border:0;border-radius:22px;background:#f7f7f9;flex-direction:row;align-items:flex-start;gap:14px;padding:18px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s;overflow:visible}
 .term .card:hover,.term .card:focus-visible{transform:scale(1.015);background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.08)}
@@ -461,7 +460,7 @@ section.block{margin-top:56px}
 .trk button{border-radius:980px;border:1px solid var(--line);font-weight:600}
 .trk button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
 .go{border-radius:980px;background:var(--blue);font-weight:600;padding:7px 18px}
-/* lab + others */
+
 .lab{border-radius:28px}
 .sims a{border-radius:18px;border:0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .sims a:hover{border-color:transparent;box-shadow:0 12px 26px rgba(0,0,0,.09)}
@@ -470,7 +469,7 @@ section.block{margin-top:56px}
 .circuit .nd{background:var(--blue);color:#fff}
 .circuit::after{background:linear-gradient(90deg,transparent 0 40%,var(--blue) 48%,#fff 50%,var(--blue) 52%,transparent 60% 100%);background-size:250% 100%}
 footer{background:#f5f5f7;color:var(--dim);border-top:1px solid var(--line)}
-/* scroll reveal */
+
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -478,7 +477,7 @@ footer{background:#f5f5f7;color:var(--dim);border-top:1px solid var(--line)}
 .trk button{border-radius:14px;line-height:1.35;padding:10px 8px}
 .motto blockquote{font-size:clamp(1.6rem,6vw,2.6rem)}
 .cards .card,.term-h,#sections{scroll-margin-top:70px}
-/* الفصول في أعلى الصفحة */
+
 .hsec{margin-top:18px;max-width:560px}
 .hero .terms{gap:12px}
 .hero .term{color:var(--ink)}
@@ -542,7 +541,7 @@ html[lang=en] .brand .bt small{font-family:"Great Vibes",cursive;font-weight:400
 .basmala{padding-left:0;padding-right:0;direction:ltr}
 .cd-ph b{background:none!important;-webkit-text-fill-color:#e2c07a;color:#e2c07a;animation:none!important;filter:none!important}
 .cd-day{animation:none!important}.cd-day::after{display:none}.cd-day .cal{animation:none!important}
-/* تنظيف نهائي */
+
 h1 .g,.tflip .h1 .g{background:none!important;-webkit-text-fill-color:#e2c07a;color:#e2c07a}
 .motto blockquote{background:none!important;-webkit-text-fill-color:#1b4535;color:#1b4535}
 .tflip .tf{animation:none!important;transform:none!important}
@@ -565,13 +564,13 @@ h1 .sub i,.h1 .sub i{display:none!important}
 .nbt{flex:none;background:#e0473c;color:#fff;font-weight:800;font-size:.75rem;border-radius:6px;padding:2px 9px}
 .nbn{flex:1;font-weight:700;font-size:.95rem;line-height:1.4}
 .nbg{flex:none;color:#e2c07a;font-weight:700;font-size:.8rem}
-/* ساعة أصغر */
+
 .emblem{max-width:270px!important}
 @media (max-width:760px){.emblem{max-width:190px!important}}
 .clockbox .pend{transform:scale(.8);transform-origin:0 0}
 .clockbox{margin-bottom:104px!important}
 @media (max-width:760px){.clockbox .pend{transform:scale(.62)}.clockbox{margin-bottom:84px!important}}
-/* العداد تحت الساعة */
+
 .hside{display:flex;flex-direction:column;align-items:center}
 .hero .cdown{margin-top:0;width:100%;max-width:500px;border:1px solid rgba(246,201,76,.35);background:linear-gradient(135deg,rgba(22,58,45,.85),rgba(31,76,59,.85))}
 .hero .cd-num{gap:4px}.hero .cd-num div{min-width:44px}.hero .cd-num b{font-size:1.25rem}
@@ -582,7 +581,7 @@ h1 .sub i,.h1 .sub i{display:none!important}
 @media (min-width:761px){.hero .cdown{padding:14px 14px 16px}.hero .cd-ph b{font-size:2.3rem;line-height:1.1}.hero .cd-left{margin-top:0}.hero .cd-date{margin:4px 0 10px}.hero .clockbox{margin-bottom:92px!important}.hero .cd-meta{font-size:.8rem}}
 .plogin{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;padding:12px 26px;border-radius:14px;background:#d4ab5a;color:#1b4535;font-weight:900;font-size:clamp(1rem,4.2vw,1.2rem);text-decoration:none;box-shadow:0 6px 18px rgba(212,171,90,.35)}.plogin:active{transform:scale(.98)}.plogin2{background:#fff;border:2px solid #d4ab5a;margin-inline-start:8px}
 
-/* هوية أهدأ: بدون لمعان ولا نبض، الساعة وحدها تتحرك */
+
 *,*::before,*::after{animation:none!important}
 .pend .sw{animation:swing 1.004s cubic-bezier(.37,0,.63,1) infinite alternate!important}
 .basmala{direction:rtl;text-align:center;white-space:normal;padding:9px 12px 7px;font-weight:700;font-size:clamp(.95rem,3.6vw,1.15rem);letter-spacing:.3px}
@@ -592,7 +591,7 @@ h1 .sub i,.h1 .sub i{display:none!important}
 .afer .sig-en{opacity:1!important;filter:none!important;transform:rotate(-4deg)!important;background:none!important;-webkit-text-fill-color:#1b4535;color:#1b4535}
 h1,.h1,.by .tn,.raas{text-shadow:none!important}
 
-/* الساعة الفاخرة */
+
 .clockbox .watch{filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
 .clockbox .rimtxt text{fill:#173a2c!important;font-family:"El Messiri",serif!important;font-weight:700!important;font-size:13px!important;letter-spacing:0!important;white-space:pre;word-spacing:.35px}
 .clockbox .brandin{fill:#e7c873!important;font-weight:800!important;font-size:15px!important}
@@ -600,7 +599,7 @@ h1,.h1,.by .tn,.raas{text-shadow:none!important}
 .clockbox .brandsub2{fill:#cfe3d6;font-weight:700;font-size:9px;letter-spacing:.4px}
 @media (max-width:760px){.emblem{max-width:235px!important}}
 
-/* خطوط راقية */
+
 body,button,input,select,textarea{font-family:"Plex Arabic","Arimo",Tahoma,sans-serif!important}
 h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messiri","Plex Arabic",serif!important;letter-spacing:0!important}
 
@@ -614,7 +613,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
 .tflip .ta h1 .sub{align-self:flex-end;white-space:nowrap;will-change:transform}
 
-/* موبايل وتابلت: كل شيء في الوسط تحت الساعة */
+
 @media (max-width:1024px){
  .hero .wrap{grid-template-columns:1fr!important;justify-items:center;padding-left:16px!important;padding-right:16px!important}
  .hero .hside{display:contents!important}
@@ -625,20 +624,20 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
  .hero .raas{text-align:center;border-inline-start-width:0!important;border-bottom:3px solid #d4ab5a!important}
  .hero .cta,.hero .plogin{margin-inline:auto}
 }
-/* تابلت: ساعة أكبر وزرّان جنب بعض */
+
 @media (min-width:600px) and (max-width:1024px){
  .emblem{max-width:300px!important}
  .hero .plogin{display:inline-flex;margin:0 6px 20px!important}
 }
 
-/* التاريخ داخل الساعة بدل اللوحة المعلّقة */
+
 .clockbox .pend{display:none!important}
 .clockbox{margin-bottom:18px!important}
 .clockbox .wday{fill:#173a2c;font-family:"Arimo",sans-serif;font-weight:700;font-size:12.5px}
 .clockbox .wdate{fill:#e7d6a6;font-family:"Plex Arabic",sans-serif;font-weight:600;font-size:10.5px}
-/* بدون نقط في الخلفية */
+
 .hero::after{display:none!important}
-/* كروت PhET والتواصل بدون استدارة */
+
 .sims{gap:0!important;border-top:1px solid var(--line)}
 .sims a{border-radius:0!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;background:transparent!important;transform:none!important;padding:13px 4px!important}
 .sims a:hover{background:rgba(27,69,53,.05)!important}
@@ -649,7 +648,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 @media (min-width:761px){.hero .clockbox{margin-bottom:10px!important}.hero .wrap{align-items:center!important;padding-block:34px 40px!important}}
 @media (max-width:599px){.tflip .ta h1 .sub{font-size:15px!important}}
 
-/* لمسات أخيرة: أزرار بزوايا خفيفة، ألوان متناسقة، رقم بخط عادي */
+
 .btn,.allsims{border-radius:8px!important}
 .wa{background:#d4ab5a!important;color:#14261f!important}
 .cp{border-color:rgba(243,238,223,.55)!important;color:#f3eedf!important}
@@ -889,136 +888,631 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <footer><div class="wrap"><span data-en="© Einstein Gulf Physics Platform · Mr. Ramy Abdel Fattah">© منصة أينشتاين الخليج في الفيزياء · الأستاذ رامي عبد الفتاح</span></div></footer>
 
 <script>
-(function(){
-const TR=[['b12','الصف 12 متقدم · بريدج'],['i12','الصف 12 متقدم · إنسباير'],['b11','الصف 11 متقدم · بريدج'],['i11','الصف 11 متقدم · إنسباير']];
-const DATA={
-  exams:{t:'الامتحانات',tracks:{
-    b12:[
-         {nm:'اختبار إلكتروني 5 · الشحنة والقوة والمجال الكهربائي وقانون جاوس',meta:'22 سؤالًا · 42 درجة · مؤقت لكل سؤال',href:'exams/exam5.html',nw:1},
-         {nm:'اختبار الوزارة 2023-2024',meta:'6 أسئلة · 60 درجة',href:'exams/wizara.html'},
-         {nm:'اختبار إلكتروني 4 · مراجعة نهائية',meta:'9 أسئلة · 27 درجة',href:'exams/exam4.html'}],
-    i12:[{nm:'Electronic Exam 2 · Atomic Models & Spectra',meta:'48 questions · 50 marks',href:'exams/inspire-exam2.html'}],b11:[],i11:[]}},
-  hw:{t:'الواجبات',tracks:{
-    b12:[{nm:'واجب حصة الخميس',meta:'4 أسئلة · 25 درجة',href:'homework/wajib-khamis.html'},
-         {nm:'واجب أسطح تساوي الجهد',meta:'5 أسئلة · 25 درجة',href:'homework/wajib-equipotential.html'},
-         {nm:'واجب حصة الأحد',meta:'5 أسئلة · 30 درجة',href:'homework/wajib-ahad.html'}],
-    i12:[],b11:[],i11:[]}},
-  games:{t:'تحدي القمة',tracks:{
-    b12:[{nm:'تحدي القمة ',meta:'46 سؤال مراجعة · شهادة تفوق',href:'games/summit.html'}],
-    i12:[],b11:[],i11:[]}},
-  hk:{t:'الهيكل المعتمد من وزارة التربية والتعليم',tracks:{
-    b12:[{nm:'هيكل اختبار نهاية الفصل الأول · 12 متقدم بريدج',meta:'2026-2027 · عرض وتحميل PDF',href:'hayakel/hayakel-b12.html',btn:'افتح'}],
-    i12:[{nm:'End of Term 1 Exam Coverage · Grade 12 Inspire',meta:'2026-2027 · view and download PDF',href:'hayakel/hayakel-i12.html',btn:'افتح'}],
-    b11:[{nm:'هيكل اختبار نهاية الفصل الأول · 11 متقدم بريدج',meta:'2026-2027 · عرض وتحميل PDF',href:'hayakel/hayakel-b11.html',btn:'افتح'}],
-    i11:[{nm:'End of Term 1 Exam Coverage · Grade 11 Inspire',meta:'2026-2027 · view and download PDF',href:'hayakel/hayakel-i11.html',btn:'افتح'}]}},
-  comp:{t:'امتحانات شاملة لسنوات سابقة',tracks:{
-    b12:[{nm:'بنك أسئلة إلكتروني لامتحان 2019-2020',meta:'16 شاشة · 50 درجة',href:'comprehensive/wizara-2019-2020.html'},
-         {nm:'امتحان 2019-2020 · PDF',meta:'ورقة الامتحان للمذاكرة والطباعة',href:'comprehensive/wizara-2019-2020-exam.html',btn:'افتح'},
-         {nm:'نموذج إجابة امتحان 2019-2020 · PDF',meta:'دليل التصحيح من الوزارة',href:'comprehensive/wizara-2019-2020-key.html',btn:'افتح'}],
-    i12:[],b11:[],i11:[]}},
-  rev:{t:'مراجعات لدروس محددة',tracks:{
-    b12:[{nm:'مراجعة (1) · الدروس 2.5 و2.7 و2.8 و2.9',meta:'42 سؤالًا · 44 درجة',href:'reviews/review1.html'}],
-    i12:[{nm:'Review (1) · Energy and Momentum',meta:'2 questions · 6 marks · 10 min per question',href:'reviews/review1-i12.html'},
-         {nm:'Review (1) Questions · PDF',meta:'To study and print',href:'reviews/review1-i12-pdf.html',btn:'افتح'}],
-    b11:[{nm:'مراجعة (1) · العزم والاتزان',meta:'7 أسئلة · 7 درجات · 5 دقائق لكل سؤال',href:'reviews/review1-b11.html'},
-         {nm:'ملف أسئلة مراجعة (1) · PDF',meta:'للمذاكرة والطباعة',href:'reviews/review1-b11-pdf.html',btn:'افتح'}],
-    i11:[{nm:'Review (1) · Torque and Equilibrium',meta:'7 questions · 7 marks · 5 min per question',href:'reviews/review1-i11.html'},
-         {nm:'Review (1) Questions · PDF',meta:'To study and print',href:'reviews/review1-i11-pdf.html',btn:'افتح'}]}},
-  struct:{t:'مراجعة الهياكل',tracks:{b12:[{nm:'مراجعة الأسئلة الإلكترونية (4) · قانون كولوم والتدفق الكهربائي وقانون جاوس وتطبيقاته',meta:'22 سؤالًا · 37 درجة · مؤقت لكل سؤال',href:'reviews/review4-b12.html',nw:1},{nm:'مراجعة الأسئلة الإلكترونية (3) · الشحنة والكشاف الكهربائي والتدفق الكهربائي',meta:'20 سؤالًا · 50 درجة · مؤقت لكل سؤال',href:'reviews/review2-b12.html',nw:1},{nm:'مراجعة الأسئلة الإلكترونية (2) · الشحنات والقوة والمجال الكهربائي',meta:'19 سؤالًا · مؤقت لكل سؤال · الإجابات الصحيحة تظهر في النهاية',href:'reviews/struct-b12-e2-field.html',nw:1},{nm:'مراجعة الأسئلة الإلكترونية · أسئلة الهيكل من 1 إلى 7',meta:'38 سؤالًا · مؤقت لكل سؤال · الإجابات الصحيحة تظهر في النهاية',href:'reviews/struct-b12-e1-7.html',nw:1},{nm:'مراجعة الأسئلة الكتابية · السؤال الثالث والرابع',meta:'ملف PDF كتابي: نزّله وحلّه كامل',href:'reviews/struct-b12-w34.html',btn:'افتح',nw:1},{nm:'مراجعة هيكل شاملة (1) · تغطي أسئلة الهيكل من 1 إلى 20',meta:'تتضمن امتحان 2014-2015 + أسئلة هيكل وزاري 2026 · الإلكتروني 16/16 والكتابي 4/4 · PDF',href:'reviews/struct-full1-b12.html',btn:'افتح',nw:1},{nm:'واجب مراجعة الهيكل الشاملة · الأسئلة الكتابية الأربعة (هيكل 17–20)',meta:'5 أسئلة كتابية × 10 درجات · PDF',href:'reviews/hw-written-b12.html',btn:'افتح',nw:1},{nm:'مراجعة الأسئلة الكتابية · السؤال الأول والثاني',meta:'ملف PDF كتابي: نزّله وحلّه كامل',href:'reviews/struct-b12-w12.html',btn:'افتح',nw:1},{nm:'مراجعة الأسئلة الإلكترونية · السؤالان 15 و16 · الجهد وطاقة الوضع الكهربائية',meta:'8 أسئلة · تدريب بمحاولتين · تنقّل حر بين الأسئلة',href:'reviews/struct-b12-15-16.html'}],i12:[{nm:'Structure Review (Selected Parts) · Handout 1 · The Quantum Theory and The Atom',meta:'Covers structure questions 4–16, 19 and 20 · 112 questions · PDF',href:'reviews/struct-qa-i12.html',btn:'افتح',nw:1}],b11:[{nm:'مراجعة هيكل شاملة (1) · الحركة الدورانية والزخم',meta:'عربي + إنجليزي · نموذج امتحان كامل (20 سؤالًا) · تدريب بمحاولتين',href:'reviews/struct-full1-11.html',nw:1},
-{nm:'مراجعة هيكل مستوى 1',meta:'ملف PDF: نزّله وحلّه كامل',href:'reviews/struct-lvl1-b11.html',btn:'افتح',nw:1},{nm:'مراجعة الهيكل (1) · الزخم والتصادمات والحركة الدورانية',meta:'8 أسئلة · تدريب بمحاولتين · تنقّل حر بين الأسئلة',href:'reviews/struct1-b11.html'},{nm:'ملف أسئلة مراجعة الهيكل (1) · PDF',meta:'للمذاكرة والطباعة',href:'reviews/struct1-b11-pdf.html',btn:'افتح'}],i11:[{nm:'Comprehensive Structure Review (1) · Rotational Motion and Momentum',meta:'Arabic + English · full mock exam (20 questions) · 2 attempts',href:'reviews/struct-full1-11.html',nw:1},
-{nm:'Structure Review · Level 1',meta:'PDF file: download it and solve it fully',href:'reviews/struct-lvl1-i11.html',btn:'افتح',nw:1},{nm:'Structure Review (1) · Momentum, Collisions and Rotation',meta:'8 questions · practice with 2 attempts · free navigation',href:'reviews/struct1-i11.html'},{nm:'Structure Review (1) Questions · PDF',meta:'To study and print · same code',href:'reviews/struct1-i11-pdf.html',btn:'افتح'}]}}
-};
-['exams','hw','games','hk','comp','rev','struct'].forEach(k=>{[2,3].forEach(t=>{DATA[k+'_t'+t]={t:DATA[k].t,tracks:{b12:[],i12:[],b11:[],i11:[]}}})});
-
-const LIVE=location.hostname.endsWith('github.io');
-const EN={'الصف 12 متقدم · بريدج':'Grade 12 Advanced · Bridge','الصف 12 متقدم · إنسباير':'Grade 12 Advanced · Inspire','الصف 11 متقدم · بريدج':'Grade 11 Advanced · Bridge','الصف 11 متقدم · إنسباير':'Grade 11 Advanced · Inspire',
-'الامتحانات':'Exams','الواجبات':'Homework','تحدي القمة':'Summit Challenge','الهيكل المعتمد من وزارة التربية والتعليم':'Official MoE Exam Coverage','امتحانات شاملة لسنوات سابقة':'Past Comprehensive Exams','مراجعات لدروس محددة':'Lesson Reviews','مراجعة الهياكل':'Coverage Reviews',
-'اختبار الوزارة 2023-2024':'Ministry Exam 2023-2024','6 أسئلة · 60 درجة':'6 questions · 60 marks','اختبار إلكتروني 4 · مراجعة نهائية':'Electronic Exam 4 · Final Review','9 أسئلة · 27 درجة':'9 questions · 27 marks',
-'واجب أسطح تساوي الجهد':'Homework: Equipotential Surfaces','5 أسئلة · 25 درجة':'5 questions · 25 marks','واجب حصة الأحد':'Sunday Lesson Homework','واجب حصة الخميس':'Thursday Lesson Homework','4 أسئلة · 25 درجة':'4 questions · 25 marks','5 أسئلة · 30 درجة':'5 questions · 30 marks',
-'تحدي القمة ':'Summit Challenge ','46 سؤال مراجعة · شهادة تفوق':'46 review questions · certificate',
-'هيكل اختبار نهاية الفصل الأول · 12 متقدم بريدج':'End of Term 1 Exam Coverage · Grade 12 Bridge','هيكل اختبار نهاية الفصل الأول · 11 متقدم بريدج':'End of Term 1 Exam Coverage · Grade 11 Bridge','2026-2027 · عرض وتحميل PDF':'2026-2027 · view and download PDF',
-'بنك أسئلة إلكتروني لامتحان 2019-2020':'Electronic Question Bank · 2019-2020 Exam','16 شاشة · 50 درجة':'16 screens · 50 marks',
-'امتحان 2019-2020 · PDF':'2019-2020 Exam · PDF','ورقة الامتحان للمذاكرة والطباعة':'Exam paper to study and print · same code','نموذج إجابة امتحان 2019-2020 · PDF':'2019-2020 Answer Key · PDF','دليل التصحيح من الوزارة':'Ministry marking guide · same code',
-'مراجعة (1) · الدروس 2.5 و2.7 و2.8 و2.9':'Review (1) · Lessons 2.5, 2.7, 2.8 and 2.9','42 سؤالًا · 44 درجة':'42 questions · 44 marks',
-'مراجعة (1) · العزم والاتزان':'Review (1) · Torque and Equilibrium','7 أسئلة · 7 درجات · 5 دقائق لكل سؤال':'7 questions · 7 marks · 5 min per question','ملف أسئلة مراجعة (1) · PDF':'Review (1) Questions · PDF','للمذاكرة والطباعة':'To study and print',
-'مراجعة الهيكل (1) · الزخم والتصادمات والحركة الدورانية':'Coverage Review (1) · Momentum, Collisions and Rotation','8 أسئلة · تدريب بمحاولتين · تنقّل حر بين الأسئلة':'8 questions · practice with 2 attempts · free navigation','ملف أسئلة مراجعة الهيكل (1) · PDF':'Coverage Review (1) Questions · PDF','للمذاكرة والطباعة':'To study and print · same code',
-'مراجعة الأسئلة الكتابية · السؤال الأول والثاني':'Written Questions Review · Q1 & Q2','ملف PDF كتابي: نزّله وحلّه كامل':'Written PDF: download it and solve it fully','مراجعة الأسئلة الكتابية · السؤال الثالث والرابع':'Written Questions Review · Q3 & Q4','قريبًا إن شاء الله':'Coming soon','مراجعة الأسئلة الإلكترونية · السؤالان 15 و16 · الجهد وطاقة الوضع الكهربائية':'Electronic Questions Review · Q15 & Q16 · Electric Potential and Potential Energy','مراجعة هيكل مستوى 1':'Coverage Review · Level 1','ملف PDF: نزّله وحلّه كامل':'PDF file: download it and solve it fully','جديد':'New','افتح':'Open','مراجعة الهيكل · السؤالان 15 و16 · الجهد وطاقة الوضع الكهربائية':'Coverage Review · Q15 & Q16 · Electric Potential and Potential Energy','ابدأ':'Start','قريبًا':'Soon','اختار صفك:':'Choose your grade:','لسه مفيش حاجة هنا، قريبًا إن شاء الله.':'Nothing here yet — coming soon.','نسخة تجريبية: زرار «ابدأ» هيشتغل بعد رفع الموقع على GitHub.':'Preview copy: the Start button works on the live site.',
-'الرقم متحدد، انسخه.':'Number selected — copy it.','تم نسخ الرقم ✔':'Number copied ✔'};
-const L=x=>(document.documentElement.lang==='en'&&EN[x])||x;
-const panel=document.getElementById('panel');
-let track=null;try{track=localStorage.getItem('eg_track');}catch(e){}
-function renderList(box,list){
-  box.innerHTML='';
-  if(!list.length){const e=document.createElement('p');e.className='note';e.textContent=L('لسه مفيش حاجة هنا، قريبًا إن شاء الله.');box.appendChild(e);return;}
-  list.forEach(it=>{const r=document.createElement('div');r.className='item';
-    const l=document.createElement('div');l.style.minWidth='0';
-    const n=document.createElement('div');n.className='nm';n.textContent=L(it.nm);if(it.nw){const t=document.createElement('span');t.className='newtag';t.textContent=L('جديد');n.appendChild(t);}
-    const m=document.createElement('div');m.className='meta';m.textContent=L(it.meta);l.append(n,m);
-    const a=document.createElement('a');a.className='go';a.textContent=L(it.btn||'ابدأ');a.href=it.href;
-    if(!LIVE||!it.href){a.setAttribute('aria-disabled','true');a.removeAttribute('href');if(!it.href)a.textContent=L('قريبًا');}
-    r.append(l,a);box.appendChild(r);});
-}
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
-  const open=c.getAttribute('aria-expanded')==='true';
-  document.querySelectorAll('.card').forEach(x=>x.setAttribute('aria-expanded','false'));
-  if(open){panel.hidden=true;return;}
-  c.setAttribute('aria-expanded','true');
-  const d=DATA[c.dataset.k];panel.innerHTML='';
-  const h=document.createElement('h3');h.textContent=L(d.t);panel.appendChild(h);
-  const q=document.createElement('p');q.className='ask';q.textContent=L('اختار صفك:');panel.appendChild(q);
-  const bar=document.createElement('div');bar.className='trk';panel.appendChild(bar);
-  const box=document.createElement('div');panel.appendChild(box);
-  const pick=k=>{track=k;try{localStorage.setItem('eg_track',k);}catch(e){}badges();startLabel();
-    bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k?'true':'false'));
-    renderList(box,d.tracks[k]||[]);};
-  TR.forEach(([k,lab])=>{const b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=L(lab);
-    const n=(d.tracks[k]||[]).length;if(n){const s=document.createElement('span');s.className='cnt';s.textContent=n;b.appendChild(s);}
-    b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick(k));bar.appendChild(b);});
-  try{track=localStorage.getItem('eg_track')||track}catch(e){}
-  if(track&&d.tracks[track])pick(track);
-  if(!LIVE){const p=document.createElement('p');p.className='note';p.textContent=L('نسخة تجريبية: زرار «ابدأ» هيشتغل بعد رفع الموقع على GitHub.');panel.appendChild(p);}
-  c.after(panel);panel.hidden=false;panel.classList.remove('open');void panel.offsetWidth;panel.classList.add('open');
-  setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),60);
-}));
-function badges(){let t=null;try{t=localStorage.getItem('eg_track')}catch(e){}
-  document.querySelectorAll('.card').forEach(c=>{let b=c.querySelector('.top .bdg');const n=t?((DATA[c.dataset.k].tracks[t])||[]).length:0;
-    if(!t||!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='bdg';c.querySelector('.top').appendChild(b)}
-    b.textContent=n?(document.documentElement.lang==='en'?n+(n>1?' items':' item'):(n===1?'عنصر واحد':n===2?'عنصران':n<11?n+' عناصر':n+' عنصرًا')):(document.documentElement.lang==='en'?'soon':'قريبًا');b.classList.toggle('z',!n)})}
-const gp=document.getElementById('gradePick'),gb=gp.querySelector('.gbtns');
-const TT={b12:['12','بريدج','Bridge'],i12:['12','إنسباير','Inspire'],b11:['11','بريدج','Bridge'],i11:['11','إنسباير','Inspire']};
-function startLabel(){let t=null;try{t=localStorage.getItem('eg_track')}catch(e){}const en=document.documentElement.lang==='en';
-  gb.innerHTML='';TR.forEach(([k,l])=>{const x=TT[k],b=document.createElement('button');b.type='button';b.className='gt '+(k[0]==='b'?'br':'in');
-    b.setAttribute('aria-pressed',k===t?'true':'false');b.setAttribute('aria-label',L(l));
-    b.innerHTML='<span class="gn"></span><span class="gx"><b></b><small></small></span><span class="ok" aria-hidden="true">✓</span>';
-    b.querySelector('.gn').textContent=x[0];b.querySelector('b').textContent=en?x[2]:x[1];b.querySelector('small').textContent=en?'Grade '+x[0]+' Advanced':'الصف '+x[0]+' متقدم';
-    b.onclick=()=>{try{localStorage.setItem('eg_track',k)}catch(e){}track=k;startLabel();badges();
-      const t1=document.querySelector('.term[data-term="1"]');if(t1&&!t1.classList.contains('on')){t1.classList.add('on');t1.querySelector('.term-h').setAttribute('aria-expanded','true')}const sec=document.getElementById('sections');sec.scrollIntoView({behavior:'smooth',block:'start'});sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash')};gb.appendChild(b)})}
-startLabel();badges();
-
-(function(){const nb=document.getElementById('newbar');if(!nb)return;const TL={b12:'12 بريدج',i12:'12 إنسباير',b11:'11 بريدج',i11:'11 إنسباير'};const TE={b12:'12 Bridge',i12:'12 Inspire',b11:'11 Bridge',i11:'11 Inspire'};
-function draw(){const en=document.documentElement.lang==='en';let h='';
- Object.keys(DATA).forEach(k=>{if(/_t\d$/.test(k))return;Object.keys(DATA[k].tracks).forEach(t=>{(DATA[k].tracks[t]||[]).forEach(it=>{if(it.nw&&it.href)h+='<a class="nbi" href="'+it.href+'"><span class="nbt">'+(en?'New':'جديد')+'</span><span class="nbn">'+L(it.nm)+'</span><span class="nbg">'+(en?TE[t]:TL[t])+'</span></a>';})})});
- nb.innerHTML=h;nb.hidden=!h;}
-draw();document.addEventListener('eg-lang',draw);})();
-function cur(){try{return localStorage.getItem('eg_track')}catch(e){return null}}
-function rows(){const t=cur(),en=document.documentElement.lang==='en';
-  document.querySelectorAll('.grow').forEach(g=>{g.innerHTML='';const term=g.closest('.term');term.classList.toggle('hasg',!!t);
-    TR.forEach(([k,l])=>{const x=TT[k],b=document.createElement('button');b.type='button';b.className='gt '+(k[0]==='b'?'br':'in');
-      b.setAttribute('aria-pressed',k===t?'true':'false');b.setAttribute('aria-label',L(l));
-      b.innerHTML='<span class="gn"></span><span class="gx"><b></b><small></small></span><span class="ok" aria-hidden="true">✓</span>';
-      b.querySelector('.gn').textContent=x[0];b.querySelector('b').textContent=en?x[2]:x[1];b.querySelector('small').textContent=en?'Grade '+x[0]+' Advanced':'الصف '+x[0]+' متقدم';
-      b.onclick=()=>{try{localStorage.setItem('eg_track',k)}catch(e){}track=k;
-        const p=document.getElementById('panel');p.hidden=true;document.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-expanded','false'));
-        rows();badges();const s=term.querySelector('.secs');setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'start'}),120)};
-      g.appendChild(b)})})}
-rows();document.addEventListener('eg-lang',rows);
-document.addEventListener('eg-lang',()=>{startLabel();badges()});
-document.addEventListener('eg-lang',()=>{const c=document.querySelector('.card[aria-expanded="true"]');if(c){c.setAttribute('aria-expanded','false');c.click();}});
-document.getElementById('copy').addEventListener('click',()=>{
-  const msg=document.getElementById('copyMsg');
-  const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('num'));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent=L('الرقم متحدد، انسخه.');};
-  try{navigator.clipboard.writeText('0507670323').then(()=>{msg.textContent=L('تم نسخ الرقم ✔');},fb);}catch(e){fb();}
-});
+(function() {
+ const TR = [ [ "b12", "الصف 12 متقدم · بريدج" ], [ "i12", "الصف 12 متقدم · إنسباير" ], [ "b11", "الصف 11 متقدم · بريدج" ], [ "i11", "الصف 11 متقدم · إنسباير" ] ];
+ const DATA = {
+  exams: {
+   t: "الامتحانات",
+   tracks: {
+    b12: [ {
+     nm: "اختبار إلكتروني 5 · الشحنة والقوة والمجال الكهربائي وقانون جاوس",
+     meta: "22 سؤالًا · 42 درجة · مؤقت لكل سؤال",
+     href: "exams/exam5.html",
+     nw: 1
+    }, {
+     nm: "اختبار الوزارة 2023-2024",
+     meta: "6 أسئلة · 60 درجة",
+     href: "exams/wizara.html"
+    }, {
+     nm: "اختبار إلكتروني 4 · مراجعة نهائية",
+     meta: "9 أسئلة · 27 درجة",
+     href: "exams/exam4.html"
+    } ],
+    i12: [ {
+     nm: "Electronic Exam 2 · Atomic Models & Spectra",
+     meta: "48 questions · 50 marks",
+     href: "exams/inspire-exam2.html"
+    } ],
+    b11: [],
+    i11: []
+   }
+  },
+  hw: {
+   t: "الواجبات",
+   tracks: {
+    b12: [ {
+     nm: "واجب حصة الخميس",
+     meta: "4 أسئلة · 25 درجة",
+     href: "homework/wajib-khamis.html"
+    }, {
+     nm: "واجب أسطح تساوي الجهد",
+     meta: "5 أسئلة · 25 درجة",
+     href: "homework/wajib-equipotential.html"
+    }, {
+     nm: "واجب حصة الأحد",
+     meta: "5 أسئلة · 30 درجة",
+     href: "homework/wajib-ahad.html"
+    } ],
+    i12: [],
+    b11: [],
+    i11: []
+   }
+  },
+  games: {
+   t: "تحدي القمة",
+   tracks: {
+    b12: [ {
+     nm: "تحدي القمة ",
+     meta: "46 سؤال مراجعة · شهادة تفوق",
+     href: "games/summit.html"
+    } ],
+    i12: [],
+    b11: [],
+    i11: []
+   }
+  },
+  hk: {
+   t: "الهيكل المعتمد من وزارة التربية والتعليم",
+   tracks: {
+    b12: [ {
+     nm: "هيكل اختبار نهاية الفصل الأول · 12 متقدم بريدج",
+     meta: "2026-2027 · عرض وتحميل PDF",
+     href: "hayakel/hayakel-b12.html",
+     btn: "افتح"
+    } ],
+    i12: [ {
+     nm: "End of Term 1 Exam Coverage · Grade 12 Inspire",
+     meta: "2026-2027 · view and download PDF",
+     href: "hayakel/hayakel-i12.html",
+     btn: "افتح"
+    } ],
+    b11: [ {
+     nm: "هيكل اختبار نهاية الفصل الأول · 11 متقدم بريدج",
+     meta: "2026-2027 · عرض وتحميل PDF",
+     href: "hayakel/hayakel-b11.html",
+     btn: "افتح"
+    } ],
+    i11: [ {
+     nm: "End of Term 1 Exam Coverage · Grade 11 Inspire",
+     meta: "2026-2027 · view and download PDF",
+     href: "hayakel/hayakel-i11.html",
+     btn: "افتح"
+    } ]
+   }
+  },
+  comp: {
+   t: "امتحانات شاملة لسنوات سابقة",
+   tracks: {
+    b12: [ {
+     nm: "بنك أسئلة إلكتروني لامتحان 2019-2020",
+     meta: "16 شاشة · 50 درجة",
+     href: "comprehensive/wizara-2019-2020.html"
+    }, {
+     nm: "امتحان 2019-2020 · PDF",
+     meta: "ورقة الامتحان للمذاكرة والطباعة",
+     href: "comprehensive/wizara-2019-2020-exam.html",
+     btn: "افتح"
+    }, {
+     nm: "نموذج إجابة امتحان 2019-2020 · PDF",
+     meta: "دليل التصحيح من الوزارة",
+     href: "comprehensive/wizara-2019-2020-key.html",
+     btn: "افتح"
+    } ],
+    i12: [],
+    b11: [],
+    i11: []
+   }
+  },
+  rev: {
+   t: "مراجعات لدروس محددة",
+   tracks: {
+    b12: [ {
+     nm: "مراجعة (1) · الدروس 2.5 و2.7 و2.8 و2.9",
+     meta: "42 سؤالًا · 44 درجة",
+     href: "reviews/review1.html"
+    } ],
+    i12: [ {
+     nm: "Review (1) · Energy and Momentum",
+     meta: "2 questions · 6 marks · 10 min per question",
+     href: "reviews/review1-i12.html"
+    }, {
+     nm: "Review (1) Questions · PDF",
+     meta: "To study and print",
+     href: "reviews/review1-i12-pdf.html",
+     btn: "افتح"
+    } ],
+    b11: [ {
+     nm: "مراجعة (1) · العزم والاتزان",
+     meta: "7 أسئلة · 7 درجات · 5 دقائق لكل سؤال",
+     href: "reviews/review1-b11.html"
+    }, {
+     nm: "ملف أسئلة مراجعة (1) · PDF",
+     meta: "للمذاكرة والطباعة",
+     href: "reviews/review1-b11-pdf.html",
+     btn: "افتح"
+    } ],
+    i11: [ {
+     nm: "Review (1) · Torque and Equilibrium",
+     meta: "7 questions · 7 marks · 5 min per question",
+     href: "reviews/review1-i11.html"
+    }, {
+     nm: "Review (1) Questions · PDF",
+     meta: "To study and print",
+     href: "reviews/review1-i11-pdf.html",
+     btn: "افتح"
+    } ]
+   }
+  },
+  struct: {
+   t: "مراجعة الهياكل",
+   tracks: {
+    b12: [ {
+     nm: "مراجعة الأسئلة الإلكترونية (4) · قانون كولوم والتدفق الكهربائي وقانون جاوس وتطبيقاته",
+     meta: "22 سؤالًا · 37 درجة · مؤقت لكل سؤال",
+     href: "reviews/review4-b12.html",
+     nw: 1
+    }, {
+     nm: "مراجعة الأسئلة الإلكترونية (3) · الشحنة والكشاف الكهربائي والتدفق الكهربائي",
+     meta: "20 سؤالًا · 50 درجة · مؤقت لكل سؤال",
+     href: "reviews/review2-b12.html",
+     nw: 1
+    }, {
+     nm: "مراجعة الأسئلة الإلكترونية (2) · الشحنات والقوة والمجال الكهربائي",
+     meta: "19 سؤالًا · مؤقت لكل سؤال · الإجابات الصحيحة تظهر في النهاية",
+     href: "reviews/struct-b12-e2-field.html",
+     nw: 1
+    }, {
+     nm: "مراجعة الأسئلة الإلكترونية · أسئلة الهيكل من 1 إلى 7",
+     meta: "38 سؤالًا · مؤقت لكل سؤال · الإجابات الصحيحة تظهر في النهاية",
+     href: "reviews/struct-b12-e1-7.html",
+     nw: 1
+    }, {
+     nm: "مراجعة الأسئلة الكتابية · السؤال الثالث والرابع",
+     meta: "ملف PDF كتابي: نزّله وحلّه كامل",
+     href: "reviews/struct-b12-w34.html",
+     btn: "افتح",
+     nw: 1
+    }, {
+     nm: "مراجعة هيكل شاملة (1) · تغطي أسئلة الهيكل من 1 إلى 20",
+     meta: "تتضمن امتحان 2014-2015 + أسئلة هيكل وزاري 2026 · الإلكتروني 16/16 والكتابي 4/4 · PDF",
+     href: "reviews/struct-full1-b12.html",
+     btn: "افتح",
+     nw: 1
+    }, {
+     nm: "واجب مراجعة الهيكل الشاملة · الأسئلة الكتابية الأربعة (هيكل 17–20)",
+     meta: "5 أسئلة كتابية × 10 درجات · PDF",
+     href: "reviews/hw-written-b12.html",
+     btn: "افتح",
+     nw: 1
+    }, {
+     nm: "مراجعة الأسئلة الكتابية · السؤال الأول والثاني",
+     meta: "ملف PDF كتابي: نزّله وحلّه كامل",
+     href: "reviews/struct-b12-w12.html",
+     btn: "افتح",
+     nw: 1
+    }, {
+     nm: "مراجعة الأسئلة الإلكترونية · السؤالان 15 و16 · الجهد وطاقة الوضع الكهربائية",
+     meta: "8 أسئلة · تدريب بمحاولتين · تنقّل حر بين الأسئلة",
+     href: "reviews/struct-b12-15-16.html"
+    } ],
+    i12: [ {
+     nm: "Structure Review (Selected Parts) · Handout 1 · The Quantum Theory and The Atom",
+     meta: "Covers structure questions 4–16, 19 and 20 · 112 questions · PDF",
+     href: "reviews/struct-qa-i12.html",
+     btn: "افتح",
+     nw: 1
+    } ],
+    b11: [ {
+     nm: "مراجعة هيكل شاملة (1) · الحركة الدورانية والزخم",
+     meta: "عربي + إنجليزي · نموذج امتحان كامل (20 سؤالًا) · تدريب بمحاولتين",
+     href: "reviews/struct-full1-11.html",
+     nw: 1
+    }, {
+     nm: "مراجعة هيكل مستوى 1",
+     meta: "ملف PDF: نزّله وحلّه كامل",
+     href: "reviews/struct-lvl1-b11.html",
+     btn: "افتح",
+     nw: 1
+    }, {
+     nm: "مراجعة الهيكل (1) · الزخم والتصادمات والحركة الدورانية",
+     meta: "8 أسئلة · تدريب بمحاولتين · تنقّل حر بين الأسئلة",
+     href: "reviews/struct1-b11.html"
+    }, {
+     nm: "ملف أسئلة مراجعة الهيكل (1) · PDF",
+     meta: "للمذاكرة والطباعة",
+     href: "reviews/struct1-b11-pdf.html",
+     btn: "افتح"
+    } ],
+    i11: [ {
+     nm: "Comprehensive Structure Review (1) · Rotational Motion and Momentum",
+     meta: "Arabic + English · full mock exam (20 questions) · 2 attempts",
+     href: "reviews/struct-full1-11.html",
+     nw: 1
+    }, {
+     nm: "Structure Review · Level 1",
+     meta: "PDF file: download it and solve it fully",
+     href: "reviews/struct-lvl1-i11.html",
+     btn: "افتح",
+     nw: 1
+    }, {
+     nm: "Structure Review (1) · Momentum, Collisions and Rotation",
+     meta: "8 questions · practice with 2 attempts · free navigation",
+     href: "reviews/struct1-i11.html"
+    }, {
+     nm: "Structure Review (1) Questions · PDF",
+     meta: "To study and print · same code",
+     href: "reviews/struct1-i11-pdf.html",
+     btn: "افتح"
+    } ]
+   }
+  }
+ };
+ [ "exams", "hw", "games", "hk", "comp", "rev", "struct" ].forEach(k => {
+  [ 2, 3 ].forEach(t => {
+   DATA[k + "_t" + t] = {
+    t: DATA[k].t,
+    tracks: {
+     b12: [],
+     i12: [],
+     b11: [],
+     i11: []
+    }
+   };
+  });
+ });
+ const LIVE = location.hostname.endsWith("github.io");
+ const EN = {
+  "الصف 12 متقدم · بريدج": "Grade 12 Advanced · Bridge",
+  "الصف 12 متقدم · إنسباير": "Grade 12 Advanced · Inspire",
+  "الصف 11 متقدم · بريدج": "Grade 11 Advanced · Bridge",
+  "الصف 11 متقدم · إنسباير": "Grade 11 Advanced · Inspire",
+  "الامتحانات": "Exams",
+  "الواجبات": "Homework",
+  "تحدي القمة": "Summit Challenge",
+  "الهيكل المعتمد من وزارة التربية والتعليم": "Official MoE Exam Coverage",
+  "امتحانات شاملة لسنوات سابقة": "Past Comprehensive Exams",
+  "مراجعات لدروس محددة": "Lesson Reviews",
+  "مراجعة الهياكل": "Coverage Reviews",
+  "اختبار الوزارة 2023-2024": "Ministry Exam 2023-2024",
+  "6 أسئلة · 60 درجة": "6 questions · 60 marks",
+  "اختبار إلكتروني 4 · مراجعة نهائية": "Electronic Exam 4 · Final Review",
+  "9 أسئلة · 27 درجة": "9 questions · 27 marks",
+  "واجب أسطح تساوي الجهد": "Homework: Equipotential Surfaces",
+  "5 أسئلة · 25 درجة": "5 questions · 25 marks",
+  "واجب حصة الأحد": "Sunday Lesson Homework",
+  "واجب حصة الخميس": "Thursday Lesson Homework",
+  "4 أسئلة · 25 درجة": "4 questions · 25 marks",
+  "5 أسئلة · 30 درجة": "5 questions · 30 marks",
+  "تحدي القمة ": "Summit Challenge ",
+  "46 سؤال مراجعة · شهادة تفوق": "46 review questions · certificate",
+  "هيكل اختبار نهاية الفصل الأول · 12 متقدم بريدج": "End of Term 1 Exam Coverage · Grade 12 Bridge",
+  "هيكل اختبار نهاية الفصل الأول · 11 متقدم بريدج": "End of Term 1 Exam Coverage · Grade 11 Bridge",
+  "2026-2027 · عرض وتحميل PDF": "2026-2027 · view and download PDF",
+  "بنك أسئلة إلكتروني لامتحان 2019-2020": "Electronic Question Bank · 2019-2020 Exam",
+  "16 شاشة · 50 درجة": "16 screens · 50 marks",
+  "امتحان 2019-2020 · PDF": "2019-2020 Exam · PDF",
+  "ورقة الامتحان للمذاكرة والطباعة": "Exam paper to study and print · same code",
+  "نموذج إجابة امتحان 2019-2020 · PDF": "2019-2020 Answer Key · PDF",
+  "دليل التصحيح من الوزارة": "Ministry marking guide · same code",
+  "مراجعة (1) · الدروس 2.5 و2.7 و2.8 و2.9": "Review (1) · Lessons 2.5, 2.7, 2.8 and 2.9",
+  "42 سؤالًا · 44 درجة": "42 questions · 44 marks",
+  "مراجعة (1) · العزم والاتزان": "Review (1) · Torque and Equilibrium",
+  "7 أسئلة · 7 درجات · 5 دقائق لكل سؤال": "7 questions · 7 marks · 5 min per question",
+  "ملف أسئلة مراجعة (1) · PDF": "Review (1) Questions · PDF",
+  "للمذاكرة والطباعة": "To study and print",
+  "مراجعة الهيكل (1) · الزخم والتصادمات والحركة الدورانية": "Coverage Review (1) · Momentum, Collisions and Rotation",
+  "8 أسئلة · تدريب بمحاولتين · تنقّل حر بين الأسئلة": "8 questions · practice with 2 attempts · free navigation",
+  "ملف أسئلة مراجعة الهيكل (1) · PDF": "Coverage Review (1) Questions · PDF",
+  "للمذاكرة والطباعة": "To study and print · same code",
+  "مراجعة الأسئلة الكتابية · السؤال الأول والثاني": "Written Questions Review · Q1 & Q2",
+  "ملف PDF كتابي: نزّله وحلّه كامل": "Written PDF: download it and solve it fully",
+  "مراجعة الأسئلة الكتابية · السؤال الثالث والرابع": "Written Questions Review · Q3 & Q4",
+  "قريبًا إن شاء الله": "Coming soon",
+  "مراجعة الأسئلة الإلكترونية · السؤالان 15 و16 · الجهد وطاقة الوضع الكهربائية": "Electronic Questions Review · Q15 & Q16 · Electric Potential and Potential Energy",
+  "مراجعة هيكل مستوى 1": "Coverage Review · Level 1",
+  "ملف PDF: نزّله وحلّه كامل": "PDF file: download it and solve it fully",
+  "جديد": "New",
+  "افتح": "Open",
+  "مراجعة الهيكل · السؤالان 15 و16 · الجهد وطاقة الوضع الكهربائية": "Coverage Review · Q15 & Q16 · Electric Potential and Potential Energy",
+  "ابدأ": "Start",
+  "قريبًا": "Soon",
+  "اختار صفك:": "Choose your grade:",
+  "لسه مفيش حاجة هنا، قريبًا إن شاء الله.": "Nothing here yet — coming soon.",
+  "نسخة تجريبية: زرار «ابدأ» هيشتغل بعد رفع الموقع على GitHub.": "Preview copy: the Start button works on the live site.",
+  "الرقم متحدد، انسخه.": "Number selected — copy it.",
+  "تم نسخ الرقم ✔": "Number copied ✔"
+ };
+ const L = x => document.documentElement.lang === "en" && EN[x] || x;
+ const panel = document.getElementById("panel");
+ let track = null;
+ try {
+  track = localStorage.getItem("eg_track");
+ } catch (e) {}
+ function renderList(box, list) {
+  box.innerHTML = "";
+  if (!list.length) {
+   const e = document.createElement("p");
+   e.className = "note";
+   e.textContent = L("لسه مفيش حاجة هنا، قريبًا إن شاء الله.");
+   box.appendChild(e);
+   return;
+  }
+  list.forEach(it => {
+   const r = document.createElement("div");
+   r.className = "item";
+   const l = document.createElement("div");
+   l.style.minWidth = "0";
+   const n = document.createElement("div");
+   n.className = "nm";
+   n.textContent = L(it.nm);
+   if (it.nw) {
+    const t = document.createElement("span");
+    t.className = "newtag";
+    t.textContent = L("جديد");
+    n.appendChild(t);
+   }
+   const m = document.createElement("div");
+   m.className = "meta";
+   m.textContent = L(it.meta);
+   l.append(n, m);
+   const a = document.createElement("a");
+   a.className = "go";
+   a.textContent = L(it.btn || "ابدأ");
+   a.href = it.href;
+   if (!LIVE || !it.href) {
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("href");
+    if (!it.href) a.textContent = L("قريبًا");
+   }
+   r.append(l, a);
+   box.appendChild(r);
+  });
+ }
+ document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => {
+  const open = c.getAttribute("aria-expanded") === "true";
+  document.querySelectorAll(".card").forEach(x => x.setAttribute("aria-expanded", "false"));
+  if (open) {
+   panel.hidden = true;
+   return;
+  }
+  c.setAttribute("aria-expanded", "true");
+  const d = DATA[c.dataset.k];
+  panel.innerHTML = "";
+  const h = document.createElement("h3");
+  h.textContent = L(d.t);
+  panel.appendChild(h);
+  const q = document.createElement("p");
+  q.className = "ask";
+  q.textContent = L("اختار صفك:");
+  panel.appendChild(q);
+  const bar = document.createElement("div");
+  bar.className = "trk";
+  panel.appendChild(bar);
+  const box = document.createElement("div");
+  panel.appendChild(box);
+  const pick = k => {
+   track = k;
+   try {
+    localStorage.setItem("eg_track", k);
+   } catch (e) {}
+   badges();
+   startLabel();
+   bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === k ? "true" : "false"));
+   renderList(box, d.tracks[k] || []);
+  };
+  TR.forEach(([k, lab]) => {
+   const b = document.createElement("button");
+   b.type = "button";
+   b.dataset.t = k;
+   b.textContent = L(lab);
+   const n = (d.tracks[k] || []).length;
+   if (n) {
+    const s = document.createElement("span");
+    s.className = "cnt";
+    s.textContent = n;
+    b.appendChild(s);
+   }
+   b.setAttribute("aria-pressed", "false");
+   b.addEventListener("click", () => pick(k));
+   bar.appendChild(b);
+  });
+  try {
+   track = localStorage.getItem("eg_track") || track;
+  } catch (e) {}
+  if (track && d.tracks[track]) pick(track);
+  if (!LIVE) {
+   const p = document.createElement("p");
+   p.className = "note";
+   p.textContent = L("نسخة تجريبية: زرار «ابدأ» هيشتغل بعد رفع الموقع على GitHub.");
+   panel.appendChild(p);
+  }
+  c.after(panel);
+  panel.hidden = false;
+  panel.classList.remove("open");
+  void panel.offsetWidth;
+  panel.classList.add("open");
+  setTimeout(() => c.scrollIntoView({
+   behavior: "smooth",
+   block: "start"
+  }), 60);
+ }));
+ function badges() {
+  let t = null;
+  try {
+   t = localStorage.getItem("eg_track");
+  } catch (e) {}
+  document.querySelectorAll(".card").forEach(c => {
+   let b = c.querySelector(".top .bdg");
+   const n = t ? (DATA[c.dataset.k].tracks[t] || []).length : 0;
+   if (!t || !n) {
+    if (b) b.remove();
+    return;
+   }
+   if (!b) {
+    b = document.createElement("span");
+    b.className = "bdg";
+    c.querySelector(".top").appendChild(b);
+   }
+   b.textContent = n ? document.documentElement.lang === "en" ? n + (n > 1 ? " items" : " item") : n === 1 ? "عنصر واحد" : n === 2 ? "عنصران" : n < 11 ? n + " عناصر" : n + " عنصرًا" : document.documentElement.lang === "en" ? "soon" : "قريبًا";
+   b.classList.toggle("z", !n);
+  });
+ }
+ const gp = document.getElementById("gradePick"), gb = gp.querySelector(".gbtns");
+ const TT = {
+  b12: [ "12", "بريدج", "Bridge" ],
+  i12: [ "12", "إنسباير", "Inspire" ],
+  b11: [ "11", "بريدج", "Bridge" ],
+  i11: [ "11", "إنسباير", "Inspire" ]
+ };
+ function startLabel() {
+  let t = null;
+  try {
+   t = localStorage.getItem("eg_track");
+  } catch (e) {}
+  const en = document.documentElement.lang === "en";
+  gb.innerHTML = "";
+  TR.forEach(([k, l]) => {
+   const x = TT[k], b = document.createElement("button");
+   b.type = "button";
+   b.className = "gt " + (k[0] === "b" ? "br" : "in");
+   b.setAttribute("aria-pressed", k === t ? "true" : "false");
+   b.setAttribute("aria-label", L(l));
+   b.innerHTML = '<span class="gn"></span><span class="gx"><b></b><small></small></span><span class="ok" aria-hidden="true">✓</span>';
+   b.querySelector(".gn").textContent = x[0];
+   b.querySelector("b").textContent = en ? x[2] : x[1];
+   b.querySelector("small").textContent = en ? "Grade " + x[0] + " Advanced" : "الصف " + x[0] + " متقدم";
+   b.onclick = () => {
+    try {
+     localStorage.setItem("eg_track", k);
+    } catch (e) {}
+    track = k;
+    startLabel();
+    badges();
+    const t1 = document.querySelector('.term[data-term="1"]');
+    if (t1 && !t1.classList.contains("on")) {
+     t1.classList.add("on");
+     t1.querySelector(".term-h").setAttribute("aria-expanded", "true");
+    }
+    const sec = document.getElementById("sections");
+    sec.scrollIntoView({
+     behavior: "smooth",
+     block: "start"
+    });
+    sec.classList.remove("flash");
+    void sec.offsetWidth;
+    sec.classList.add("flash");
+   };
+   gb.appendChild(b);
+  });
+ }
+ startLabel();
+ badges();
+ (function() {
+  const nb = document.getElementById("newbar");
+  if (!nb) return;
+  const TL = {
+   b12: "12 بريدج",
+   i12: "12 إنسباير",
+   b11: "11 بريدج",
+   i11: "11 إنسباير"
+  };
+  const TE = {
+   b12: "12 Bridge",
+   i12: "12 Inspire",
+   b11: "11 Bridge",
+   i11: "11 Inspire"
+  };
+  function draw() {
+   const en = document.documentElement.lang === "en";
+   let h = "";
+   Object.keys(DATA).forEach(k => {
+    if (/_t\d$/.test(k)) return;
+    Object.keys(DATA[k].tracks).forEach(t => {
+     (DATA[k].tracks[t] || []).forEach(it => {
+      if (it.nw && it.href) h += '<a class="nbi" href="' + it.href + '"><span class="nbt">' + (en ? "New" : "جديد") + '</span><span class="nbn">' + L(it.nm) + '</span><span class="nbg">' + (en ? TE[t] : TL[t]) + "</span></a>";
+     });
+    });
+   });
+   nb.innerHTML = h;
+   nb.hidden = !h;
+  }
+  draw();
+  document.addEventListener("eg-lang", draw);
+ })();
+ function cur() {
+  try {
+   return localStorage.getItem("eg_track");
+  } catch (e) {
+   return null;
+  }
+ }
+ function rows() {
+  const t = cur(), en = document.documentElement.lang === "en";
+  document.querySelectorAll(".grow").forEach(g => {
+   g.innerHTML = "";
+   const term = g.closest(".term");
+   term.classList.toggle("hasg", !!t);
+   TR.forEach(([k, l]) => {
+    const x = TT[k], b = document.createElement("button");
+    b.type = "button";
+    b.className = "gt " + (k[0] === "b" ? "br" : "in");
+    b.setAttribute("aria-pressed", k === t ? "true" : "false");
+    b.setAttribute("aria-label", L(l));
+    b.innerHTML = '<span class="gn"></span><span class="gx"><b></b><small></small></span><span class="ok" aria-hidden="true">✓</span>';
+    b.querySelector(".gn").textContent = x[0];
+    b.querySelector("b").textContent = en ? x[2] : x[1];
+    b.querySelector("small").textContent = en ? "Grade " + x[0] + " Advanced" : "الصف " + x[0] + " متقدم";
+    b.onclick = () => {
+     try {
+      localStorage.setItem("eg_track", k);
+     } catch (e) {}
+     track = k;
+     const p = document.getElementById("panel");
+     p.hidden = true;
+     document.querySelectorAll(".card").forEach(c => c.setAttribute("aria-expanded", "false"));
+     rows();
+     badges();
+     const s = term.querySelector(".secs");
+     setTimeout(() => s.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+     }), 120);
+    };
+    g.appendChild(b);
+   });
+  });
+ }
+ rows();
+ document.addEventListener("eg-lang", rows);
+ document.addEventListener("eg-lang", () => {
+  startLabel();
+  badges();
+ });
+ document.addEventListener("eg-lang", () => {
+  const c = document.querySelector('.card[aria-expanded="true"]');
+  if (c) {
+   c.setAttribute("aria-expanded", "false");
+   c.click();
+  }
+ });
+ document.getElementById("copy").addEventListener("click", () => {
+  const msg = document.getElementById("copyMsg");
+  const fb = () => {
+   const r = document.createRange();
+   r.selectNodeContents(document.getElementById("num"));
+   const s = getSelection();
+   s.removeAllRanges();
+   s.addRange(r);
+   msg.textContent = L("الرقم متحدد، انسخه.");
+  };
+  try {
+   navigator.clipboard.writeText("0507670323").then(() => {
+    msg.textContent = L("تم نسخ الرقم ✔");
+   }, fb);
+  } catch (e) {
+   fb();
+  }
+ });
 })();
 </script>
 
@@ -1039,223 +1533,759 @@ document.getElementById('copy').addEventListener('click',()=>{
   </div>
 </div>
 <script>
-(function(){
-const pad=n=>String(n).padStart(2,'0');
-const tf=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
-const mk=(l,o)=>{try{return new Intl.DateTimeFormat(l,Object.assign({timeZone:'Asia/Dubai'},o))}catch(e){return null}};
-const DF={ar:{w:mk('ar-AE-u-nu-latn',{weekday:'long'}),d:mk('ar-AE-u-nu-latn',{day:'numeric'}),m:mk('ar-AE-u-nu-latn',{month:'long',year:'numeric'})},en:{w:mk('en-GB',{weekday:'long'}),d:mk('en-GB',{day:'numeric'}),m:mk('en-GB',{month:'long',year:'numeric'})}};
-const hH=document.getElementById('hH'),hM=document.getElementById('hM'),hS=document.getElementById('hS');
-function tick(){const now=new Date();const p={};tf.formatToParts(now).forEach(x=>p[x.type]=x.value);
-  const h=(+p.hour)%24,m=+p.minute,sc=+p.second;
-  if(sc===0&&window.__lastPulse!==m){window.__lastPulse=m;firePulse();}
-  hH.setAttribute('transform','rotate('+((h%12)*30+m*0.5)+' 150 150)');hM.setAttribute('transform','rotate('+(m*6+sc*0.1)+' 150 150)');hS.setAttribute('transform','rotate('+(sc*6)+' 150 150)');
-  for(const [k,x] of [['ar','A'],['en','E']]){const F=DF[k];if(!F.w)continue;document.getElementById('dDay'+x).textContent=F.w.format(now);document.getElementById('dNum'+x).textContent=F.d.format(now);document.getElementById('dMon'+x).textContent=F.m.format(now).replace(/\s*م$/,'');}}
-function firePulse(){const el=document.querySelector('.clockbox .pulse');if(!el)return;el.classList.remove('fire');void el.offsetWidth;el.classList.add('fire');}
-tick();setInterval(tick,1000);setTimeout(firePulse,1200);
-const box=document.getElementById('calcBox'),btn=document.getElementById('calcBtn'),ex=document.getElementById('cEx'),rs=document.getElementById('cRs');
-let expr='',ans=0,done=false;
-const show=()=>{ex.textContent=expr.replace(/E/g,'×10^')};
-const toggle=o=>{box.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false')};
-btn.onclick=()=>toggle(box.hidden);document.getElementById('calcX').onclick=()=>toggle(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-const D=Math.PI/180;
-function fmt(v){if(!isFinite(v))return 'Math ERROR';if(v===0)return '0';const a=Math.abs(v);
-  if(a>=1e10||a<1e-4){const q=v.toExponential(5).split('e');return (+q[0])+' × 10^'+(+q[1])}return String(+v.toPrecision(10))}
-const F={asin:x=>Math.asin(x)/D,acos:x=>Math.acos(x)/D,atan:x=>Math.atan(x)/D,sin:x=>Math.sin(x*D),cos:x=>Math.cos(x*D),tan:x=>Math.tan(x*D),log:x=>Math.log10(x),ln:x=>Math.log(x),'√':x=>Math.sqrt(x)};
-const FN=['asin','acos','atan','sin','cos','tan','log','ln','√'];
-function calc(src){
-  const t=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');let i=0;
-  const eat=c=>{if(t[i]===c){i++;return true}return false};
-  const startsPrim=()=>i<t.length&&(/[0-9.(π]/.test(t[i])||t.startsWith('Ans',i)||FN.some(f=>t.startsWith(f,i)));
-  function num(){const st=i;while(/[0-9.]/.test(t[i]||''))i++;if(st===i)throw 0;let v=parseFloat(t.slice(st,i));if(isNaN(v))throw 0;return v}
-  function prim(){
-    if(eat('('))return close(e0());
-    for(const f of FN)if(t.startsWith(f,i)){i+=f.length;eat('(');return F[f](close(e0()))}
-    if(eat('π'))return Math.PI;if(t.startsWith('Ans',i)){i+=3;return ans}
-    let v=num();
-    if(t[i]==='E'){i++;let sg=1;if(eat('-'))sg=-1;else eat('+');const st=i;while(/[0-9]/.test(t[i]||''))i++;if(st===i)throw 0;v*=Math.pow(10,sg*parseInt(t.slice(st,i),10))}
-    return v}
-  function close(v){eat(')');return v}
-  function pw(){let v=prim();while(eat('^'))v=Math.pow(v,un());while(startsPrim())v*=pw();return v}
-  function un(){if(eat('-'))return -un();if(eat('+'))return un();return pw()}
-  function term(){let v=un();for(;;){if(eat('*'))v*=un();else if(eat('/'))v/=un();else return v}}
-  function e0(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('-'))v-=term();else return v}}
-  const v=e0();if(i<t.length)throw 0;return v}
-box.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
-  if(k==='ac'){expr='';rs.textContent='0';done=false;return show()}
-  if(k==='del'){expr=expr.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|Ans|.)$/,'');return show()}
-  if(k==='='){if(!expr)return;try{const v=calc(expr);ans=v;rs.textContent=fmt(v);done=true}catch(_){rs.textContent='Syntax ERROR'}return}
-  if(done&&!/^[×÷+−^]/.test(k)&&k!=='E')expr='';else if(done&&/^[×÷+−^]/.test(k))expr='Ans';
-  done=false;expr+=k;show()});
-window.__calc=calc;
-window.__calcIns=v=>{if(done)expr='';done=false;expr+=v;show();};
-})();
-</script>
-
-<script>
-(function(){
-const cv=document.getElementById('field');if(!cv)return;const cx=cv.getContext('2d');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,dpr=1,Q=[{x:.3,y:.5,q:1},{x:.7,y:.5,q:-1}],lines=[],drag=-1,t0=performance.now();
-const N=18,R0=14;
-function size(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;compute()}
-function P(c){return{x:c.x*W,y:c.y*H}}
-function E(x,y){let ex=0,ey=0;for(const c of Q){const p=P(c),dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy,r=Math.sqrt(r2);if(r<1)continue;const k=c.q/(r2*r);ex+=k*dx;ey+=k*dy}return[ex,ey]}
-function dir(x,y){const[a,b]=E(x,y),m=Math.hypot(a,b);return m<1e-12?null:[a/m,b/m]}
-function compute(){lines=[];const ds=3,M=Math.max(W,H)*.8;
- for(const c of Q){if(c.q<=0)continue;const p=P(c);
-  for(let i=0;i<N;i++){const an=(i+.5)*2*Math.PI/N;let x=p.x+R0*Math.cos(an),y=p.y+R0*Math.sin(an);const pts=[[x,y]];
-   for(let s=0;s<3000;s++){const d1=dir(x,y);if(!d1)break;const mx=x+d1[0]*ds/2,my=y+d1[1]*ds/2;const d2=dir(mx,my);if(!d2)break;x+=d2[0]*ds;y+=d2[1]*ds;pts.push([x,y]);
-    if(x<-M||y<-M||x>W+M||y>H+M)break;let hit=false;for(const o of Q){if(o.q<0){const op=P(o);if(Math.hypot(x-op.x,y-op.y)<R0-2){hit=true;break}}}if(hit)break}
-   let L=[0];for(let j=1;j<pts.length;j++)L.push(L[j-1]+Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]));lines.push({pts,L})}}}
-function at(l,d){const L=l.L;let lo=0,hi=L.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(L[m]<d)lo=m;else hi=m}const f=(d-L[lo])/((L[hi]-L[lo])||1),a=l.pts[lo],b=l.pts[hi];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]}
-function draw(now){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
- cx.lineWidth=1.4;cx.strokeStyle='rgba(232,205,140,.38)';
- for(const l of lines){cx.beginPath();l.pts.forEach((p,j)=>j?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke()}
- cx.fillStyle='rgba(232,205,140,.85)';
- for(const l of lines){const T=l.L[l.L.length-1];if(T<60)continue;const[x,y,a]=at(l,Math.min(T*.5,140));cx.save();cx.translate(x,y);cx.rotate(a);cx.beginPath();cx.moveTo(6,0);cx.lineTo(-4,-4.5);cx.lineTo(-4,4.5);cx.closePath();cx.fill();cx.restore()}
- if(!RM){const tt=(now-t0)/1000;for(const l of lines){const T=l.L[l.L.length-1];if(T<30)continue;for(let k=0;k<Math.ceil(T/160);k++){const d=((tt*55+k*160+l.L.length*7)%T);const[x,y]=at(l,d);const g=cx.createRadialGradient(x,y,0,x,y,5);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(232,205,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,5,0,7);cx.fill()}}}
- for(const c of Q){const p=P(c),col=c.q>0?['#ff5d6c','#c81e3a']:['#5cb8ff','#1d5fd6'];const g=cx.createRadialGradient(p.x,p.y,4,p.x,p.y,34);g.addColorStop(0,col[0]+'aa');g.addColorStop(1,col[0]+'00');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,34,0,7);cx.fill();
-  cx.fillStyle=col[1];cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.arc(p.x,p.y,R0,0,7);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='800 20px "JetBrains Mono",monospace';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(c.q>0?'+':'−',p.x,p.y+1)}
- requestAnimationFrame(draw)}
-function hit(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<Q.length;i++){const p=P(Q[i]);if(Math.hypot(x-p.x,y-p.y)<34)return i}return -1}
-cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(hit(t)>=0)e.preventDefault()},{passive:false});
-cv.addEventListener('pointerdown',e=>{const i=hit(e);if(i<0)return;drag=i;cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
-cv.addEventListener('pointermove',e=>{if(drag<0)return;const r=cv.getBoundingClientRect();let x=(e.clientX-r.left)/W,y=(e.clientY-r.top)/H;x=Math.min(.95,Math.max(.05,x));y=Math.min(.9,Math.max(.1,y));
- const o=Q[1-drag];if(Math.hypot((x-o.x)*W,(y-o.y)*H)<2*R0+6)return;Q[drag].x=x;Q[drag].y=y;compute()});
-const end=()=>{drag=-1;cv.classList.remove('drag')};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-document.querySelectorAll('.ftog button').forEach(b=>b.onclick=()=>{Q[1].q=b.dataset.m==='pm'?-1:1;document.querySelectorAll('.ftog button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));compute()});
-new ResizeObserver(size).observe(cv);size();requestAnimationFrame(draw);
-window.__field=()=>({Q,lines:lines.length,ends:lines.map(l=>l.pts[l.pts.length-1])});
-})();
-</script>
-
-<script>
-(function(){
-const box=document.getElementById('calcBox');if(!box)return;
-const tabs=[...box.querySelectorAll('.ctabs button')];
-tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on?'true':'false');document.getElementById(x.dataset.p).hidden=!on})});
-const goCalc=()=>tabs[0].click();
-const en=()=>document.documentElement.lang==='en';
-// factor = value of 1 unit in SI
-const U=[
- ['الطول','Length','m',[['km',1e3],['m',1],['cm',1e-2],['mm',1e-3],['μm',1e-6],['nm',1e-9]]],
- ['المساحة','Area','m²',[['km²',1e6],['m²',1],['cm²',1e-4],['mm²',1e-6]]],
- ['الحجم','Volume','m³',[['m³',1],['L',1e-3],['cm³ = mL',1e-6],['mm³',1e-9]]],
- ['الكتلة','Mass','kg',[['t (طن)',1e3],['kg',1],['g',1e-3],['mg',1e-6],['μg',1e-9]]],
- ['الزمن','Time','s',[['h',3600],['min',60],['s',1],['ms',1e-3],['μs',1e-6],['ns',1e-9]]],
- ['السرعة','Speed','m/s',[['km/h',1/3.6],['m/s',1],['cm/s',1e-2]]],
- ['الشحنة','Charge','C',[['C',1],['mC',1e-3],['μC',1e-6],['nC',1e-9],['pC',1e-12]]],
- ['كثافة الشحنة السطحية','Surface charge density','C/m²',[['C/m²',1],['mC/m²',1e-3],['μC/m²',1e-6],['nC/m²',1e-9],['μC/cm²',1e-2]]],
- ['المجال الكهربائي','Electric field','N/C',[['N/C = V/m',1],['kN/C = kV/m',1e3],['MN/C = MV/m',1e6],['V/cm',1e2],['V/mm',1e3]]],
- ['الجهد الكهربائي','Electric potential','V',[['MV',1e6],['kV',1e3],['V',1],['mV',1e-3],['μV',1e-6]]],
- ['الطاقة','Energy','J',[['MJ',1e6],['kJ',1e3],['J',1],['mJ',1e-3],['μJ',1e-6]]],
- ['السعة الكهربائية','Capacitance','F',[['F',1],['mF',1e-3],['μF',1e-6],['nF',1e-9],['pF',1e-12]]],
- ['القوة','Force','N',[['MN',1e6],['kN',1e3],['N',1],['mN',1e-3],['μN',1e-6]]],
- ['الزاوية','Angle','rad',[['rad',1],['° (degree)',Math.PI/180],['rev (دورة)',2*Math.PI]]]
-];
-const cat=document.getElementById('uCat'),fr=document.getElementById('uFrom'),to=document.getElementById('uTo'),val=document.getElementById('uVal'),res=document.getElementById('uRes'),fac=document.getElementById('uFac');
-const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
-const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
-function sci(v,sig){if(!isFinite(v))return '—';if(v===0)return '0';const a=Math.abs(v);if(a>=1e-3&&a<1e5)return String(+v.toPrecision(sig));const [m,e]=v.toExponential(sig-1).split('e');return (+m)+' × 10'+sup(+e)}
-function factorStr(f){const l=Math.log10(f);if(Math.abs(l-Math.round(l))<1e-9){const n=Math.round(l);return n===0?'1':'10'+sup(n)}return sci(f,6)}
-function fillCat(){const k=cat.value||0;cat.innerHTML='';U.forEach((u,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(en()?u[1]:u[0])+' ('+u[2]+')';cat.appendChild(o)});cat.value=k}
-function fillUnits(){const u=U[+cat.value][3];[fr,to].forEach(sel=>{sel.innerHTML='';u.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x[0];sel.appendChild(o)})});
- const si=u.findIndex(x=>x[1]===1);fr.value=si===0?1:0;to.value=si<0?1:si;calcConv()}
-let last=null;
-function calcConv(){const u=U[+cat.value][3],a=u[+fr.value],b=u[+to.value];
- const t=(val.value||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[×x]\s*10\^?/i,'e').replace(/,/g,'.').replace(/\s/g,'');
- const v=parseFloat(t);const f=a[1]/b[1];
- fac.textContent='1 '+a[0].split(' ')[0]+' = '+factorStr(f)+' '+b[0].split(' ')[0];
- if(!t||isNaN(v)){res.textContent='—';last=null;return}
- last=v*f;res.textContent=sci(last,4)+' '+b[0].split(' ')[0]}
-cat.onchange=fillUnits;fr.onchange=to.onchange=calcConv;val.oninput=calcConv;
-document.getElementById('uSwap').onclick=()=>{const x=fr.value;fr.value=to.value;to.value=x;calcConv()};
-document.getElementById('uUse').onclick=()=>{if(last===null)return;const e=last.toExponential(6).split('e');window.__calcIns('('+(+e[0])+'E'+(+e[1])+')');goCalc()};
-fillCat();cat.value=0;fillUnits();
-document.addEventListener('eg-lang',()=>{fillCat();calcConv()});
-window.__conv={U,set:(c,f,t,v)=>{cat.value=c;fillUnits();fr.value=f;to.value=t;val.value=v;calcConv();return res.textContent+' | '+fac.textContent}};
-})();
-</script>
-
-<script>
-(function(){
-// Physics exam, End of Term 1, Monday 7 Dec 2026, UAE time (UTC+4): grade 11 starts 09:00, grade 12 starts 12:00
-const T={'11':Date.parse('2026-12-07T09:00:00+04:00'),'12':Date.parse('2026-12-07T12:00:00+04:00')};
-const pad=n=>String(n).padStart(2,'0');
-function run(){const now=Date.now();for(const g in T){const el=document.getElementById('cd'+g);if(!el)continue;let d=T[g]-now;
-  if(d<=0){const en=document.documentElement.lang==='en';el.outerHTML='<div class="cd-done" id="cd'+g+'">'+(en?'Good luck, doctors! ':'بالتوفيق يا دكاترة ')+'</div>';continue}
-  const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
-  el.querySelectorAll('b').forEach((b,i)=>b.textContent=i?pad(v[i]):v[i]);}}
-run();setInterval(run,1000);
-})();
-</script>
-<script>
-(function(){
-const root=document.documentElement,btn=document.getElementById('lng');
-const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.ar=e.innerHTML);
-const A={title:'منصة أينشتاين الخليج',fieldLbl:'محاكاة لخطوط المجال الكهربائي بين شحنتين، تقدر تسحب الشحنات',calc:'الآلة الحاسبة'};
-const E={title:'Einstein Gulf Physics Platform',fieldLbl:'Electric field line simulation for two charges; you can drag the charges',calc:'Calculator'};
-function set(l,save){const en=l==='en';root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';
-  els.forEach(e=>e.innerHTML=en?e.dataset.en:e.dataset.ar);
-  const D=en?E:A;document.title=D.title;const f=document.getElementById('field');if(f)f.setAttribute('aria-label',D.fieldLbl);
-  const cb=document.getElementById('calcBtn');if(cb)cb.setAttribute('aria-label',D.calc);
-  btn.textContent=en?'العربية':'English';btn.setAttribute('aria-label',en?'التحويل إلى العربية':'Switch to English');btn.lang=en?'ar':'en';
-  if(save){try{localStorage.setItem('eg_lang',l)}catch(e){}}
-  document.dispatchEvent(new Event('eg-lang'));}
-btn.addEventListener('click',()=>set(root.lang==='en'?'ar':'en',true));
-let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('eg_lang')}catch(e){}}
-if(l==='en')set('en',false);
-})();
-</script>
-<script>
-document.querySelectorAll('.term-h').forEach(h=>h.addEventListener('click',()=>{const t=h.parentElement,on=!t.classList.contains('on');
-  t.classList.toggle('on',on);h.setAttribute('aria-expanded',on);
-  if(!on){const p=document.getElementById('panel');if(t.contains(p)){p.hidden=true;t.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-expanded','false'))}}
-  else setTimeout(()=>h.scrollIntoView({behavior:'smooth',block:'start'}),80);}));
-</script>
-<script>
-(function(){const els=document.querySelectorAll('main > section, main > figure, main > blockquote');
-els.forEach(e=>e.classList.add('rv'));
-if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-els.forEach(e=>io.observe(e));})();
-</script>
-<script>
-/* «في الفيزياء» تبدأ من تحت حرف الجيم في «الخليج» */
-(function(){
-var h=document.querySelector('.tflip .ta h1'); if(!h) return;
-var l1=h.querySelector('.l1'), sub=h.querySelector('.sub'); if(!l1||!sub) return;
-var cv=document.createElement('canvas').getContext('2d');
-function jWidth(){var cs=getComputedStyle(l1);cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-  return cv.measureText('\u0640\u062c').width-cv.measureText('\u0640').width;}
-function place(){
-  h.style.paddingLeft=''; sub.style.transform='';
-  var lr=l1.getBoundingClientRect(), sr=sub.getBoundingClientRect();
-  var over=Math.max(0,(sr.right-sr.left)-jWidth());   /* الجزء اللي بيطلع شمال العنوان */
-  h.style.paddingLeft=over+'px';                      /* عشان العنوان كله يتوسّط صح */
-  lr=l1.getBoundingClientRect(); sr=sub.getBoundingClientRect();
-  var dx=(lr.left+jWidth())-sr.right; sub.style.transform='translateX('+dx+'px)';
-  return sr.left+dx;
-}
-function fit(){
-  l1.style.fontSize='';
-  for(var i=0;i<12;i++){
-    if(place()>=10) return;
-    l1.style.fontSize=(parseFloat(getComputedStyle(l1).fontSize)*0.95)+'px';
+(function() {
+ const pad = n => String(n).padStart(2, "0");
+ const tf = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Dubai",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23"
+ });
+ const mk = (l, o) => {
+  try {
+   return new Intl.DateTimeFormat(l, Object.assign({
+    timeZone: "Asia/Dubai"
+   }, o));
+  } catch (e) {
+   return null;
   }
-}
-var t; function go(){clearTimeout(t);t=setTimeout(fit,60);}
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit();
-window.addEventListener('resize',go); document.addEventListener('eg-lang',go);
+ };
+ const DF = {
+  ar: {
+   w: mk("ar-AE-u-nu-latn", {
+    weekday: "long"
+   }),
+   d: mk("ar-AE-u-nu-latn", {
+    day: "numeric"
+   }),
+   m: mk("ar-AE-u-nu-latn", {
+    month: "long",
+    year: "numeric"
+   })
+  },
+  en: {
+   w: mk("en-GB", {
+    weekday: "long"
+   }),
+   d: mk("en-GB", {
+    day: "numeric"
+   }),
+   m: mk("en-GB", {
+    month: "long",
+    year: "numeric"
+   })
+  }
+ };
+ const hH = document.getElementById("hH"), hM = document.getElementById("hM"), hS = document.getElementById("hS");
+ function tick() {
+  const now = new Date;
+  const p = {};
+  tf.formatToParts(now).forEach(x => p[x.type] = x.value);
+  const h = +p.hour % 24, m = +p.minute, sc = +p.second;
+  if (sc === 0 && window.__lastPulse !== m) {
+   window.__lastPulse = m;
+   firePulse();
+  }
+  hH.setAttribute("transform", "rotate(" + (h % 12 * 30 + m * .5) + " 150 150)");
+  hM.setAttribute("transform", "rotate(" + (m * 6 + sc * .1) + " 150 150)");
+  hS.setAttribute("transform", "rotate(" + sc * 6 + " 150 150)");
+  for (const [k, x] of [ [ "ar", "A" ], [ "en", "E" ] ]) {
+   const F = DF[k];
+   if (!F.w) continue;
+   document.getElementById("dDay" + x).textContent = F.w.format(now);
+   document.getElementById("dNum" + x).textContent = F.d.format(now);
+   document.getElementById("dMon" + x).textContent = F.m.format(now).replace(/\s*م$/, "");
+  }
+ }
+ function firePulse() {
+  const el = document.querySelector(".clockbox .pulse");
+  if (!el) return;
+  el.classList.remove("fire");
+  void el.offsetWidth;
+  el.classList.add("fire");
+ }
+ tick();
+ setInterval(tick, 1e3);
+ setTimeout(firePulse, 1200);
+ const box = document.getElementById("calcBox"), btn = document.getElementById("calcBtn"), ex = document.getElementById("cEx"), rs = document.getElementById("cRs");
+ let expr = "", ans = 0, done = false;
+ const show = () => {
+  ex.textContent = expr.replace(/E/g, "×10^");
+ };
+ const toggle = o => {
+  box.hidden = !o;
+  btn.setAttribute("aria-expanded", o ? "true" : "false");
+ };
+ btn.onclick = () => toggle(box.hidden);
+ document.getElementById("calcX").onclick = () => toggle(false);
+ document.addEventListener("keydown", e => {
+  if (e.key === "Escape") toggle(false);
+ });
+ const D = Math.PI / 180;
+ function fmt(v) {
+  if (!isFinite(v)) return "Math ERROR";
+  if (v === 0) return "0";
+  const a = Math.abs(v);
+  if (a >= 1e10 || a < 1e-4) {
+   const q = v.toExponential(5).split("e");
+   return +q[0] + " × 10^" + +q[1];
+  }
+  return String(+v.toPrecision(10));
+ }
+ const F = {
+  asin: x => Math.asin(x) / D,
+  acos: x => Math.acos(x) / D,
+  atan: x => Math.atan(x) / D,
+  sin: x => Math.sin(x * D),
+  cos: x => Math.cos(x * D),
+  tan: x => Math.tan(x * D),
+  log: x => Math.log10(x),
+  ln: x => Math.log(x),
+  "√": x => Math.sqrt(x)
+ };
+ const FN = [ "asin", "acos", "atan", "sin", "cos", "tan", "log", "ln", "√" ];
+ function calc(src) {
+  const t = src.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  let i = 0;
+  const eat = c => {
+   if (t[i] === c) {
+    i++;
+    return true;
+   }
+   return false;
+  };
+  const startsPrim = () => i < t.length && (/[0-9.(π]/.test(t[i]) || t.startsWith("Ans", i) || FN.some(f => t.startsWith(f, i)));
+  function num() {
+   const st = i;
+   while (/[0-9.]/.test(t[i] || "")) i++;
+   if (st === i) throw 0;
+   let v = parseFloat(t.slice(st, i));
+   if (isNaN(v)) throw 0;
+   return v;
+  }
+  function prim() {
+   if (eat("(")) return close(e0());
+   for (const f of FN) if (t.startsWith(f, i)) {
+    i += f.length;
+    eat("(");
+    return F[f](close(e0()));
+   }
+   if (eat("π")) return Math.PI;
+   if (t.startsWith("Ans", i)) {
+    i += 3;
+    return ans;
+   }
+   let v = num();
+   if (t[i] === "E") {
+    i++;
+    let sg = 1;
+    if (eat("-")) sg = -1; else eat("+");
+    const st = i;
+    while (/[0-9]/.test(t[i] || "")) i++;
+    if (st === i) throw 0;
+    v *= Math.pow(10, sg * parseInt(t.slice(st, i), 10));
+   }
+   return v;
+  }
+  function close(v) {
+   eat(")");
+   return v;
+  }
+  function pw() {
+   let v = prim();
+   while (eat("^")) v = Math.pow(v, un());
+   while (startsPrim()) v *= pw();
+   return v;
+  }
+  function un() {
+   if (eat("-")) return -un();
+   if (eat("+")) return un();
+   return pw();
+  }
+  function term() {
+   let v = un();
+   for (;;) {
+    if (eat("*")) v *= un(); else if (eat("/")) v /= un(); else return v;
+   }
+  }
+  function e0() {
+   let v = term();
+   for (;;) {
+    if (eat("+")) v += term(); else if (eat("-")) v -= term(); else return v;
+   }
+  }
+  const v = e0();
+  if (i < t.length) throw 0;
+  return v;
+ }
+ box.addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (!b) return;
+  const k = b.dataset.k;
+  if (k === "ac") {
+   expr = "";
+   rs.textContent = "0";
+   done = false;
+   return show();
+  }
+  if (k === "del") {
+   expr = expr.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|Ans|.)$/, "");
+   return show();
+  }
+  if (k === "=") {
+   if (!expr) return;
+   try {
+    const v = calc(expr);
+    ans = v;
+    rs.textContent = fmt(v);
+    done = true;
+   } catch (_) {
+    rs.textContent = "Syntax ERROR";
+   }
+   return;
+  }
+  if (done && !/^[×÷+−^]/.test(k) && k !== "E") expr = ""; else if (done && /^[×÷+−^]/.test(k)) expr = "Ans";
+  done = false;
+  expr += k;
+  show();
+ });
+ window.__calc = calc;
+ window.__calcIns = v => {
+  if (done) expr = "";
+  done = false;
+  expr += v;
+  show();
+ };
+})();
+</script>
+
+<script>
+(function() {
+ const cv = document.getElementById("field");
+ if (!cv) return;
+ const cx = cv.getContext("2d");
+ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W = 0, H = 0, dpr = 1, Q = [ {
+  x: .3,
+  y: .5,
+  q: 1
+ }, {
+  x: .7,
+  y: .5,
+  q: -1
+ } ], lines = [], drag = -1, t0 = performance.now();
+ const N = 18, R0 = 14;
+ function size() {
+  const r = cv.getBoundingClientRect();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width;
+  H = r.height;
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  compute();
+ }
+ function P(c) {
+  return {
+   x: c.x * W,
+   y: c.y * H
+  };
+ }
+ function E(x, y) {
+  let ex = 0, ey = 0;
+  for (const c of Q) {
+   const p = P(c), dx = x - p.x, dy = y - p.y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2);
+   if (r < 1) continue;
+   const k = c.q / (r2 * r);
+   ex += k * dx;
+   ey += k * dy;
+  }
+  return [ ex, ey ];
+ }
+ function dir(x, y) {
+  const [a, b] = E(x, y), m = Math.hypot(a, b);
+  return m < 1e-12 ? null : [ a / m, b / m ];
+ }
+ function compute() {
+  lines = [];
+  const ds = 3, M = Math.max(W, H) * .8;
+  for (const c of Q) {
+   if (c.q <= 0) continue;
+   const p = P(c);
+   for (let i = 0; i < N; i++) {
+    const an = (i + .5) * 2 * Math.PI / N;
+    let x = p.x + R0 * Math.cos(an), y = p.y + R0 * Math.sin(an);
+    const pts = [ [ x, y ] ];
+    for (let s = 0; s < 3e3; s++) {
+     const d1 = dir(x, y);
+     if (!d1) break;
+     const mx = x + d1[0] * ds / 2, my = y + d1[1] * ds / 2;
+     const d2 = dir(mx, my);
+     if (!d2) break;
+     x += d2[0] * ds;
+     y += d2[1] * ds;
+     pts.push([ x, y ]);
+     if (x < -M || y < -M || x > W + M || y > H + M) break;
+     let hit = false;
+     for (const o of Q) {
+      if (o.q < 0) {
+       const op = P(o);
+       if (Math.hypot(x - op.x, y - op.y) < R0 - 2) {
+        hit = true;
+        break;
+       }
+      }
+     }
+     if (hit) break;
+    }
+    let L = [ 0 ];
+    for (let j = 1; j < pts.length; j++) L.push(L[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]));
+    lines.push({
+     pts: pts,
+     L: L
+    });
+   }
+  }
+ }
+ function at(l, d) {
+  const L = l.L;
+  let lo = 0, hi = L.length - 1;
+  while (hi - lo > 1) {
+   const m = lo + hi >> 1;
+   if (L[m] < d) lo = m; else hi = m;
+  }
+  const f = (d - L[lo]) / (L[hi] - L[lo] || 1), a = l.pts[lo], b = l.pts[hi];
+  return [ a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0]) ];
+ }
+ function draw(now) {
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  cx.lineWidth = 1.4;
+  cx.strokeStyle = "rgba(232,205,140,.38)";
+  for (const l of lines) {
+   cx.beginPath();
+   l.pts.forEach((p, j) => j ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]));
+   cx.stroke();
+  }
+  cx.fillStyle = "rgba(232,205,140,.85)";
+  for (const l of lines) {
+   const T = l.L[l.L.length - 1];
+   if (T < 60) continue;
+   const [x, y, a] = at(l, Math.min(T * .5, 140));
+   cx.save();
+   cx.translate(x, y);
+   cx.rotate(a);
+   cx.beginPath();
+   cx.moveTo(6, 0);
+   cx.lineTo(-4, -4.5);
+   cx.lineTo(-4, 4.5);
+   cx.closePath();
+   cx.fill();
+   cx.restore();
+  }
+  if (!RM) {
+   const tt = (now - t0) / 1e3;
+   for (const l of lines) {
+    const T = l.L[l.L.length - 1];
+    if (T < 30) continue;
+    for (let k = 0; k < Math.ceil(T / 160); k++) {
+     const d = (tt * 55 + k * 160 + l.L.length * 7) % T;
+     const [x, y] = at(l, d);
+     const g = cx.createRadialGradient(x, y, 0, x, y, 5);
+     g.addColorStop(0, "rgba(255,255,255,.95)");
+     g.addColorStop(1, "rgba(232,205,140,0)");
+     cx.fillStyle = g;
+     cx.beginPath();
+     cx.arc(x, y, 5, 0, 7);
+     cx.fill();
+    }
+   }
+  }
+  for (const c of Q) {
+   const p = P(c), col = c.q > 0 ? [ "#ff5d6c", "#c81e3a" ] : [ "#5cb8ff", "#1d5fd6" ];
+   const g = cx.createRadialGradient(p.x, p.y, 4, p.x, p.y, 34);
+   g.addColorStop(0, col[0] + "aa");
+   g.addColorStop(1, col[0] + "00");
+   cx.fillStyle = g;
+   cx.beginPath();
+   cx.arc(p.x, p.y, 34, 0, 7);
+   cx.fill();
+   cx.fillStyle = col[1];
+   cx.strokeStyle = "#fff";
+   cx.lineWidth = 2.5;
+   cx.beginPath();
+   cx.arc(p.x, p.y, R0, 0, 7);
+   cx.fill();
+   cx.stroke();
+   cx.fillStyle = "#fff";
+   cx.font = '800 20px "JetBrains Mono",monospace';
+   cx.textAlign = "center";
+   cx.textBaseline = "middle";
+   cx.fillText(c.q > 0 ? "+" : "−", p.x, p.y + 1);
+  }
+  requestAnimationFrame(draw);
+ }
+ function hit(e) {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  for (let i = 0; i < Q.length; i++) {
+   const p = P(Q[i]);
+   if (Math.hypot(x - p.x, y - p.y) < 34) return i;
+  }
+  return -1;
+ }
+ cv.addEventListener("touchstart", e => {
+  const t = e.touches[0];
+  if (hit(t) >= 0) e.preventDefault();
+ }, {
+  passive: false
+ });
+ cv.addEventListener("pointerdown", e => {
+  const i = hit(e);
+  if (i < 0) return;
+  drag = i;
+  cv.setPointerCapture(e.pointerId);
+  cv.classList.add("drag");
+ });
+ cv.addEventListener("pointermove", e => {
+  if (drag < 0) return;
+  const r = cv.getBoundingClientRect();
+  let x = (e.clientX - r.left) / W, y = (e.clientY - r.top) / H;
+  x = Math.min(.95, Math.max(.05, x));
+  y = Math.min(.9, Math.max(.1, y));
+  const o = Q[1 - drag];
+  if (Math.hypot((x - o.x) * W, (y - o.y) * H) < 2 * R0 + 6) return;
+  Q[drag].x = x;
+  Q[drag].y = y;
+  compute();
+ });
+ const end = () => {
+  drag = -1;
+  cv.classList.remove("drag");
+ };
+ cv.addEventListener("pointerup", end);
+ cv.addEventListener("pointercancel", end);
+ document.querySelectorAll(".ftog button").forEach(b => b.onclick = () => {
+  Q[1].q = b.dataset.m === "pm" ? -1 : 1;
+  document.querySelectorAll(".ftog button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  compute();
+ });
+ new ResizeObserver(size).observe(cv);
+ size();
+ requestAnimationFrame(draw);
+ window.__field = () => ({
+  Q: Q,
+  lines: lines.length,
+  ends: lines.map(l => l.pts[l.pts.length - 1])
+ });
+})();
+</script>
+
+<script>
+(function() {
+ const box = document.getElementById("calcBox");
+ if (!box) return;
+ const tabs = [ ...box.querySelectorAll(".ctabs button") ];
+ tabs.forEach(b => b.onclick = () => {
+  tabs.forEach(x => {
+   const on = x === b;
+   x.setAttribute("aria-selected", on ? "true" : "false");
+   document.getElementById(x.dataset.p).hidden = !on;
+  });
+ });
+ const goCalc = () => tabs[0].click();
+ const en = () => document.documentElement.lang === "en";
+ const U = [ [ "الطول", "Length", "m", [ [ "km", 1e3 ], [ "m", 1 ], [ "cm", .01 ], [ "mm", .001 ], [ "μm", 1e-6 ], [ "nm", 1e-9 ] ] ], [ "المساحة", "Area", "m²", [ [ "km²", 1e6 ], [ "m²", 1 ], [ "cm²", 1e-4 ], [ "mm²", 1e-6 ] ] ], [ "الحجم", "Volume", "m³", [ [ "m³", 1 ], [ "L", .001 ], [ "cm³ = mL", 1e-6 ], [ "mm³", 1e-9 ] ] ], [ "الكتلة", "Mass", "kg", [ [ "t (طن)", 1e3 ], [ "kg", 1 ], [ "g", .001 ], [ "mg", 1e-6 ], [ "μg", 1e-9 ] ] ], [ "الزمن", "Time", "s", [ [ "h", 3600 ], [ "min", 60 ], [ "s", 1 ], [ "ms", .001 ], [ "μs", 1e-6 ], [ "ns", 1e-9 ] ] ], [ "السرعة", "Speed", "m/s", [ [ "km/h", 1 / 3.6 ], [ "m/s", 1 ], [ "cm/s", .01 ] ] ], [ "الشحنة", "Charge", "C", [ [ "C", 1 ], [ "mC", .001 ], [ "μC", 1e-6 ], [ "nC", 1e-9 ], [ "pC", 1e-12 ] ] ], [ "كثافة الشحنة السطحية", "Surface charge density", "C/m²", [ [ "C/m²", 1 ], [ "mC/m²", .001 ], [ "μC/m²", 1e-6 ], [ "nC/m²", 1e-9 ], [ "μC/cm²", .01 ] ] ], [ "المجال الكهربائي", "Electric field", "N/C", [ [ "N/C = V/m", 1 ], [ "kN/C = kV/m", 1e3 ], [ "MN/C = MV/m", 1e6 ], [ "V/cm", 100 ], [ "V/mm", 1e3 ] ] ], [ "الجهد الكهربائي", "Electric potential", "V", [ [ "MV", 1e6 ], [ "kV", 1e3 ], [ "V", 1 ], [ "mV", .001 ], [ "μV", 1e-6 ] ] ], [ "الطاقة", "Energy", "J", [ [ "MJ", 1e6 ], [ "kJ", 1e3 ], [ "J", 1 ], [ "mJ", .001 ], [ "μJ", 1e-6 ] ] ], [ "السعة الكهربائية", "Capacitance", "F", [ [ "F", 1 ], [ "mF", .001 ], [ "μF", 1e-6 ], [ "nF", 1e-9 ], [ "pF", 1e-12 ] ] ], [ "القوة", "Force", "N", [ [ "MN", 1e6 ], [ "kN", 1e3 ], [ "N", 1 ], [ "mN", .001 ], [ "μN", 1e-6 ] ] ], [ "الزاوية", "Angle", "rad", [ [ "rad", 1 ], [ "° (degree)", Math.PI / 180 ], [ "rev (دورة)", 2 * Math.PI ] ] ] ];
+ const cat = document.getElementById("uCat"), fr = document.getElementById("uFrom"), to = document.getElementById("uTo"), val = document.getElementById("uVal"), res = document.getElementById("uRes"), fac = document.getElementById("uFac");
+ const SUP = {
+  "-": "⁻",
+  0: "⁰",
+  1: "¹",
+  2: "²",
+  3: "³",
+  4: "⁴",
+  5: "⁵",
+  6: "⁶",
+  7: "⁷",
+  8: "⁸",
+  9: "⁹"
+ };
+ const sup = n => String(n).split("").map(c => SUP[c] || c).join("");
+ function sci(v, sig) {
+  if (!isFinite(v)) return "—";
+  if (v === 0) return "0";
+  const a = Math.abs(v);
+  if (a >= .001 && a < 1e5) return String(+v.toPrecision(sig));
+  const [m, e] = v.toExponential(sig - 1).split("e");
+  return +m + " × 10" + sup(+e);
+ }
+ function factorStr(f) {
+  const l = Math.log10(f);
+  if (Math.abs(l - Math.round(l)) < 1e-9) {
+   const n = Math.round(l);
+   return n === 0 ? "1" : "10" + sup(n);
+  }
+  return sci(f, 6);
+ }
+ function fillCat() {
+  const k = cat.value || 0;
+  cat.innerHTML = "";
+  U.forEach((u, i) => {
+   const o = document.createElement("option");
+   o.value = i;
+   o.textContent = (en() ? u[1] : u[0]) + " (" + u[2] + ")";
+   cat.appendChild(o);
+  });
+  cat.value = k;
+ }
+ function fillUnits() {
+  const u = U[+cat.value][3];
+  [ fr, to ].forEach(sel => {
+   sel.innerHTML = "";
+   u.forEach((x, i) => {
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = x[0];
+    sel.appendChild(o);
+   });
+  });
+  const si = u.findIndex(x => x[1] === 1);
+  fr.value = si === 0 ? 1 : 0;
+  to.value = si < 0 ? 1 : si;
+  calcConv();
+ }
+ let last = null;
+ function calcConv() {
+  const u = U[+cat.value][3], a = u[+fr.value], b = u[+to.value];
+  const t = (val.value || "").replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[×x]\s*10\^?/i, "e").replace(/,/g, ".").replace(/\s/g, "");
+  const v = parseFloat(t);
+  const f = a[1] / b[1];
+  fac.textContent = "1 " + a[0].split(" ")[0] + " = " + factorStr(f) + " " + b[0].split(" ")[0];
+  if (!t || isNaN(v)) {
+   res.textContent = "—";
+   last = null;
+   return;
+  }
+  last = v * f;
+  res.textContent = sci(last, 4) + " " + b[0].split(" ")[0];
+ }
+ cat.onchange = fillUnits;
+ fr.onchange = to.onchange = calcConv;
+ val.oninput = calcConv;
+ document.getElementById("uSwap").onclick = () => {
+  const x = fr.value;
+  fr.value = to.value;
+  to.value = x;
+  calcConv();
+ };
+ document.getElementById("uUse").onclick = () => {
+  if (last === null) return;
+  const e = last.toExponential(6).split("e");
+  window.__calcIns("(" + +e[0] + "E" + +e[1] + ")");
+  goCalc();
+ };
+ fillCat();
+ cat.value = 0;
+ fillUnits();
+ document.addEventListener("eg-lang", () => {
+  fillCat();
+  calcConv();
+ });
+ window.__conv = {
+  U: U,
+  set: (c, f, t, v) => {
+   cat.value = c;
+   fillUnits();
+   fr.value = f;
+   to.value = t;
+   val.value = v;
+   calcConv();
+   return res.textContent + " | " + fac.textContent;
+  }
+ };
+})();
+</script>
+
+<script>
+(function() {
+ const T = {
+  11: Date.parse("2026-12-07T09:00:00+04:00"),
+  12: Date.parse("2026-12-07T12:00:00+04:00")
+ };
+ const pad = n => String(n).padStart(2, "0");
+ function run() {
+  const now = Date.now();
+  for (const g in T) {
+   const el = document.getElementById("cd" + g);
+   if (!el) continue;
+   let d = T[g] - now;
+   if (d <= 0) {
+    const en = document.documentElement.lang === "en";
+    el.outerHTML = '<div class="cd-done" id="cd' + g + '">' + (en ? "Good luck, doctors! " : "بالتوفيق يا دكاترة ") + "</div>";
+    continue;
+   }
+   const v = [ Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60 ];
+   el.querySelectorAll("b").forEach((b, i) => b.textContent = i ? pad(v[i]) : v[i]);
+  }
+ }
+ run();
+ setInterval(run, 1e3);
 })();
 </script>
 <script>
-(function(){var d=document.getElementById('wDay'),t=document.getElementById('wDate');if(!d||!t)return;
-function f(l,o){try{return new Intl.DateTimeFormat(l,Object.assign({timeZone:'Asia/Dubai'},o))}catch(e){return null}}
-function up(){var n=new Date(),en=document.documentElement.lang==='en';
- var dd=f('en-GB',{day:'numeric'}); d.textContent=dd?dd.format(n):n.getDate();
- var w=f(en?'en-GB':'ar-AE-u-nu-latn',{weekday:'long'}),m=f(en?'en-GB':'ar-AE-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
- t.textContent=(w&&m)?(w.format(n)+' · '+m.format(n)):n.toDateString();}
-up();setInterval(up,60000);document.addEventListener('eg-lang',up);})();
+(function() {
+ const root = document.documentElement, btn = document.getElementById("lng");
+ const els = [ ...document.querySelectorAll("[data-en]") ];
+ els.forEach(e => e.dataset.ar = e.innerHTML);
+ const A = {
+  title: "منصة أينشتاين الخليج",
+  fieldLbl: "محاكاة لخطوط المجال الكهربائي بين شحنتين، تقدر تسحب الشحنات",
+  calc: "الآلة الحاسبة"
+ };
+ const E = {
+  title: "Einstein Gulf Physics Platform",
+  fieldLbl: "Electric field line simulation for two charges; you can drag the charges",
+  calc: "Calculator"
+ };
+ function set(l, save) {
+  const en = l === "en";
+  root.lang = en ? "en" : "ar";
+  root.dir = en ? "ltr" : "rtl";
+  els.forEach(e => e.innerHTML = en ? e.dataset.en : e.dataset.ar);
+  const D = en ? E : A;
+  document.title = D.title;
+  const f = document.getElementById("field");
+  if (f) f.setAttribute("aria-label", D.fieldLbl);
+  const cb = document.getElementById("calcBtn");
+  if (cb) cb.setAttribute("aria-label", D.calc);
+  btn.textContent = en ? "العربية" : "English";
+  btn.setAttribute("aria-label", en ? "التحويل إلى العربية" : "Switch to English");
+  btn.lang = en ? "ar" : "en";
+  if (save) {
+   try {
+    localStorage.setItem("eg_lang", l);
+   } catch (e) {}
+  }
+  document.dispatchEvent(new Event("eg-lang"));
+ }
+ btn.addEventListener("click", () => set(root.lang === "en" ? "ar" : "en", true));
+ let l = new URLSearchParams(location.search).get("lang");
+ if (!l) {
+  try {
+   l = localStorage.getItem("eg_lang");
+  } catch (e) {}
+ }
+ if (l === "en") set("en", false);
+})();
+</script>
+<script>
+document.querySelectorAll(".term-h").forEach(h => h.addEventListener("click", () => {
+ const t = h.parentElement, on = !t.classList.contains("on");
+ t.classList.toggle("on", on);
+ h.setAttribute("aria-expanded", on);
+ if (!on) {
+  const p = document.getElementById("panel");
+  if (t.contains(p)) {
+   p.hidden = true;
+   t.querySelectorAll(".card").forEach(c => c.setAttribute("aria-expanded", "false"));
+  }
+ } else setTimeout(() => h.scrollIntoView({
+  behavior: "smooth",
+  block: "start"
+ }), 80);
+}));
+</script>
+<script>
+(function() {
+ const els = document.querySelectorAll("main > section, main > figure, main > blockquote");
+ els.forEach(e => e.classList.add("rv"));
+ if (!("IntersectionObserver" in window)) {
+  els.forEach(e => e.classList.add("in"));
+  return;
+ }
+ const io = new IntersectionObserver(es => es.forEach(x => {
+  if (x.isIntersecting) {
+   x.target.classList.add("in");
+   io.unobserve(x.target);
+  }
+ }), {
+  threshold: .12,
+  rootMargin: "0px 0px -40px 0px"
+ });
+ els.forEach(e => io.observe(e));
+})();
+</script>
+<script>
+(function() {
+ var h = document.querySelector(".tflip .ta h1");
+ if (!h) return;
+ var l1 = h.querySelector(".l1"), sub = h.querySelector(".sub");
+ if (!l1 || !sub) return;
+ var cv = document.createElement("canvas").getContext("2d");
+ function jWidth() {
+  var cs = getComputedStyle(l1);
+  cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+  return cv.measureText("ـج").width - cv.measureText("ـ").width;
+ }
+ function place() {
+  h.style.paddingLeft = "";
+  sub.style.transform = "";
+  var lr = l1.getBoundingClientRect(), sr = sub.getBoundingClientRect();
+  var over = Math.max(0, sr.right - sr.left - jWidth());
+  h.style.paddingLeft = over + "px";
+  lr = l1.getBoundingClientRect();
+  sr = sub.getBoundingClientRect();
+  var dx = lr.left + jWidth() - sr.right;
+  sub.style.transform = "translateX(" + dx + "px)";
+  return sr.left + dx;
+ }
+ function fit() {
+  l1.style.fontSize = "";
+  for (var i = 0; i < 12; i++) {
+   if (place() >= 10) return;
+   l1.style.fontSize = parseFloat(getComputedStyle(l1).fontSize) * .95 + "px";
+  }
+ }
+ var t;
+ function go() {
+  clearTimeout(t);
+  t = setTimeout(fit, 60);
+ }
+ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+ fit();
+ window.addEventListener("resize", go);
+ document.addEventListener("eg-lang", go);
+})();
+</script>
+<script>
+(function() {
+ var d = document.getElementById("wDay"), t = document.getElementById("wDate");
+ if (!d || !t) return;
+ function f(l, o) {
+  try {
+   return new Intl.DateTimeFormat(l, Object.assign({
+    timeZone: "Asia/Dubai"
+   }, o));
+  } catch (e) {
+   return null;
+  }
+ }
+ function up() {
+  var n = new Date, en = document.documentElement.lang === "en";
+  var dd = f("en-GB", {
+   day: "numeric"
+  });
+  d.textContent = dd ? dd.format(n) : n.getDate();
+  var w = f(en ? "en-GB" : "ar-AE-u-nu-latn", {
+   weekday: "long"
+  }), m = f(en ? "en-GB" : "ar-AE-u-nu-latn", {
+   day: "numeric",
+   month: "long",
+   year: "numeric"
+  });
+  t.textContent = w && m ? w.format(n) + " · " + m.format(n) : n.toDateString();
+ }
+ up();
+ setInterval(up, 6e4);
+ document.addEventListener("eg-lang", up);
+})();
 </script>

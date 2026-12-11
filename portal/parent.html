@@ -38,7 +38,7 @@ label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inhe
 .news{background:#ebf4ee;border:1.5px solid #bcd6c8}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.n1{border-top:1px dashed #bcd6c8;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.n1:first-of-type{border-top:0}.n1 small{display:block;color:var(--dim);font-weight:600}
 .hide{display:none}
 
-/* خطوط راقية */
+
 body,button,input,select,textarea{font-family:"Plex Arabic","Arimo",Tahoma,sans-serif!important}
 h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messiri","Plex Arabic",serif!important;letter-spacing:0!important}
 </style>
@@ -65,61 +65,168 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="box" class="hide"></div>
 </main>
 <script>
-var API = 'https://script.google.com/macros/s/AKfycbyiXBftwX0YpaCnIqAvH6v6P6SgPQOaG7TayophHD5wn1seVtMHCcucSHRJAbMEeSCF5Q/exec';
-var MODE = 1, TK = 'eg_ptoken';
-function $(i){return document.getElementById(i)}
-function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function dayWord(n){return n==1?'يوم':(n==2?'يومين':n+' أيام')}
-function dmy(d){var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+'-'+(+m[2])+'-'+m[1]:''}
-function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
-function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
-function tab(n){MODE=n;$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2);
-  $('p2w').style.display=n==2?'':'none';$('hint').style.display=n==2?'':'none';
-  $('gob').textContent=n==2?'إنشاء الحساب':'دخول';$('err').textContent='';$('err').className='err'}
-function send(){
-  var ph=$('ph').value.trim(), p1=$('p1').value, b=$('gob');
-  $('err').className='err'; $('err').textContent=''; b.disabled=true;
-  var done=function(){b.disabled=false};
-  if(MODE==2){
-    api({action:'pRegister',phone:ph,password:p1,password2:$('p2').value}).then(function(r){
-      done(); if(!r.ok){$('err').textContent=String(r.msg).replace('الرقم ده مش مكتوب كرقم أب أو أم عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل','الرقم ده مش مكتوب كرقم ولي أمر عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل');return}
-      tab(1); $('err').className='err good'; $('err').textContent=r.msg;
-    }).catch(function(){done();$('err').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
-  } else {
-    api({action:'pLogin',phone:ph,password:p1}).then(function(r){
-      done(); if(!r.ok){$('err').textContent=r.msg;return}
-      store(TK,r.token); load();
-    }).catch(function(){done();$('err').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
+var API = "https://script.google.com/macros/s/AKfycbyiXBftwX0YpaCnIqAvH6v6P6SgPQOaG7TayophHD5wn1seVtMHCcucSHRJAbMEeSCF5Q/exec";
+
+var MODE = 1, TK = "eg_ptoken";
+
+function $(i) {
+ return document.getElementById(i);
+}
+
+function esc(t) {
+ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c) {
+  return {
+   "&": "&amp;",
+   "<": "&lt;",
+   ">": "&gt;",
+   '"': "&quot;",
+   "'": "&#39;"
+  }[c];
+ });
+}
+
+function dayWord(n) {
+ return n == 1 ? "يوم" : n == 2 ? "يومين" : n + " أيام";
+}
+
+function dmy(d) {
+ var m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+ return m ? +m[3] + "-" + +m[2] + "-" + m[1] : "";
+}
+
+function store(k, v) {
+ try {
+  v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+ } catch (e) {}
+}
+
+function read(k) {
+ try {
+  return localStorage.getItem(k);
+ } catch (e) {
+  return null;
+ }
+}
+
+function api(o) {
+ return fetch(API, {
+  method: "POST",
+  headers: {
+   "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify(o)
+ }).then(function(r) {
+  return r.json();
+ });
+}
+
+function tab(n) {
+ MODE = n;
+ $("t1").classList.toggle("on", n == 1);
+ $("t2").classList.toggle("on", n == 2);
+ $("p2w").style.display = n == 2 ? "" : "none";
+ $("hint").style.display = n == 2 ? "" : "none";
+ $("gob").textContent = n == 2 ? "إنشاء الحساب" : "دخول";
+ $("err").textContent = "";
+ $("err").className = "err";
+}
+
+function send() {
+ var ph = $("ph").value.trim(), p1 = $("p1").value, b = $("gob");
+ $("err").className = "err";
+ $("err").textContent = "";
+ b.disabled = true;
+ var done = function() {
+  b.disabled = false;
+ };
+ if (MODE == 2) {
+  api({
+   action: "pRegister",
+   phone: ph,
+   password: p1,
+   password2: $("p2").value
+  }).then(function(r) {
+   done();
+   if (!r.ok) {
+    $("err").textContent = String(r.msg).replace("الرقم ده مش مكتوب كرقم أب أو أم عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل", "الرقم ده مش مكتوب كرقم ولي أمر عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل");
+    return;
+   }
+   tab(1);
+   $("err").className = "err good";
+   $("err").textContent = r.msg;
+  }).catch(function() {
+   done();
+   $("err").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+  });
+ } else {
+  api({
+   action: "pLogin",
+   phone: ph,
+   password: p1
+  }).then(function(r) {
+   done();
+   if (!r.ok) {
+    $("err").textContent = r.msg;
+    return;
+   }
+   store(TK, r.token);
+   load();
+  }).catch(function() {
+   done();
+   $("err").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+  });
+ }
+}
+
+function out() {
+ store(TK, null);
+ location.reload();
+}
+
+function kidHtml(k) {
+ var due = {};
+ k.items.forEach(function(i) {
+  due[i.title] = dmy(i.due);
+ });
+ var w = k.warnings.map(function(x) {
+  return "<li>" + (x.done ? "تم تسليم واجب «" + esc(x.title) + "» متأخرًا " + dayWord(x.days) : "لم يتم تسليم واجب «" + esc(x.title) + "»" + (due[x.title] ? "، وكان آخر موعد لتسليمه " + due[x.title] : "") + " (متأخر " + dayWord(x.days) + ")") + "</li>";
+ }).join("");
+ var list = k.items.length ? k.items.map(function(i) {
+  var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · بانتظار التصحيح</span>' : '<span class="badge b-ok">' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
+  return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + "</div>";
+ }).join("") : '<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
+ return '<div class="kid"><div class="card"><p class="n">' + esc(k.student.name) + '</p><span class="trk">' + esc(k.student.trackLabel) + "</span>" + '<div class="vis"><span>دخل المنصة: ' + k.visits + " مرة</span><span>آخر دخول: " + esc(k.lastSeen || "لم يدخل بعد") + "</span></div></div>" + ((k.news || []).length ? '<div class="card news"><h3>إعلانات الأستاذ رامي عبد الفتاح</h3>' + k.news.map(function(a) {
+  return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + "</div>";
+ }).join("") + "</div>" : "") + (w ? '<div class="card warn"><h3>إنذارات</h3><ul>' + w + "</ul></div>" : "") + '<div class="card"><h2>الدرجات والواجبات</h2>' + list + "</div></div>";
+}
+
+function load() {
+ var t = read(TK);
+ if (!t) return;
+ $("auth").classList.add("hide");
+ $("msg").classList.remove("hide");
+ $("msg").textContent = "جاري التحميل…";
+ api({
+  action: "pHome",
+  token: t
+ }).then(function(r) {
+  if (!r.ok) {
+   if (r.code === "auth") {
+    store(TK, null);
+    $("auth").classList.remove("hide");
+    $("msg").classList.add("hide");
+    $("err").textContent = r.msg;
+   } else $("msg").textContent = r.msg;
+   return;
   }
+  $("msg").classList.add("hide");
+  $("box").classList.remove("hide");
+  $("box").innerHTML = (r.kids.length ? r.kids.map(kidHtml).join("") : '<div class="card msg">حساب ابنك لسه بانتظار موافقة الأستاذ رامي عبد الفتاح</div>') + '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
+ }).catch(function() {
+  $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+ });
 }
-function out(){store(TK,null);location.reload()}
-function kidHtml(k){
-  var due={}; k.items.forEach(function(i){due[i.title]=dmy(i.due)});
-  var w=k.warnings.map(function(x){
-    return '<li>'+(x.done?'تم تسليم واجب «'+esc(x.title)+'» متأخرًا '+dayWord(x.days)
-      :'لم يتم تسليم واجب «'+esc(x.title)+'»'+(due[x.title]?'، وكان آخر موعد لتسليمه '+due[x.title]:'')+' (متأخر '+dayWord(x.days)+')')+'</li>'}).join('');
-  var list=k.items.length?k.items.map(function(i){
-    var b=i.done?(i.pending||i.score===''?'<span class="badge b-wait">تم التسليم · بانتظار التصحيح</span>':'<span class="badge b-ok">'+esc(i.score)+' من '+esc(i.total)+'</span>')
-      :(i.late?'<span class="badge b-late">لم يتم التسليم · متأخر '+dayWord(i.late)+'</span>':'<span class="badge b-wait">لم يتم التسليم بعد</span>');
-    return '<div class="item"><div class="t">'+esc(i.title)+'</div>'+(i.due?'<div class="m">آخر موعد للتسليم: '+esc(dmy(i.due))+'</div>':'')+b+'</div>'}).join('')
-    :'<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
-  return '<div class="kid"><div class="card"><p class="n">'+esc(k.student.name)+'</p><span class="trk">'+esc(k.student.trackLabel)+'</span>'+
-    '<div class="vis"><span>دخل المنصة: '+k.visits+' مرة</span><span>آخر دخول: '+esc(k.lastSeen||'لم يدخل بعد')+'</span></div></div>'+
-    ((k.news||[]).length?'<div class="card news"><h3>إعلانات الأستاذ رامي عبد الفتاح</h3>'+k.news.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('')+'</div>':'')+
-    (w?'<div class="card warn"><h3>إنذارات</h3><ul>'+w+'</ul></div>':'')+
-    '<div class="card"><h2>الدرجات والواجبات</h2>'+list+'</div></div>';
-}
-function load(){
-  var t=read(TK); if(!t) return;
-  $('auth').classList.add('hide'); $('msg').classList.remove('hide'); $('msg').textContent='جاري التحميل…';
-  api({action:'pHome',token:t}).then(function(r){
-    if(!r.ok){ if(r.code==='auth'){store(TK,null);$('auth').classList.remove('hide');$('msg').classList.add('hide');$('err').textContent=r.msg;}else $('msg').textContent=r.msg; return; }
-    $('msg').classList.add('hide'); $('box').classList.remove('hide');
-    $('box').innerHTML=(r.kids.length?r.kids.map(kidHtml).join(''):'<div class="card msg">حساب ابنك لسه بانتظار موافقة الأستاذ رامي عبد الفتاح</div>')+
-      '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
-  }).catch(function(){$('msg').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
-}
+
 load();
 </script>
 </body>

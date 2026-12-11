@@ -27,20 +27,51 @@ img{width:100%;height:auto;display:block;background:#fff;border:1px solid #d3dbe
 </div>
 </main>
 <script>
-(function(){
-const SALT="EGP-EX1415-B12-2026",CH="1FEB0D",N=19,K="egp_ex1415_b12";
-function vh(s){let h1=0x811c9dc5,h2=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1^=c;h1=Math.imul(h1,16777619)>>>0;h2=(Math.imul(h2,33)+c)>>>0}return((h1^h2)>>>0).toString(16).toUpperCase().padStart(8,'0')}
-const $=id=>document.getElementById(id);
-function open(c){
-  if(vh(SALT+'|code|'+c).slice(0,6)!==CH){$('er').textContent='الكود غير صحيح. اطلب الكود من الأستاذ رامي عبد الفتاح.';return false}
-  const d='w'+vh(SALT+'|dir|'+c).toLowerCase()+vh(SALT+'|dir2|'+c).toLowerCase()+'/';
-  let h='';for(let i=1;i<=N;i++){const p=String(i).padStart(2,'0');h+='<img src="'+d+'p'+p+'.jpg" alt="صفحة '+i+'" loading="'+(i<3?'eager':'lazy')+'" width="1241" height="1754">'}
-  $('pages').innerHTML=h;
-  document.querySelectorAll('a.dl').forEach(a=>{a.href=d+'struct-full1-b12.pdf';a.setAttribute('download','مراجعة_هيكل_شاملة_1_12متقدم_بريدج.pdf')});
-  $('gate').hidden=true;$('view').hidden=false;try{localStorage.setItem(K,c)}catch(e){}return true}
-$('go').onclick=()=>open($('cd').value.trim());
-$('cd').addEventListener('keydown',e=>{if(e.key==='Enter')open($('cd').value.trim())});
-let s=null;try{s=localStorage.getItem(K)}catch(e){}if(s&&!open(s))$('er').textContent='';
+(function() {
+ const SALT = "EGP-EX1415-B12-2026", CH = "1FEB0D", N = 19, K = "egp_ex1415_b12";
+ function vh(s) {
+  let h1 = 2166136261, h2 = 5381;
+  for (let i = 0; i < s.length; i++) {
+   const c = s.charCodeAt(i);
+   h1 ^= c;
+   h1 = Math.imul(h1, 16777619) >>> 0;
+   h2 = Math.imul(h2, 33) + c >>> 0;
+  }
+  return ((h1 ^ h2) >>> 0).toString(16).toUpperCase().padStart(8, "0");
+ }
+ const $ = id => document.getElementById(id);
+ function open(c) {
+  if (vh(SALT + "|code|" + c).slice(0, 6) !== CH) {
+   $("er").textContent = "الكود غير صحيح. اطلب الكود من الأستاذ رامي عبد الفتاح.";
+   return false;
+  }
+  const d = "w" + vh(SALT + "|dir|" + c).toLowerCase() + vh(SALT + "|dir2|" + c).toLowerCase() + "/";
+  let h = "";
+  for (let i = 1; i <= N; i++) {
+   const p = String(i).padStart(2, "0");
+   h += '<img src="' + d + "p" + p + '.jpg" alt="صفحة ' + i + '" loading="' + (i < 3 ? "eager" : "lazy") + '" width="1241" height="1754">';
+  }
+  $("pages").innerHTML = h;
+  document.querySelectorAll("a.dl").forEach(a => {
+   a.href = d + "struct-full1-b12.pdf";
+   a.setAttribute("download", "مراجعة_هيكل_شاملة_1_12متقدم_بريدج.pdf");
+  });
+  $("gate").hidden = true;
+  $("view").hidden = false;
+  try {
+   localStorage.setItem(K, c);
+  } catch (e) {}
+  return true;
+ }
+ $("go").onclick = () => open($("cd").value.trim());
+ $("cd").addEventListener("keydown", e => {
+  if (e.key === "Enter") open($("cd").value.trim());
+ });
+ let s = null;
+ try {
+  s = localStorage.getItem(K);
+ } catch (e) {}
+ if (s && !open(s)) $("er").textContent = "";
 })();
 </script>
 </body></html>
