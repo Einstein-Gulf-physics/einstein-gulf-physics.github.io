@@ -5,7 +5,7 @@
      EGPortal.submit('W1', 8, 10)      ← يسجّل الدرجة باسم الطالب (Promise)
 */
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyeSuFglGobBLOzeL4R1JzJ1isKbm9B2nH7UliHygdP5efqDZ4TlKV27USp4awRkti6/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbwrDLTFy0deh4snVKeRDPE_OxnQXBFlFtn2tSohZdJDtpmgSCFcQhu95cbMmQ0s3JiU/exec';
   var LOGIN = '/portal/';
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function post(body) {
