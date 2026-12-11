@@ -286,5 +286,6 @@ function see(i){
   location.href='index.html#view';
 }
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('teacher-sw.js',{scope:'/portal/teacher.html'}).catch(function(){});}</script>
 </body>
 </html>
