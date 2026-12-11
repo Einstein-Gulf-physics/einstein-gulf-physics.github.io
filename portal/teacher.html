@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>صفحة الأستاذ · منصة أينشتاين الخليج</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#0e2a5c;--gold:#f6b21a;--paper:#f5f7fc;--ink:#0f1d3a;--dim:#5a6783;--line:#dde3f0;--ok:#1f8a4c;--bad:#c0392b;--wa:#1fa855}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",Tahoma,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:#fff;text-align:center;padding:18px 14px}
+header h1{margin:0;font-size:22px}header h1 span{color:var(--gold)}
+main{max-width:760px;margin:16px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+input,select{width:100%;font:600 17px "Cairo";padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:11px;background:var(--gold);color:var(--navy);font:800 17px "Cairo";padding:11px;width:100%;margin-top:12px;cursor:pointer}
+.msg{color:var(--bad);font-weight:700;margin-top:10px}
+.hide{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1;min-width:150px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.sum span{background:#eef2fa;border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px}
+.st .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.st .n{font-weight:800;font-size:17px}
+.st .k{font-size:13px;color:var(--dim)}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;white-space:nowrap}
+.p-ok{background:#e6f5ec;color:var(--ok)}.p-wait{background:#fff3c4;color:#7a5a00}.p-stop{background:#f8d4d4;color:var(--bad)}
+.w{color:var(--bad);font-weight:700;font-size:14px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:left;white-space:nowrap}
+.wa{display:flex;gap:8px;margin-top:10px}
+.wa a{flex:1;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 4px;font-size:15px}
+.wa a.off{background:#c9cfda;pointer-events:none}
+</style>
+</head>
+<body>
+<header><h1>صفحة الأستاذ · منصة <span>أينشتاين الخليج</span></h1></header>
+<main>
+  <section id="lock" class="card">
+    <label for="pw" style="font-weight:800">باسورد الأستاذ</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" onclick="go()">دخول</button>
+    <div id="msg" class="msg"></div>
+  </section>
+
+  <section id="box" class="hide">
+    <div class="card">
+      <div class="bar">
+        <select id="fTrack" onchange="draw()">
+          <option value="">كل الصفوف</option>
+          <option>12 متقدم بريدج</option><option>12 متقدم إنسباير</option>
+          <option>11 متقدم بريدج</option><option>11 متقدم إنسباير</option>
+        </select>
+        <select id="fShow" onchange="draw()">
+          <option value="">كل الطلبة</option>
+          <option value="w">اللي عندهم إنذارات</option>
+          <option value="p">بانتظار الموافقة</option>
+        </select>
+        <input id="fName" placeholder="ابحث بالاسم" oninput="draw()">
+      </div>
+      <div id="sum" class="sum"></div>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyeSuFglGobBLOzeL4R1JzJ1isKbm9B2nH7UliHygdP5efqDZ4TlKV27USp4awRkti6/exec';
+var ALL = [];
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dayWord(n){return n==1?'يوم':(n==2?'يومين':n+' أيام')}
+function intl(p){ p=String(p||''); if(/^05\d{8}$/.test(p)) return '971'+p.slice(1); return p.replace(/^0+/,''); }
+
+function go(){
+  $('msg').textContent='لحظة…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'teacher',password:$('pw').value})})
+  .then(function(r){return r.json()})
+  .then(function(r){
+    if(!r.ok){ $('msg').textContent=r.msg; return; }
+    ALL=r.students; $('lock').classList.add('hide'); $('box').classList.remove('hide'); draw();
+  })
+  .catch(function(){ $('msg').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'; });
+}
+$('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+
+function message(s){
+  var lines=['السلام عليكم ورحمة الله،','معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.','',
+    'تقرير الطالب/ة: '+s.name+' ('+s.track+')',''];
+  var done=s.items.filter(function(i){return i.done});
+  if(done.length){ lines.push('الدرجات:'); done.forEach(function(i){ lines.push('• '+i.title+': '+i.score+' من '+i.total+(i.late?' (اتسلّم متأخر '+dayWord(i.late)+')':'')); }); lines.push(''); }
+  var miss=s.warnings.filter(function(x){return !x.done});
+  if(miss.length){ lines.push('⚠️ واجبات لم تُسلَّم:'); miss.forEach(function(x){ lines.push('• '+x.title+' (متأخر '+dayWord(x.days)+')'); }); lines.push(''); }
+  if(!done.length && !miss.length) lines.push('لا توجد درجات أو إنذارات حتى الآن.','');
+  lines.push('شاكرين متابعتكم.');
+  return lines.join('\n');
+}
+function waLink(phone,s){ return phone ? 'https://wa.me/'+intl(phone)+'?text='+encodeURIComponent(message(s)) : ''; }
+
+function draw(){
+  var t=$('fTrack').value, f=$('fShow').value, q=$('fName').value.trim();
+  var L=ALL.filter(function(s){
+    return (!t||s.track===t) && (!q||s.name.indexOf(q)>-1) &&
+      (f!=='w'||s.warnings.some(function(x){return !x.done})) && (f!=='p'||s.status==='بانتظار الموافقة');
+  });
+  var wc=ALL.filter(function(s){return s.warnings.some(function(x){return !x.done})}).length;
+  var pc=ALL.filter(function(s){return s.status==='بانتظار الموافقة'}).length;
+  $('sum').innerHTML='<span>الطلبة: '+ALL.length+'</span><span>عندهم إنذارات: '+wc+'</span><span>بانتظار الموافقة: '+pc+'</span>';
+  if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6783">مافيش طلبة هنا</div>'; return; }
+  $('list').innerHTML=L.map(function(s){
+    var cls=s.status==='موافق'?'p-ok':(s.status==='موقوف'?'p-stop':'p-wait');
+    var miss=s.warnings.filter(function(x){return !x.done});
+    var rows=s.items.map(function(i){
+      var v=i.done?esc(i.score)+' / '+esc(i.total):(i.late?'<span style="color:#c0392b">متأخر '+dayWord(i.late)+'</span>':'—');
+      return '<tr><td>'+esc(i.title)+'</td><td>'+v+'</td></tr>';
+    }).join('');
+    var fa=waLink(s.father,s), mo=waLink(s.mother,s);
+    return '<div class="card st"><div class="top"><div><div class="n">'+esc(s.name)+'</div><div class="k">'+esc(s.track)+' · '+esc(s.phone)+'</div></div>'+
+      '<span class="pill '+cls+'">'+esc(s.status)+'</span></div>'+
+      (miss.length?'<div class="w">⚠️ '+miss.length+' واجب ناقص: '+miss.map(function(x){return esc(x.title)+' ('+dayWord(x.days)+')'}).join('، ')+'</div>':'')+
+      (rows?'<table>'+rows+'</table>':'')+
+      '<div class="wa"><a href="'+esc(fa)+'" target="_blank" rel="noopener" class="'+(fa?'':'off')+'">واتساب الأب</a>'+
+      '<a href="'+esc(mo)+'" target="_blank" rel="noopener" class="'+(mo?'':'off')+'">واتساب الأم</a></div></div>';
+  }).join('');
+}
+</script>
+</body>
+</html>
