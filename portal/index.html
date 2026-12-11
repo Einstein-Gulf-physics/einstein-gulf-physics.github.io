@@ -53,6 +53,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .b-ok{background:#e6f5ec;color:var(--ok)}.b-late{background:#fdecea;color:var(--bad)}.b-wait{background:#fff3c4;color:#7a5a00}
 .open{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:10px}
 .empty{color:var(--dim);text-align:center;padding:18px 0;font-weight:600}
+.viewbar{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;font-size:15px;padding:10px}.viewbar a{color:#0e2a5c}
 </style>
 </head>
 <body>
@@ -214,8 +215,18 @@ function show_(k){
 }
 function logout(){ store('eg_token',null); location.reload(); }
 
+var VIEWDATA = null;
+try { if (location.hash === '#view') VIEWDATA = JSON.parse(sessionStorage.getItem('eg_view') || 'null'); } catch (e) {}
 var tok = load('eg_token');
-if (tok) api({action:'me',token:tok}).then(function(r){ if (r.ok) home(r.student); else store('eg_token',null); });
+if (VIEWDATA) {
+  $('authBox').classList.add('hide'); $('homeBox').classList.remove('hide');
+  $('hName').textContent = VIEWDATA.student.name; $('hTrack').textContent = VIEWDATA.student.trackLabel;
+  var vb = document.createElement('div'); vb.className = 'viewbar';
+  vb.innerHTML = '👁 دي صفحة الطالب زي ما هو شايفها بالظبط · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
+  document.body.insertBefore(vb, document.body.firstChild);
+  document.querySelector('.out').classList.add('hide');
+  render(VIEWDATA);
+} else if (tok) api({action:'me',token:tok}).then(function(r){ if (r.ok) home(r.student); else store('eg_token',null); });
 
 /* ---- وضع التجربة (بدون سيرفر) ---- */
 function demoApi(b){

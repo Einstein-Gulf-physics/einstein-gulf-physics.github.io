@@ -32,6 +32,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .wa{display:flex;gap:8px;margin-top:10px}
 .wa a{flex:1;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 4px;font-size:15px}
 .wa a.off{background:#c9cfda;pointer-events:none}
+.see{display:block;width:100%;margin-top:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 15px "Cairo";border-radius:10px;padding:9px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -67,7 +68,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwrDLTFy0deh4snVKeRDPE_OxnQXBFlFtn2tSohZdJDtpmgSCFcQhu95cbMmQ0s3JiU/exec';
-var ALL = [];
+var ALL = [], VIEW = [];
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dayWord(n){return n==1?'يوم':(n==2?'يومين':n+' أيام')}
@@ -109,7 +110,8 @@ function draw(){
   var pc=ALL.filter(function(s){return s.status==='بانتظار الموافقة'}).length;
   $('sum').innerHTML='<span>الطلبة: '+ALL.length+'</span><span>عندهم إنذارات: '+wc+'</span><span>بانتظار الموافقة: '+pc+'</span>';
   if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6783">لا يوجد طلبة هنا</div>'; return; }
-  $('list').innerHTML=L.map(function(s){
+  VIEW=L;
+  $('list').innerHTML=L.map(function(s,ix){
     var cls=s.status==='موافق'?'p-ok':(s.status==='موقوف'?'p-stop':'p-wait');
     var miss=s.warnings.filter(function(x){return !x.done});
     var rows=s.items.map(function(i){
@@ -121,9 +123,15 @@ function draw(){
       '<span class="pill '+cls+'">'+esc(s.status)+'</span></div>'+
       (miss.length?'<div class="w">⚠️ '+miss.length+' واجب لم يتم تسليمه: '+miss.map(function(x){return esc(x.title)+' ('+dayWord(x.days)+')'}).join('، ')+'</div>':'')+
       (rows?'<table>'+rows+'</table>':'')+
+      '<button class="see" onclick="see('+ix+')">👁 شوف صفحته زي ما هو شايفها</button>'+
       '<div class="wa"><a href="'+esc(fa)+'" target="_blank" rel="noopener" class="'+(fa?'':'off')+'">واتساب الأب</a>'+
       '<a href="'+esc(mo)+'" target="_blank" rel="noopener" class="'+(mo?'':'off')+'">واتساب الأم</a></div></div>';
   }).join('');
+}
+function see(i){
+  var s=VIEW[i];
+  try{ sessionStorage.setItem('eg_view', JSON.stringify({student:{name:s.name,trackLabel:s.track},items:s.items,warnings:s.warnings})); }catch(e){}
+  location.href='index.html#view';
 }
 </script>
 </body>
