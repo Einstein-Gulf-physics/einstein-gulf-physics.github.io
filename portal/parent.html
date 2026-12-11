@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>متابعة ولي الأمر · منصة أينشتاين الخليج في الفيزياء</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#0e2a5c;--gold:#f6b21a;--paper:#f5f7fc;--ink:#0f1d3a;--dim:#5a6783;--line:#dde3f0;--ok:#1f8a4c;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",Tahoma,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:#fff;text-align:center;padding:20px 14px 26px}
+header .bas{font-size:15px;opacity:.85}
+header h1{margin:4px 0 0;font-size:22px}header h1 span{color:var(--gold)}
+header p{margin:6px 0 0;color:#fbe3a6;font-size:15px}
+main{max-width:520px;margin:-14px auto 40px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(14,42,92,.08);margin-bottom:12px}
+.n{font-size:21px;font-weight:800;margin:0}
+.trk{display:inline-block;background:var(--navy);color:var(--gold);font-weight:700;padding:3px 13px;border-radius:20px;font-size:14px;margin-top:6px}
+.vis{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vis span{background:#eef2fa;border-radius:9px;padding:4px 10px;font-size:14px;font-weight:700}
+.warn{background:#fdecea;border:1.5px solid #f3b8b1;border-radius:14px;padding:12px 14px}
+.warn h3{margin:0 0 6px;color:var(--bad);font-size:17px}.warn li{margin:5px 0;font-weight:700;line-height:1.7}
+h2{font-size:17px;margin:0 0 10px;color:var(--navy)}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item .t{font-weight:800}.item .m{font-size:13px;color:var(--dim)}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;margin-top:5px}
+.b-ok{background:#e6f5ec;color:var(--ok)}.b-late{background:#fdecea;color:var(--bad)}.b-wait{background:#fff3c4;color:#7a5a00}
+.msg{text-align:center;font-weight:700;color:var(--dim);padding:20px 0}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:16px;background:#eef2fa;color:var(--navy);cursor:pointer}.tabs button.on{background:var(--navy);color:var(--gold)}
+label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:right}
+.go{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:17px;background:var(--gold);color:var(--navy);cursor:pointer}
+.err{color:var(--bad);font-weight:700;text-align:center;margin-top:10px;min-height:1em}.good{color:var(--ok)}
+.note{font-size:14px;color:var(--dim);line-height:1.7;margin:4px 0 0}
+.out{background:none;border:0;color:#fbe3a6;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-top:8px}
+.kid{margin-bottom:22px}
+.quote{font-size:14px;color:#fbe3a6;margin-top:6px}
+.news{background:#eaf1ff;border:1.5px solid #b9cdf3}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.n1{border-top:1px dashed #b9cdf3;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.n1:first-of-type{border-top:0}.n1 small{display:block;color:var(--dim);font-weight:600}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="bas">بسم الله الرحمن الرحيم</div>
+  <h1>منصة <span>أينشتاين الخليج</span> في الفيزياء</h1>
+  <p>متابعة ولي الأمر · الأستاذ رامي عبد الفتاح</p>
+</header>
+<main>
+  <div id="auth" class="card">
+    <div class="tabs"><button id="t1" class="on" onclick="tab(1)">تسجيل الدخول</button><button id="t2" onclick="tab(2)">حساب جديد</button></div>
+    <label>رقم موبايل ولي الأمر</label>
+    <input id="ph" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" autocomplete="username">
+    <p class="note" id="hint" style="display:none">لازم يكون نفس رقم الأب أو الأم اللي ابنك كتبه وهو بيسجّل في المنصة.</p>
+    <label>الباسورد</label>
+    <input id="p1" type="password" autocomplete="current-password">
+    <div id="p2w" style="display:none"><label>اكتب الباسورد مرة تانية</label><input id="p2" type="password" autocomplete="new-password"></div>
+    <button class="go" id="gob" onclick="send()">دخول</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="msg" class="card msg hide">جاري التحميل…</div>
+  <div id="box" class="hide"></div>
+</main>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwBFsTNVFggIouRn-4CEC03PIBEmkcp_sFdsfON97besBRYvymoEonDYd-p8qS4ZwcLqA/exec';
+var MODE = 1, TK = 'eg_ptoken';
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dayWord(n){return n==1?'يوم':(n==2?'يومين':n+' أيام')}
+function dmy(d){var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+'-'+(+m[2])+'-'+m[1]:''}
+function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function tab(n){MODE=n;$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2);
+  $('p2w').style.display=n==2?'':'none';$('hint').style.display=n==2?'':'none';
+  $('gob').textContent=n==2?'إنشاء الحساب':'دخول';$('err').textContent='';$('err').className='err'}
+function send(){
+  var ph=$('ph').value.trim(), p1=$('p1').value, b=$('gob');
+  $('err').className='err'; $('err').textContent=''; b.disabled=true;
+  var done=function(){b.disabled=false};
+  if(MODE==2){
+    api({action:'pRegister',phone:ph,password:p1,password2:$('p2').value}).then(function(r){
+      done(); if(!r.ok){$('err').textContent=r.msg;return}
+      tab(1); $('err').className='err good'; $('err').textContent=r.msg;
+    }).catch(function(){done();$('err').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
+  } else {
+    api({action:'pLogin',phone:ph,password:p1}).then(function(r){
+      done(); if(!r.ok){$('err').textContent=r.msg;return}
+      store(TK,r.token); load();
+    }).catch(function(){done();$('err').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
+  }
+}
+function out(){store(TK,null);location.reload()}
+function kidHtml(k){
+  var due={}; k.items.forEach(function(i){due[i.title]=dmy(i.due)});
+  var w=k.warnings.map(function(x){
+    return '<li>'+(x.done?'تم تسليم واجب «'+esc(x.title)+'» متأخرًا '+dayWord(x.days)
+      :'لم يتم تسليم واجب «'+esc(x.title)+'»'+(due[x.title]?'، وكان آخر موعد لتسليمه '+due[x.title]:'')+' (متأخر '+dayWord(x.days)+')')+'</li>'}).join('');
+  var list=k.items.length?k.items.map(function(i){
+    var b=i.done?(i.pending||i.score===''?'<span class="badge b-wait">تم التسليم · بانتظار التصحيح</span>':'<span class="badge b-ok">'+esc(i.score)+' من '+esc(i.total)+'</span>')
+      :(i.late?'<span class="badge b-late">لم يتم التسليم · متأخر '+dayWord(i.late)+'</span>':'<span class="badge b-wait">لم يتم التسليم بعد</span>');
+    return '<div class="item"><div class="t">'+esc(i.title)+'</div>'+(i.due?'<div class="m">آخر موعد للتسليم: '+esc(dmy(i.due))+'</div>':'')+b+'</div>'}).join('')
+    :'<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
+  return '<div class="kid"><div class="card"><p class="n">'+esc(k.student.name)+'</p><span class="trk">'+esc(k.student.trackLabel)+'</span>'+
+    '<div class="vis"><span>🚪 دخل المنصة: '+k.visits+' مرة</span><span>🕒 آخر دخول: '+esc(k.lastSeen||'لم يدخل بعد')+'</span></div></div>'+
+    ((k.news||[]).length?'<div class="card news"><h3>📢 إعلانات الأستاذ رامي عبد الفتاح</h3>'+k.news.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('')+'</div>':'')+
+    (w?'<div class="card warn"><h3>⚠️ إنذارات</h3><ul>'+w+'</ul></div>':'')+
+    '<div class="card"><h2>الدرجات والواجبات</h2>'+list+'</div></div>';
+}
+function load(){
+  var t=read(TK); if(!t) return;
+  $('auth').classList.add('hide'); $('msg').classList.remove('hide'); $('msg').textContent='جاري التحميل…';
+  api({action:'pHome',token:t}).then(function(r){
+    if(!r.ok){ if(r.code==='auth'){store(TK,null);$('auth').classList.remove('hide');$('msg').classList.add('hide');$('err').textContent=r.msg;}else $('msg').textContent=r.msg; return; }
+    $('msg').classList.add('hide'); $('box').classList.remove('hide');
+    $('box').innerHTML=(r.kids.length?r.kids.map(kidHtml).join(''):'<div class="card msg">حساب ابنك لسه بانتظار موافقة الأستاذ رامي عبد الفتاح</div>')+
+      '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
+  }).catch(function(){$('msg').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
+}
+load();
+</script>
+</body>
+</html>

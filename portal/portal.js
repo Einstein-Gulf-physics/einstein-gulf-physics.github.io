@@ -5,7 +5,7 @@
      EGPortal.submit('W1', 8, 10)      ← يسجّل الدرجة باسم الطالب (Promise)
 */
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbwrDLTFy0deh4snVKeRDPE_OxnQXBFlFtn2tSohZdJDtpmgSCFcQhu95cbMmQ0s3JiU/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbwBFsTNVFggIouRn-4CEC03PIBEmkcp_sFdsfON97besBRYvymoEonDYd-p8qS4ZwcLqA/exec';
   var LOGIN = '/portal/';
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function post(body) {
@@ -23,6 +23,9 @@
         if (!r.ok) { location.href = LOGIN; return null; }
         return r.student;
       });
+    },
+    grade: function (id, answers) {
+      return post({ action: 'grade', token: load('eg_token'), id: id, answers: answers });
     },
     submit: function (id, score, total) {
       return post({ action: 'submit', token: load('eg_token'), id: id, score: score, total: total });

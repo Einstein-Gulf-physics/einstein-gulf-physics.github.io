@@ -60,6 +60,17 @@ input[type=tel]{direction:ltr;text-align:right}
 .tb{padding:12px 14px}
 .soon{text-align:center;color:var(--dim);font-weight:800;font-size:17px;padding:16px 0}
 .sec h4{margin:12px 0 8px;font-size:16px;color:var(--navy);border-inline-start:4px solid var(--gold);padding-inline-start:8px}
+.qs{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:15px}
+.upl{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px;padding:6px 12px;border-radius:10px;cursor:pointer}
+.upl input{display:none}
+.ask textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:80px;resize:vertical}
+.ask .pick{display:block;text-align:center;margin:10px 0;padding:12px}
+#askPrev{max-width:100%;max-height:260px;border-radius:12px;display:block;margin:8px auto}
+.qa{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.qa .m{font-size:13px;color:var(--dim)}.qa .rep{background:#e6f5ec;border-radius:10px;padding:8px 10px;margin-top:6px;font-weight:700;line-height:1.7;white-space:pre-wrap}
+.news{background:#eaf1ff;border:1.5px solid #b9cdf3;border-radius:14px;padding:10px 14px;margin-top:12px}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.news .n1{border-top:1px dashed #b9cdf3;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.news .n1:first-of-type{border-top:0}.news small{display:block;color:var(--dim);font-weight:600}
+.plink{display:block;text-align:center;margin-top:14px;font-weight:800;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -112,13 +123,24 @@ input[type=tel]{direction:ltr;text-align:right}
       <button class="btn" type="submit">سجّل</button>
     </form>
     <div id="msg" class="msg"></div>
+    <a class="plink" href="parent.html">👨‍👩‍👦 ولي أمر؟ ادخل من هنا</a>
   </section>
 
   <!-- صفحة الطالب -->
   <section id="homeBox" class="card hide">
     <p class="hello">أهلاً <span id="hName"></span></p>
     <span id="hTrack" class="trk"></span>
+    <div id="newsBox" class="news hide"></div>
     <div id="warnBox" class="warn hide"><h3>⚠️ إنذارات</h3><ul id="warnList"></ul></div>
+    <div class="term"><button class="th" onclick="tg(this)">📷 اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
+      <div id="askForm">
+        <label class="upl pick">📷 صوّر السؤال اللي مش فاهمه<input id="askFile" type="file" accept="image/*" onchange="askPick(this)"></label>
+        <img id="askPrev" class="hide" alt="">
+        <textarea id="askNote" maxlength="500" placeholder="اكتب رقم السؤال، وإيه بالظبط اللي مش فاهمه"></textarea>
+        <button class="btn" id="askBtn" onclick="askSend()">ابعت السؤال للأستاذ</button>
+      </div>
+      <div id="askList"></div>
+    </div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الأول<span>▾</span></button><div class="tb hide" id="t1"></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb hide" id="t2">
     <div id="t2soon" class="soon">قريبًا إن شاء الله</div>
@@ -139,7 +161,7 @@ input[type=tel]{direction:ltr;text-align:right}
 <script src="term1.js"></script>
 <script>
 /* رابط نظام الحسابات (Google Apps Script) — لو فاضي الصفحة بتشتغل تجربة */
-var API = 'https://script.google.com/macros/s/AKfycbwrDLTFy0deh4snVKeRDPE_OxnQXBFlFtn2tSohZdJDtpmgSCFcQhu95cbMmQ0s3JiU/exec';
+var API = 'https://script.google.com/macros/s/AKfycbwBFsTNVFggIouRn-4CEC03PIBEmkcp_sFdsfON97besBRYvymoEonDYd-p8qS4ZwcLqA/exec';
 var DEMO = !API;
 if (DEMO) document.getElementById('demoBar').classList.remove('hide');
 
@@ -174,7 +196,7 @@ function doReg(e){
 
 function doLogin(e){
   e.preventDefault(); var f=$('fLogin'); busy(f,true);
-  api({action:'login',phone:$('lPhone').value,password:$('lPass').value}).then(function(r){
+  api({action:'login',phone:$('lPhone').value,password:$('lPass').value,device:devId()}).then(function(r){
     busy(f,false);
     if (!r.ok) return show(r.msg,false);
     store('eg_token', r.token);
@@ -207,6 +229,10 @@ function renderT1(track){
 }
 function render(r){
   DATA = r;
+  renderAsk(r.questions);
+  var nw = r.news||[];
+  $('newsBox').innerHTML = '<h3>📢 إعلانات الأستاذ رامي عبد الفتاح</h3>'+nw.map(function(a){return '<div class="n1"><small>'+esc(a.time)+'</small>'+esc(a.text)+'</div>'}).join('');
+  $('newsBox').classList.toggle('hide', !nw.length);
   var has = (r.items||[]).length > 0;
   $('t2soon').classList.toggle('hide', has); $('t2box').classList.toggle('hide', !has);
   var w = r.warnings||[], ul = $('warnList');
@@ -225,19 +251,83 @@ function render(r){
   $('c-درجاتي').textContent = g ? g+' درجة' : 'لا يوجد بعد';
   show_(CUR);
 }
+var ASKDATA = '';
+function askPick(inp){
+  var f=inp.files&&inp.files[0]; if(!f) return;
+  var img=new Image(), url=URL.createObjectURL(f);
+  img.onload=function(){
+    var m=1600, k=Math.min(1, m/Math.max(img.width,img.height));
+    var c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    var d=c.toDataURL('image/jpeg',0.75); ASKDATA=d.split(',')[1];
+    $('askPrev').src=d; $('askPrev').classList.remove('hide');
+  };
+  img.onerror=function(){ alert('الملف ده مش صورة'); };
+  img.src=url;
+}
+function askSend(){
+  if(!ASKDATA) return alert('صوّر السؤال الأول');
+  var n=$('askNote').value.trim(); if(n.length<3) return alert('اكتب رقم السؤال، وإيه اللي مش فاهمه');
+  var b=$('askBtn'); b.disabled=true; b.textContent='⏳ جاري الإرسال…';
+  api({action:'ask',token:load('eg_token'),data:ASKDATA,note:n}).then(function(r){
+    b.disabled=false; b.textContent='ابعت السؤال للأستاذ'; alert(r.msg||'حصل خطأ');
+    if(r.ok){ ASKDATA=''; $('askNote').value=''; $('askFile').value=''; $('askPrev').classList.add('hide');
+      home({name:$('hName').textContent,trackLabel:$('hTrack').textContent}); }
+  });
+}
+function renderAsk(qs){
+  qs=(qs||[]).slice().reverse();
+  $('askList').innerHTML = qs.length ? '<h4 style="margin:14px 0 4px;color:var(--navy)">أسئلتك</h4>'+qs.map(function(q){
+    return '<div class="qa"><div class="m">'+esc(q.time)+'</div><div>'+esc(q.note)+'</div>'+
+      (q.status==='تم الرد' ? '<span class="badge b-ok">تم الرد</span>'+(q.reply?'<div class="rep">'+esc(q.reply)+'</div>':'')
+        : '<span class="badge b-wait">بانتظار رد الأستاذ</span>')+'</div>';
+  }).join('') : '';
+}
 function pick(b){ CUR = b.getAttribute('data-k'); show_(CUR); }
+function devId(){
+  var d=load('eg_dev');
+  if(!d){ d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); store('eg_dev',d); }
+  return d;
+}
+function picHtml(i){
+  return '<div class="qs">'+i.questions.map(function(q){
+    var st = q.grade!=='' ? '<span class="badge b-ok">'+esc(q.grade)+' من 10</span>'
+      : (q.up ? '<span class="badge b-wait">تم الرفع · بانتظار التصحيح</span>' : '<span class="badge b-late">لم ترفع الحل بعد</span>');
+    var up = (q.grade==='' && !VIEWDATA) ? '<label class="upl">📷 '+(q.up?'غيّر الصورة':'ارفع صورة الحل')+
+      '<input type="file" accept="image/*" onchange="upPic(this,\''+esc(i.id)+'\','+q.q+')"></label>' : '';
+    return '<div class="qrow"><b>السؤال '+q.q+'</b> '+st+up+'</div>';
+  }).join('')+'</div>';
+}
+function upPic(inp,id,q){
+  var f=inp.files&&inp.files[0]; if(!f) return;
+  var lab=inp.parentNode; lab.firstChild.textContent='⏳ جاري الرفع… ';
+  var img=new Image(), url=URL.createObjectURL(f);
+  img.onload=function(){
+    var m=1600, w=img.width, h=img.height, k=Math.min(1, m/Math.max(w,h));
+    var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    var data=c.toDataURL('image/jpeg',0.75).split(',')[1];
+    api({action:'upload',token:load('eg_token'),id:id,q:q,data:data}).then(function(r){
+      alert(r.msg||'حصل خطأ'); if(r.ok) home({name:$('hName').textContent,trackLabel:$('hTrack').textContent});
+      else lab.firstChild.textContent='📷 ارفع صورة الحل ';
+    });
+  };
+  img.onerror=function(){ alert('الملف ده مش صورة'); lab.firstChild.textContent='📷 ارفع صورة الحل '; };
+  img.src=url;
+}
 function show_(k){
   [].forEach.call(document.querySelectorAll('.tile'), function(t){ t.classList.toggle('on', t.getAttribute('data-k')===k); });
   var items = DATA ? DATA.items : [];
   var list = k==='درجاتي' ? items.filter(function(i){return i.done}) : items.filter(function(i){return i.type===k});
   if (!list.length) { $('list').innerHTML = '<div class="empty">'+(k==='درجاتي'?'لا توجد درجات بعد':'لا يوجد شيء هنا بعد')+'</div>'; return; }
   $('list').innerHTML = list.map(function(i){
-    var b = i.done ? '<span class="badge b-ok">تم التسليم · '+esc(i.score)+' من '+esc(i.total)+'</span>'
+    var b = i.done ? (i.pending||i.score==='' ? '<span class="badge b-wait">تم التسليم · بانتظار التصحيح</span>' : '<span class="badge b-ok">تم التسليم · '+esc(i.score)+' من '+esc(i.total)+'</span>')
       : (i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر '+dayWord(i.late)+'</span>' : '<span class="badge b-wait">لم يتم التسليم بعد</span>');
     var late2 = (i.done && i.late) ? ' <span class="badge b-late">تم التسليم متأخرًا '+dayWord(i.late)+'</span>' : '';
-    var btn = (!i.done && i.url && k!=='درجاتي') ? '<a class="open" href="'+esc(i.url)+'">افتح</a>' : '';
+    var btn = (i.url && k!=='درجاتي' && (i.mode==='صور' || !i.done)) ? '<a class="open" href="'+esc(i.url)+'">'+(i.mode==='صور'?'افتح الأسئلة':'افتح')+'</a>' : '';
+    var pics = (i.mode==='صور' && i.questions && k!=='درجاتي') ? picHtml(i) : '';
     return '<div class="item"><div class="t">'+esc(i.title)+'</div>'+
-      (i.due?'<div class="m">آخر موعد للتسليم: '+esc(dmy(i.due))+'</div>':'')+b+late2+'<br>'+btn+'</div>';
+      (i.due?'<div class="m">آخر موعد للتسليم: '+esc(dmy(i.due))+'</div>':'')+b+late2+'<br>'+btn+pics+'</div>';
   }).join('');
 }
 function logout(){ store('eg_token',null); location.reload(); }
@@ -252,6 +342,7 @@ if (VIEWDATA) {
   vb.innerHTML = '👁 دي صفحة الطالب زي ما هو شايفها بالظبط · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
   document.body.insertBefore(vb, document.body.firstChild);
   document.querySelector('.out').classList.add('hide');
+  $('askForm').classList.add('hide');
   renderT1(({'12 متقدم بريدج':'b12','12 متقدم إنسباير':'i12','11 متقدم بريدج':'b11','11 متقدم إنسباير':'i11'})[VIEWDATA.student.trackLabel] || '');
   render(VIEWDATA);
 } else if (tok) api({action:'me',token:tok}).then(function(r){ if (r.ok) home(r.student); else store('eg_token',null); });
