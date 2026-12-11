@@ -2,20 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>صفحة الأستاذ · منصة أينشتاين الخليج</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 :root{--navy:#0e2a5c;--gold:#f6b21a;--paper:#f5f7fc;--ink:#0f1d3a;--dim:#5a6783;--line:#dde3f0;--ok:#1f8a4c;--bad:#c0392b;--wa:#1fa855}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Cairo",Tahoma,sans-serif;background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:"Arimo","Tajawal",Tahoma,sans-serif;background:var(--paper);color:var(--ink)}
 header{background:var(--navy);color:#fff;text-align:center;padding:18px 14px}
 header h1{margin:0;font-size:22px}header h1 span{color:var(--gold)}
 main{max-width:760px;margin:16px auto 40px;padding:0 12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-input,select{width:100%;font:600 17px "Cairo";padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
-.btn{border:0;border-radius:11px;background:var(--gold);color:var(--navy);font:800 17px "Cairo";padding:11px;width:100%;margin-top:12px;cursor:pointer}
+input,select{width:100%;font:600 17px "Arimo","Tajawal";padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:11px;background:var(--gold);color:var(--navy);font:800 17px "Arimo","Tajawal";padding:11px;width:100%;margin-top:12px;cursor:pointer}
 .msg{color:var(--bad);font-weight:700;margin-top:10px}
 .hide{display:none}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1;min-width:150px}
@@ -32,24 +32,24 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .wa{display:flex;gap:8px;margin-top:10px}
 .wa a{flex:1;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 4px;font-size:15px}
 .wa a.off{background:#c9cfda;pointer-events:none}
-.see{display:block;width:100%;margin-top:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 15px "Cairo";border-radius:10px;padding:9px;cursor:pointer}
+.see{display:block;width:100%;margin-top:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 15px "Arimo","Tajawal";border-radius:10px;padding:9px;cursor:pointer}
 .vis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vis span{background:#eef2fa;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700}
-.del{display:block;width:100%;margin-top:8px;border:1.5px solid var(--bad);background:#fff;color:var(--bad);font:800 15px "Cairo";border-radius:10px;padding:9px;cursor:pointer}
+.del{display:block;width:100%;margin-top:8px;border:1.5px solid var(--bad);background:#fff;color:var(--bad);font:800 15px "Arimo","Tajawal";border-radius:10px;padding:9px;cursor:pointer}
 .pq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;padding:6px 0;border-top:1px dashed var(--line)}.pimg{flex-basis:100%}
-.sm{border:1px solid var(--navy);background:#fff;color:var(--navy);font:700 13px "Cairo";border-radius:8px;padding:3px 8px;cursor:pointer}
+.sm{border:1px solid var(--navy);background:#fff;color:var(--navy);font:700 13px "Arimo","Tajawal";border-radius:8px;padding:3px 8px;cursor:pointer}
 .gr{width:70px;padding:5px;font-size:16px;text-align:center}
 .pimg img{width:100%;max-width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px}
-.row2b{display:flex;gap:8px;margin-top:8px}.sm2{flex:1;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 14px "Cairo";border-radius:10px;padding:8px 4px;cursor:pointer}
+.row2b{display:flex;gap:8px;margin-top:8px}.sm2{flex:1;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 14px "Arimo","Tajawal";border-radius:10px;padding:8px 4px;cursor:pointer}
 .qb{border:2px solid var(--gold);background:#fffaf0}
 .qb h2{margin:0 0 6px;font-size:18px;color:var(--navy)}.qb .nw{background:var(--bad);color:#fff;border-radius:10px;padding:1px 9px;font-size:14px;margin-inline-start:6px}
 .qi{border-top:1px dashed var(--line);padding:10px 0}.qi .k{font-size:13px;color:var(--dim)}
 .qi .note{font-weight:700;margin:4px 0;line-height:1.7;white-space:pre-wrap}
-.qi textarea{width:100%;font:600 15px "Cairo";padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:60px;margin-top:6px}
+.qi textarea{width:100%;font:600 15px "Arimo","Tajawal";padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:60px;margin-top:6px}
 .qi .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .qi .rep{background:#e6f5ec;border-radius:10px;padding:6px 10px;margin-top:6px;white-space:pre-wrap}
-.lnk{background:none;border:0;color:var(--navy);font:700 14px "Cairo";text-decoration:underline;cursor:pointer;padding:6px 0}
-.ok2{display:block;width:100%;margin-top:8px;border:0;background:var(--ok);color:#fff;font:800 16px "Cairo";border-radius:10px;padding:10px;cursor:pointer}
-.ann textarea{width:100%;font:600 15px "Cairo";padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:70px;margin:6px 0}
+.lnk{background:none;border:0;color:var(--navy);font:700 14px "Arimo","Tajawal";text-decoration:underline;cursor:pointer;padding:6px 0}
+.ok2{display:block;width:100%;margin-top:8px;border:0;background:var(--ok);color:#fff;font:800 16px "Arimo","Tajawal";border-radius:10px;padding:10px;cursor:pointer}
+.ann textarea{width:100%;font:600 15px "Arimo","Tajawal";padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:70px;margin:6px 0}
 .ai{border-top:1px dashed var(--line);padding:8px 0;white-space:pre-wrap}.ai .k{font-size:13px;color:var(--dim)}
 .stt td{white-space:normal;text-align:center;font-size:13px}.stt td:first-child{text-align:right}.stt tr.h td{font-weight:800;background:#eef2fa}
 .miss{font-size:13px;color:var(--bad);text-align:right!important}

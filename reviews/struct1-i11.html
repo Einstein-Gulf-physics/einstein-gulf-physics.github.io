@@ -2,12 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Structure Review (1) · Momentum, Collisions and Rotation</title>
 <style>
 :root{--ink:#14213d;--muted:#5c6475;--line:#d6dbe4;--accent:#0b5d8f;--ok:#1e7d3a;--okbg:#e6f4ea;--bad:#b3261e;--badbg:#fdecea;--mid:#b07d00;--midbg:#fff6dc;--bg:#f4f6f9}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Arimo","Tajawal",Tahoma,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 .wrap{max-width:780px;margin:0 auto;padding:12px 16px 90px}
@@ -22,7 +23,7 @@ button{font-family:inherit;font-size:16px;border:0;border-radius:8px;padding:11p
 .btn{background:var(--accent);color:#fff;font-weight:bold}.btn.sec{background:#e8ecf2;color:var(--ink)}.btn.w{width:100%;margin-top:12px}
 .err{color:var(--bad);font-weight:bold;min-height:1.4em;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
-.g{background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:bold;padding:9px 0;font-family:Arial,sans-serif}
+.g{background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:bold;padding:9px 0;font-family:"Arimo","Tajawal",Arial,sans-serif}
 .g.cur{outline:3px solid var(--accent);outline-offset:1px}.g.part{border-color:var(--accent)}
 .g.s1{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.g.s2{background:var(--midbg);border-color:var(--mid);color:var(--mid)}.g.s3{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:middle;border:2px solid}
@@ -36,7 +37,7 @@ button{font-family:inherit;font-size:16px;border:0;border-radius:8px;padding:11p
 .ptext{margin-bottom:6px}
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:9px;padding:9px 12px;background:#fff;text-align:start;width:100%;color:var(--ink)}
-.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid #8c96a8;display:flex;align-items:center;justify-content:center;font-weight:bold;font-family:Arial,sans-serif}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid #8c96a8;display:flex;align-items:center;justify-content:center;font-weight:bold;font-family:"Arimo","Tajawal",Arial,sans-serif}
 .opt.wrong{border-color:var(--bad);background:var(--badbg);opacity:.75}.opt.right{border-color:var(--ok);background:var(--okbg)}
 .opt:disabled{cursor:default}
 .fb{font-weight:bold;margin-top:6px;min-height:1.4em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
@@ -152,7 +153,7 @@ function mount(opt){
   var L=lang==='ar'?{title:'آلة حاسبة',deg:'الزوايا بالدرجات DEG',close:'إغلاق',syn:'خطأ في كتابة العملية',math:'خطأ رياضي'}:{title:'Calculator',deg:'Angles in degrees (DEG)',close:'Close',syn:'Syntax error',math:'Math error'};
   var css='.egc-btn{position:fixed;bottom:16px;'+(lang==='ar'?'left':'right')+':16px;z-index:40;background:#14213d;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:bold 15px Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}'+
   '.egc-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:none;align-items:flex-end;justify-content:center}'+
-  '.egc{background:#1d2433;color:#fff;width:100%;max-width:420px;border-radius:14px 14px 0 0;padding:12px;font-family:Arial,sans-serif;direction:ltr}'+
+  '.egc{background:#1d2433;color:#fff;width:100%;max-width:420px;border-radius:14px 14px 0 0;padding:12px;font-family:"Arimo","Tajawal",Arial,sans-serif;direction:ltr}'+
   '.egc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font:bold 14px Tahoma,Arial,sans-serif}.egc-h span{font-weight:normal;color:#9fb3c8;font-size:12px}'+
   '.egc-x{background:#3a4458;color:#fff;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}'+
   '.egc-d{background:#e9f0e1;color:#111;border-radius:8px;padding:8px 10px;min-height:64px;margin-bottom:8px;text-align:right;overflow:hidden}'+
