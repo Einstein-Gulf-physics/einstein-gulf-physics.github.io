@@ -70,6 +70,15 @@ input[type=tel]{direction:ltr;text-align:right}
 .qa{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
 .qa .m{font-size:13px;color:var(--dim)}.qa .rep{background:#e6f5ec;border-radius:10px;padding:8px 10px;margin-top:6px;font-weight:700;line-height:1.7;white-space:pre-wrap}
 .news{background:#eaf1ff;border:1.5px solid #b9cdf3;border-radius:14px;padding:10px 14px;margin-top:12px}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.news .n1{border-top:1px dashed #b9cdf3;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.news .n1:first-of-type{border-top:0}.news small{display:block;color:var(--dim);font-weight:600}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;border:2px solid var(--gold);background:#fffaf0;color:var(--navy);font:800 16px "Arimo","Tajawal";border-radius:12px;padding:11px;cursor:pointer}
+.sup{display:block;width:100%;margin-top:12px;border:0;background:none;color:#1f8a4c;font:800 15px "Arimo","Tajawal";cursor:pointer;text-decoration:underline}
+.mod{position:fixed;inset:0;z-index:80;background:rgba(6,16,40,.82);display:flex;align-items:center;justify-content:center;padding:14px}
+.mod.hide{display:none}
+.mod .bx{background:#fff;border-radius:18px;max-width:420px;width:100%;max-height:94vh;overflow:auto;padding:14px;position:relative}
+.mod .bx h3{margin:0 0 10px;color:var(--navy);font-size:18px;padding-left:40px}
+.mod .cl{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;border:0;background:#eef2fa;font-size:18px;cursor:pointer}
+.mod video{width:100%;max-height:72vh;border-radius:12px;background:#0e2a5c;display:block}
+.mod textarea{width:100%;font:600 16px "Arimo","Tajawal";padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:80px}
 .plink{display:block;text-align:center;margin-top:14px;font-weight:800;color:var(--navy)}
 </style>
 </head>
@@ -84,6 +93,7 @@ input[type=tel]{direction:ltr;text-align:right}
 <main>
   <!-- الدخول والتسجيل -->
   <section id="authBox" class="card">
+    <button class="vbtn" type="button" onclick="openVid()">▶ أول مرة؟ شوف فيديو طريقة التسجيل</button>
     <div class="tabs">
       <button id="tLogin" class="on" onclick="tab('login')">تسجيل الدخول</button>
       <button id="tReg" onclick="tab('reg')">حساب جديد</button>
@@ -123,6 +133,7 @@ input[type=tel]{direction:ltr;text-align:right}
       <button class="btn" type="submit">سجّل</button>
     </form>
     <div id="msg" class="msg"></div>
+    <button class="sup" type="button" onclick="openSup()">🛟 مش عارف تسجّل أو تدخل؟ كلّم الدعم</button>
     <a class="plink" href="parent.html">👨‍👩‍👦 ولي أمر؟ ادخل من هنا</a>
   </section>
 
@@ -158,6 +169,21 @@ input[type=tel]{direction:ltr;text-align:right}
   </section>
 </main>
 
+<div id="vidM" class="mod hide" onclick="if(event.target===this)closeVid()"><div class="bx">
+  <button class="cl" onclick="closeVid()" aria-label="إغلاق">✕</button>
+  <h3>طريقة التسجيل في المنصة</h3>
+  <video id="vid" src="reg-video.mp4" poster="reg-video.jpg" controls playsinline muted preload="none"></video>
+</div></div>
+<div id="supM" class="mod hide" onclick="if(event.target===this)closeSup()"><div class="bx">
+  <button class="cl" onclick="closeSup()" aria-label="إغلاق">✕</button>
+  <h3>🛟 الدعم · الأستاذ رامي عبد الفتاح</h3>
+  <label>اسمك</label><input id="sName" autocomplete="name">
+  <label>رقم موبايلك</label><input id="sPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
+  <label>المشكلة</label>
+  <select id="sType"><option>مش عارف أعمل حساب جديد</option><option>مش عارف أدخل المنصة</option><option>نسيت الباسورد</option><option>حسابي بانتظار الموافقة من زمان</option><option>حسابي مفتوح على جهازين ومش عارف أدخل</option><option>مشكلة تانية</option></select>
+  <label>اكتب المشكلة بالتفصيل (اختياري)</label><textarea id="sMsg" maxlength="400"></textarea>
+  <button class="btn" type="button" onclick="sendSup()">ابعت للأستاذ على الواتساب</button>
+</div></div>
 <script src="term1.js"></script>
 <script>
 /* رابط نظام الحسابات (Google Apps Script) — لو فاضي الصفحة بتشتغل تجربة */
@@ -171,6 +197,18 @@ function tab(w){
   $('tLogin').classList.toggle('on', w==='login'); $('tReg').classList.toggle('on', w==='reg');
   $('fLogin').classList.toggle('hide', w!=='login'); $('fReg').classList.toggle('hide', w!=='reg');
   $('msg').className='msg';
+}
+function openVid(){ $('vidM').classList.remove('hide'); var v=$('vid'); try{v.currentTime=0;v.play().catch(function(){});}catch(e){} store('eg_vid','1'); }
+function closeVid(){ var v=$('vid'); try{v.pause();}catch(e){} $('vidM').classList.add('hide'); }
+function openSup(){ $('supM').classList.remove('hide'); if($('lPhone').value&&!$('sPhone').value) $('sPhone').value=$('lPhone').value; }
+function closeSup(){ $('supM').classList.add('hide'); }
+function sendSup(){
+  var n=$('sName').value.trim(), ph=$('sPhone').value.trim();
+  if(n.length<3) return alert('اكتب اسمك');
+  if(ph.replace(/\D/g,'').length<8) return alert('اكتب رقم موبايلك');
+  var t=['السلام عليكم أستاذ رامي،','طلب دعم من منصة أينشتاين الخليج','الاسم: '+n,'الموبايل: '+ph,'المشكلة: '+$('sType').value];
+  var m=$('sMsg').value.trim(); if(m) t.push('التفاصيل: '+m);
+  location.href='https://wa.me/971507670323?text='+encodeURIComponent(t.join('\n'));
 }
 function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -345,7 +383,8 @@ if (VIEWDATA) {
   $('askForm').classList.add('hide');
   renderT1(({'12 متقدم بريدج':'b12','12 متقدم إنسباير':'i12','11 متقدم بريدج':'b11','11 متقدم إنسباير':'i11'})[VIEWDATA.student.trackLabel] || '');
   render(VIEWDATA);
-} else if (tok) api({action:'me',token:tok}).then(function(r){ if (r.ok) home(r.student); else store('eg_token',null); });
+} else if (!tok && !load('eg_vid')) { setTimeout(openVid, 600); }
+if (!VIEWDATA && tok) api({action:'me',token:tok}).then(function(r){ if (r.ok) home(r.student); else store('eg_token',null); });
 
 /* ---- وضع التجربة (بدون سيرفر) ---- */
 function demoApi(b){
