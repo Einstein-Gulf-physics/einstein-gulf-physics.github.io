@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="teacher.webmanifest">
-<meta name="theme-color" content="#0e2a5c">
+<meta name="theme-color" content="#1b4535">
 <link rel="apple-touch-icon" href="icon-teacher-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <style>
-:root{--navy:#0e2a5c;--gold:#f6b21a;--paper:#f5f7fc;--ink:#0f1d3a;--dim:#5a6783;--line:#dde3f0;--ok:#1f8a4c;--bad:#c0392b;--wa:#1fa855}
+:root{--navy:#1b4535;--gold:#d4ab5a;--paper:#f5f7f4;--ink:#14261f;--dim:#5a6b62;--line:#dce5df;--ok:#1f8a4c;--bad:#c0392b;--wa:#1fa855}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Arimo","Tajawal",Tahoma,sans-serif;background:var(--paper);color:var(--ink)}
 header{background:var(--navy);color:#fff;text-align:center;padding:18px 14px}
@@ -25,7 +25,7 @@ input,select{width:100%;font:600 17px "Arimo","Tajawal";padding:10px 12px;border
 .hide{display:none}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1;min-width:150px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-.sum span{background:#eef2fa;border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px}
+.sum span{background:#eef4f0;border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px}
 .st .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .st .n{font-weight:800;font-size:17px}
 .st .k{font-size:13px;color:var(--dim)}
@@ -38,7 +38,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .wa a{flex:1;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 4px;font-size:15px}
 .wa a.off{background:#c9cfda;pointer-events:none}
 .see{display:block;width:100%;margin-top:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 15px "Arimo","Tajawal";border-radius:10px;padding:9px;cursor:pointer}
-.vis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vis span{background:#eef2fa;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700}
+.vis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vis span{background:#eef4f0;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700}
 .del{display:block;width:100%;margin-top:8px;border:1.5px solid var(--bad);background:#fff;color:var(--bad);font:800 15px "Arimo","Tajawal";border-radius:10px;padding:9px;cursor:pointer}
 .pq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;padding:6px 0;border-top:1px dashed var(--line)}.pimg{flex-basis:100%}
 .sm{border:1px solid var(--navy);background:#fff;color:var(--navy);font:700 13px "Arimo","Tajawal";border-radius:8px;padding:3px 8px;cursor:pointer}
@@ -56,8 +56,12 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .ok2{display:block;width:100%;margin-top:8px;border:0;background:var(--ok);color:#fff;font:800 16px "Arimo","Tajawal";border-radius:10px;padding:10px;cursor:pointer}
 .ann textarea{width:100%;font:600 15px "Arimo","Tajawal";padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:70px;margin:6px 0}
 .ai{border-top:1px dashed var(--line);padding:8px 0;white-space:pre-wrap}.ai .k{font-size:13px;color:var(--dim)}
-.stt td{white-space:normal;text-align:center;font-size:13px}.stt td:first-child{text-align:right}.stt tr.h td{font-weight:800;background:#eef2fa}
+.stt td{white-space:normal;text-align:center;font-size:13px}.stt td:first-child{text-align:right}.stt tr.h td{font-weight:800;background:#eef4f0}
 .miss{font-size:13px;color:var(--bad);text-align:right!important}
+
+/* خطوط راقية */
+body,button,input,select,textarea{font-family:"Plex Arabic","Arimo",Tahoma,sans-serif!important}
+h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messiri","Plex Arabic",serif!important;letter-spacing:0!important}
 </style>
 </head>
 <body>
@@ -145,7 +149,7 @@ function draw(){
   var wc=ALL.filter(function(s){return s.warnings.some(function(x){return !x.done})}).length;
   var pc=ALL.filter(function(s){return s.status==='بانتظار الموافقة'}).length;
   $('sum').innerHTML='<span>الطلبة: '+ALL.length+'</span><span>عندهم إنذارات: '+wc+'</span><span>بانتظار الموافقة: '+pc+'</span>';
-  if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6783">لا يوجد طلبة هنا</div>'; return; }
+  if(!L.length){ $('list').innerHTML='<div class="card" style="text-align:center;color:#5a6b62">لا يوجد طلبة هنا</div>'; return; }
   VIEW=L;
   $('list').innerHTML=L.map(function(s,ix){
     var cls=s.status==='موافق'?'p-ok':(s.status==='موقوف'?'p-stop':'p-wait');
@@ -213,8 +217,8 @@ function drawStats(){
     if(i.done){ m.done++; if(!i.pending&&i.score!==''&&i.score!=null) m.sc.push(Number(i.score)); if(i.total) m.tot=i.total; }
     else m.miss.push(s.name);
   }); });
-  if(!st.length){ $('stats').innerHTML='<div style="color:#5a6783;margin-top:8px">لا يوجد طلبة في الصف ده</div>'; return; }
-  if(!order.length){ $('stats').innerHTML='<div style="color:#5a6783;margin-top:8px">لا يوجد واجبات أو امتحانات بعد</div>'; return; }
+  if(!st.length){ $('stats').innerHTML='<div style="color:#5a6b62;margin-top:8px">لا يوجد طلبة في الصف ده</div>'; return; }
+  if(!order.length){ $('stats').innerHTML='<div style="color:#5a6b62;margin-top:8px">لا يوجد واجبات أو امتحانات بعد</div>'; return; }
   $('stats').innerHTML='<table class="stt"><colgroup><col style="width:34%"><col><col style="width:22%"><col><col></colgroup><tr class="h"><td>العنوان</td><td>سلّم</td><td>المتوسط</td><td>أعلى</td><td>أقل</td></tr>'+order.map(function(id){
     var m=map[id], n=m.sc.length, avg=n?(m.sc.reduce(function(a,b){return a+b},0)/n):null;
     var f=function(x){return Math.round(x*10)/10};
@@ -234,7 +238,7 @@ function drawQ(){
         :'<textarea placeholder="ردّك يظهر للطالب في صفحته (اختياري)"></textarea><div class="acts"><button class="sm" onclick="qdone(this,'+i+')">تم الرد</button></div>')+'</div>';
   };
   $('qbox').innerHTML='<h2>أسئلة الطلبة'+(nw.length?'<span class="nw">'+nw.length+' جديد</span>':'')+'</h2>'+
-    (nw.length?nw.map(one).join(''):'<div class="k" style="color:#5a6783">مفيش أسئلة جديدة</div>')+
+    (nw.length?nw.map(one).join(''):'<div class="k" style="color:#5a6b62">مفيش أسئلة جديدة</div>')+
     (dn.length?'<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">'+(SHOWDONE?'إخفاء':'عرض')+' الأسئلة اللي اترد عليها ('+dn.length+')</button>'+(SHOWDONE?dn.map(one).join(''):''):'');
 }
 function qpic(b,i){
