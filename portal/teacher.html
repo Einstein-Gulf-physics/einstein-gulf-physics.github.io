@@ -164,15 +164,15 @@ function draw(){
     return '<div class="card st"><div class="top"><div><div class="n">'+esc(s.name)+'</div><div class="k">'+esc(s.track)+' · '+esc(s.phone)+'</div></div>'+
       '<span class="pill '+cls+'">'+esc(s.status)+'</span></div>'+
       (s.status!=='موافق'?'<button class="ok2" onclick="setSt('+ix+',\'موافق\')">✅ وافق على الطالب</button>':'')+
-      '<div class="vis"><span>📱 الأجهزة: '+(s.devices||0)+' من 2</span><span>👨 حساب الأب: '+(s.fatherAcc?'✅ عامل':'✗ لسه')+'</span><span>👩 حساب الأم: '+(s.motherAcc?'✅ عامل':'✗ لسه')+'</span></div>'+
+      '<div class="vis"><span>📱 الأجهزة: '+(s.devices||0)+' من 2</span><span>👪 حساب ولي الأمر: '+((s.fatherAcc||s.motherAcc)?'✅ عامل':'✗ لسه')+'</span></div>'+
       '<div class="vis"><span>📝 سجّل: '+esc(s.created||'—')+'</span><span>🚪 دخل المنصة: '+(s.visits||0)+' مرة</span><span>🕒 آخر دخول: '+esc(s.lastSeen||'لسه مادخلش')+'</span></div>'+
       (miss.length?'<div class="w">⚠️ '+miss.length+' واجب لم يتم تسليمه: '+miss.map(function(x){return esc(x.title)+' ('+dayWord(x.days)+')'}).join('، ')+'</div>':'')+
       (rows?'<table>'+rows+'</table>':'')+
       '<button class="see" onclick="see('+ix+')">👁 شوف صفحته زي ما هو شايفها</button>'+
-      '<div class="wa"><a href="'+esc(fa)+'" target="_blank" rel="noopener" class="'+(fa?'':'off')+'">واتساب الأب</a>'+
-      '<a href="'+esc(mo)+'" target="_blank" rel="noopener" class="'+(mo?'':'off')+'">واتساب الأم</a></div>'+
+      '<div class="wa"><a href="'+esc(fa)+'" target="_blank" rel="noopener" class="'+(fa?'':'off')+'">واتساب ولي الأمر</a>'+
+      (mo&&s.mother!==s.father?'<a href="'+esc(mo)+'" target="_blank" rel="noopener">واتساب الرقم التاني</a>':'')+'</div>'+
       '<div class="row2b"><button class="sm2" onclick="resetDev('+ix+')">📱 اسمح بجهاز جديد</button><button class="sm2" onclick="newPass('+ix+',\'student\')">🔑 باسورد جديد للطالب</button></div>'+
-      ((s.fatherAcc||s.motherAcc)?'<div class="row2b">'+(s.fatherAcc?'<button class="sm2" onclick="newPass('+ix+',\'father\')">🔑 باسورد جديد للأب</button>':'')+(s.motherAcc?'<button class="sm2" onclick="newPass('+ix+',\'mother\')">🔑 باسورد جديد للأم</button>':'')+'</div>':'')+
+      ((s.fatherAcc||s.motherAcc)?'<div class="row2b">'+(s.fatherAcc?'<button class="sm2" onclick="newPass('+ix+',\'father\')">🔑 باسورد جديد لولي الأمر</button>':'')+(s.motherAcc&&s.mother!==s.father?'<button class="sm2" onclick="newPass('+ix+',\'mother\')">🔑 باسورد جديد للرقم التاني</button>':'')+'</div>':'')+
       (s.status==='موافق'?'<button class="lnk" style="color:#c0392b" onclick="setSt('+ix+',\'موقوف\')">⛔ إيقاف الحساب مؤقتًا</button>':'')+''+
       '<button class="del" onclick="del('+ix+')">🗑 امسح الطالب من المنصة</button></div>';
   }).join('');
@@ -186,7 +186,7 @@ function setSt(i,st){
   post({action:'setStatus',phone:s.phone,status:st}).then(function(r){ if(!r.ok) return alert(r.msg); s.status=st; draw(); });
 }
 function newPass(i,who){
-  var s=VIEW[i], nm=who==='father'?'أب '+s.name:(who==='mother'?'أم '+s.name:s.name);
+  var s=VIEW[i], nm=who==='student'?s.name:'ولي أمر '+s.name;
   var p=prompt('اكتب الباسورد الجديد لـ «'+nm+'» (6 حروف أو أرقام على الأقل):'); if(p===null) return;
   post({action:'setPass',kind:who==='student'?'student':'parent',phone:who==='father'?s.father:(who==='mother'?s.mother:s.phone),newPass:p}).then(function(r){alert(r.msg)});
 }

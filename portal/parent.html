@@ -50,7 +50,7 @@ label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inhe
     <div class="tabs"><button id="t1" class="on" onclick="tab(1)">تسجيل الدخول</button><button id="t2" onclick="tab(2)">حساب جديد</button></div>
     <label>رقم موبايل ولي الأمر</label>
     <input id="ph" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" autocomplete="username">
-    <p class="note" id="hint" style="display:none">لازم يكون نفس رقم الأب أو الأم اللي ابنك كتبه وهو بيسجّل في المنصة.</p>
+    <p class="note" id="hint" style="display:none">لازم يكون نفس رقم ولي الأمر اللي ابنك كتبه وهو بيسجّل في المنصة.</p>
     <label>الباسورد</label>
     <input id="p1" type="password" autocomplete="current-password">
     <div id="p2w" style="display:none"><label>اكتب الباسورد مرة تانية</label><input id="p2" type="password" autocomplete="new-password"></div>
@@ -79,7 +79,7 @@ function send(){
   var done=function(){b.disabled=false};
   if(MODE==2){
     api({action:'pRegister',phone:ph,password:p1,password2:$('p2').value}).then(function(r){
-      done(); if(!r.ok){$('err').textContent=r.msg;return}
+      done(); if(!r.ok){$('err').textContent=String(r.msg).replace('الرقم ده مش مكتوب كرقم أب أو أم عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل','الرقم ده مش مكتوب كرقم ولي أمر عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل');return}
       tab(1); $('err').className='err good'; $('err').textContent=r.msg;
     }).catch(function(){done();$('err').textContent='مشكلة في الاتصال بالإنترنت، حاول تاني'});
   } else {

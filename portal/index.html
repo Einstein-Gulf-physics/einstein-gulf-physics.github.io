@@ -115,8 +115,8 @@ input[type=tel]{direction:ltr;text-align:right}
       <input id="rPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required>
       <div class="hint">هتدخل المنصة بالرقم ده بعد كده.</div>
       <div class="row2">
-        <div><label>رقم موبايل الأب</label><input id="rFather" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required></div>
-        <div><label>رقم موبايل الأم</label><input id="rMother" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required></div>
+        <div><label>رقم موبايل ولي الأمر</label><input id="rFather" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required></div>
+        <div><label>رقم تاني (اختياري)</label><input id="rMother" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></div>
       </div>
       <label>الصف والمسار</label>
       <select id="rTrack" required>
@@ -224,10 +224,14 @@ function busy(form, on){var b=form.querySelector('.btn');b.disabled=on;b.textCon
 
 function doReg(e){
   e.preventDefault(); var f=$('fReg'); busy(f,true);
-  api({action:'register',name:$('rName').value,phone:$('rPhone').value,father:$('rFather').value,
-       mother:$('rMother').value,track:$('rTrack').value,password:$('rPass').value,password2:$('rPass2').value})
+  var g1=$('rFather').value.trim(), g2=$('rMother').value.trim()||g1;
+  api({action:'register',name:$('rName').value,phone:$('rPhone').value,father:g1,
+       mother:g2,track:$('rTrack').value,password:$('rPass').value,password2:$('rPass2').value})
   .then(function(r){
-    busy(f,false); show(r.msg, r.ok);
+    var m=String(r.msg||'').replace('رقم موبايل الأب غير صحيح','رقم موبايل ولي الأمر غير صحيح')
+      .replace('رقم موبايل الأم غير صحيح','الرقم التاني لولي الأمر غير صحيح')
+      .replace('رقم الطالب لازم يكون مختلف عن رقم الأب والأم','رقم الطالب لازم يكون مختلف عن رقم ولي الأمر');
+    busy(f,false); show(m, r.ok);
     if (r.ok){ $('lPhone').value=$('rPhone').value; f.reset(); }
   });
 }
