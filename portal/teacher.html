@@ -702,7 +702,8 @@ function annDel(i) {
  if (!confirm("تمسح الإعلان ده؟")) return;
  post({
   action: "delAnn",
-  row: NEWS[i].row
+  row: NEWS[i].row,
+  text: NEWS[i].text
  }).then(function(r) {
   if (!r.ok) return alert(r.msg);
   go();
@@ -790,6 +791,7 @@ function qdone(b, i) {
  post({
   action: "answer",
   row: QS[i].row,
+  fileId: QS[i].fileId,
   reply: t
  }).then(function(r) {
   if (!r.ok) {
