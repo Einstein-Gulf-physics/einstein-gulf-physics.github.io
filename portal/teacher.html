@@ -340,7 +340,7 @@ function drawLate() {
  box.innerHTML = "<h2>الطلبة اللي ما سلّموش الواجب" + (left ? '<span class="nw">' + left + "</span>" : "") + "</h2>" + '<div class="k" style="color:#5a6b62;font-size:13px">دوس على زرار الواتساب، وبعدين «إرسال» في الواتساب. الطالب اللي بعتّ له يتعلّم عليه «تم الإرسال».</div>' + html;
 }
 
-var QST = {}, TODAY = {}, AMARK = {};
+var QST = {}, TODAY = {}, AMARK = {}, TERM_START = "2027-01-04";
 var SCHED = { 0: "12 متقدم بريدج", 2: "12 متقدم بريدج", 4: "12 متقدم بريدج", 6: "12 متقدم إنسباير", 1: "12 متقدم إنسباير", 3: "12 متقدم إنسباير" };
 var CODE = { "12 متقدم بريدج": "b12", "12 متقدم إنسباير": "i12", "11 متقدم": "b11" };
 
@@ -369,7 +369,10 @@ function attInit() {
   $("aTrack").value = t;
   $("aTrack").dataset.set = "1";
  }
- $("remind").innerHTML = t && !TODAY[CODE[t]] ? '<div class="remind">حصة ' + esc(t) + " النهارده لسه ما اتسجّلش حضورها</div>" : "";
+ var has = t && ALL.some(function(x) {
+  return lbl(x.track) === t && x.status === "موافق";
+ });
+ $("remind").innerHTML = has && todayStr() >= TERM_START && !TODAY[CODE[t]] ? '<div class="remind">حصة ' + esc(t) + " النهارده لسه ما اتسجّلش حضورها</div>" : "";
  attLoad();
 }
 
