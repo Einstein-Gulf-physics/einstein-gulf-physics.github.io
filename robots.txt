@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /portal/teacher.html
+Sitemap: https://einstein-gulf-physics.github.io/sitemap.xml
