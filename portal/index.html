@@ -128,8 +128,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
         <option value="">اختر…</option>
         <option value="b12">12 متقدم بريدج</option>
         <option value="i12">12 متقدم إنسباير</option>
-        <option value="b11">11 متقدم بريدج</option>
-        <option value="i11">11 متقدم إنسباير</option>
+        <option value="b11">11 متقدم</option>
       </select>
       <label>الباسورد</label>
       <input id="rPass" type="password" autocomplete="new-password" placeholder="6 حروف أو أرقام على الأقل" required>
@@ -376,12 +375,13 @@ function home(s) {
  $("authBox").classList.add("hide");
  $("homeBox").classList.remove("hide");
  $("hName").textContent = s.name;
- $("hTrack").textContent = s.trackLabel;
+ $("hTrack").textContent = lbl(s.trackLabel);
  renderT1(s.track || {
   "12 متقدم بريدج": "b12",
   "12 متقدم إنسباير": "i12",
   "11 متقدم بريدج": "b11",
-  "11 متقدم إنسباير": "i11"
+  "11 متقدم إنسباير": "i11",
+  "11 متقدم": "b11"
  }[s.trackLabel] || "");
  if (DEMO) return render({
   items: [],
@@ -412,9 +412,30 @@ function renderWk(track) {
  b.classList.remove("hide");
 }
 
+function lbl(t) {
+ return /^11 متقدم/.test(String(t || "")) ? "11 متقدم" : t;
+}
+
+function t1secs(track) {
+ var T = window.TERM1 || {};
+ if (track !== "b11" && track !== "i11") return T[track] || [];
+ var out = [];
+ (T.b11 || []).concat(T.i11 || []).forEach(function(sc) {
+  var x = out.filter(function(o) {
+   return o.t === sc.t;
+  })[0];
+  if (x) x.items = x.items.concat(sc.items); else out.push({
+   t: sc.t,
+   items: sc.items.slice()
+  });
+ });
+ return out;
+}
+
 function renderT1(track) {
+ if (track === "i11") track = "b11";
  renderWk(track);
- var secs = window.TERM1 && TERM1[track] || [];
+ var secs = t1secs(track);
  $("t1").innerHTML = secs.length ? secs.map(function(sc) {
   return '<div class="sec"><h4>' + esc(sc.t) + "</h4>" + sc.items.map(function(i) {
    return '<div class="item"><div class="t">' + esc(i.nm) + '</div><div class="m">' + esc(i.meta) + '</div><a class="open" href="../' + esc(i.href) + '">' + esc(i.btn || "افتح") + "</a></div>";
@@ -614,7 +635,7 @@ if (VIEWDATA) {
  $("authBox").classList.add("hide");
  $("homeBox").classList.remove("hide");
  $("hName").textContent = VIEWDATA.student.name;
- $("hTrack").textContent = VIEWDATA.student.trackLabel;
+ $("hTrack").textContent = lbl(VIEWDATA.student.trackLabel);
  var vb = document.createElement("div");
  vb.className = "viewbar";
  vb.innerHTML = 'دي صفحة الطالب زي ما هو شايفها بالظبط · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
@@ -625,7 +646,8 @@ if (VIEWDATA) {
   "12 متقدم بريدج": "b12",
   "12 متقدم إنسباير": "i12",
   "11 متقدم بريدج": "b11",
-  "11 متقدم إنسباير": "i11"
+  "11 متقدم إنسباير": "i11",
+  "11 متقدم": "b11"
  }[VIEWDATA.student.trackLabel] || "");
  render(VIEWDATA);
 } else if (!tok && !load("eg_vid")) {

@@ -10,9 +10,5 @@ window.WEEKLY = {
  b11: {
   week: "",
   items: []
- },
- i11: {
-  week: "",
-  items: []
  }
 };
