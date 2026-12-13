@@ -15,21 +15,21 @@ header .bas{font-size:15px;opacity:.85}
 header h1{margin:4px 0 0;font-size:22px}header h1 span{color:var(--gold)}
 header p{margin:6px 0 0;color:#fbe3a6;font-size:15px}
 main{max-width:520px;margin:-14px auto 40px;padding:0 14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(27,69,53,.08);margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:0 6px 24px rgba(27,69,53,.08);margin-bottom:12px}
 .n{font-size:21px;font-weight:800;margin:0}
-.trk{display:inline-block;background:var(--navy);color:var(--gold);font-weight:700;padding:3px 13px;border-radius:20px;font-size:14px;margin-top:6px}
-.vis{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vis span{background:#eef4f0;border-radius:9px;padding:4px 10px;font-size:14px;font-weight:700}
-.warn{background:#fdecea;border:1.5px solid #f3b8b1;border-radius:14px;padding:12px 14px}
+.trk{display:inline-block;background:var(--navy);color:var(--gold);font-weight:700;padding:3px 13px;border-radius:8px;font-size:14px;margin-top:6px}
+.vis{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vis span{background:#eef4f0;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700}
+.warn{background:#fdecea;border:1.5px solid #f3b8b1;border-radius:8px;padding:12px 14px}
 .warn h3{margin:0 0 6px;color:var(--bad);font-size:17px}.warn li{margin:5px 0;font-weight:700;line-height:1.7}
 h2{font-size:17px;margin:0 0 10px;color:var(--navy)}
-.item{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
 .item .t{font-weight:800}.item .m{font-size:13px;color:var(--dim)}
-.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;margin-top:5px}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:8px;margin-top:5px}
 .b-ok{background:#e6f5ec;color:var(--ok)}.b-late{background:#fdecea;color:var(--bad)}.b-wait{background:#fff3c4;color:#7a5a00}
 .msg{text-align:center;font-weight:700;color:var(--dim);padding:20px 0}
-.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:16px;background:#eef4f0;color:var(--navy);cursor:pointer}.tabs button.on{background:var(--navy);color:var(--gold)}
-label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:right}
-.go{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:17px;background:var(--gold);color:var(--navy);cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1;border:0;border-radius:8px;padding:11px;font:inherit;font-weight:800;font-size:16px;background:#eef4f0;color:var(--navy);cursor:pointer}.tabs button.on{background:var(--navy);color:var(--gold)}
+label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;direction:ltr;text-align:right}
+.go{width:100%;margin-top:14px;border:0;border-radius:8px;padding:13px;font:inherit;font-weight:800;font-size:17px;background:var(--gold);color:var(--navy);cursor:pointer}
 .err{color:var(--bad);font-weight:700;text-align:center;margin-top:10px;min-height:1em}.good{color:var(--ok)}
 .note{font-size:14px;color:var(--dim);line-height:1.7;margin:4px 0 0}
 .out{background:none;border:0;color:#fbe3a6;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-top:8px}
@@ -204,7 +204,7 @@ function out() {
 function repCard(k) {
  var ms = k.months || [];
  if (!ms.length) return "";
- return '<div class="card"><h2>التقرير الشهري</h2><select class="rsel" id="rm-' + esc(k.phone) + '" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:12px">' + ms.map(function(m) {
+ return '<div class="card"><h2>التقرير الشهري</h2><select class="rsel" id="rm-' + esc(k.phone) + '" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px">' + ms.map(function(m) {
   return '<option value="' + esc(m) + '">' + esc(EGReport.monthName(m)) + "</option>";
  }).join("") + '</select><button class="go" onclick="showRep(\'' + esc(k.phone) + '\', this)">اعرض التقرير</button><div id="rb-' + esc(k.phone) + '"></div></div>';
 }
