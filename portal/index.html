@@ -270,8 +270,19 @@ function load(k) {
  }
 }
 
-function api(body) {
+function api(body, n) {
  if (DEMO) return demoApi(body);
+ n = n || 0;
+ return api1(body).then(function(r) {
+  return r && r.code === "busy" && n < 3 ? new Promise(function(ok) {
+   setTimeout(ok, 3000 + Math.random() * 5000);
+  }).then(function() {
+   return api(body, n + 1);
+  }) : r;
+ });
+}
+
+function api1(body) {
  return fetch(API, {
   method: "POST",
   headers: {

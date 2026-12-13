@@ -8,7 +8,17 @@
    return null;
   }
  }
- function post(body) {
+ function post(body, n) {
+  n = n || 0;
+  return post1(body).then(function(r) {
+   return r && r.code === "busy" && n < 4 ? new Promise(function(ok) {
+    setTimeout(ok, 3000 + Math.random() * 5000);
+   }).then(function() {
+    return post(body, n + 1);
+   }) : r;
+  });
+ }
+ function post1(body) {
   return fetch(API, {
    method: "POST",
    headers: {

@@ -123,6 +123,11 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div id="sum" class="sum"></div>
     </div>
     <div id="list"></div>
+    <div class="card"><h2 style="margin:0 0 6px;font-size:18px;color:var(--navy)">أرشيف آخر الفصل</h2>
+      <div style="color:#5a6b62;font-size:14px;line-height:1.7">استخدمه مرة واحدة بس في آخر كل فصل. الدرجات والحضور والواجبات اللي خلص ميعادها بتتنقل لملف أرشيف في الـ Drive بتاعك، والمنصة بتفضى للفصل الجديد. حسابات الطلبة وأولياء الأمور بتفضل زي ما هي.</div>
+      <input id="arcName" placeholder="مثلًا: الفصل الدراسي الثاني 2026-2027" style="margin-top:8px">
+      <button class="del" onclick="doArchive()">أرشف الفصل</button>
+      <div id="arcMsg" class="msg"></div></div>
   </section>
 </main>
 
@@ -169,24 +174,27 @@ function go() {
   headers: {
    "Content-Type": "text/plain;charset=utf-8"
   },
-  body: JSON.stringify({
-   action: "teacher",
-   password: $("pw").value
-  })
+  body: JSON.stringify(tAuth({
+   action: "teacher"
+  }))
  }).then(function(r) {
   return r.json();
  }).then(function(r) {
   if (!r.ok) {
    if (r.code !== "busy") try {
+    localStorage.removeItem("eg_ttok");
     localStorage.removeItem("eg_tpw");
    } catch (e) {}
    $("lock").classList.remove("hide");
-   $("msg").textContent = r.code === "busy" ? r.msg : r.msg + " (لو متأكد إنه صح، ممكن يكون الدخول مقفول ربع ساعة بسبب محاولات غلط، استنى وحاول تاني)";
+   $("msg").textContent = r.msg;
    return;
   }
   try {
-   localStorage.setItem("eg_tpw", $("pw").value);
+   if (r.ttoken) localStorage.setItem("eg_ttok", r.ttoken);
+   localStorage.removeItem("eg_tpw");
   } catch (e) {}
+  $("pw").value = "";
+  LASTBK = r.lastBackup || "";
   ALL = r.students;
   QS = r.questions || [];
   QST = r.qstats || {};
@@ -210,13 +218,23 @@ $("pw").addEventListener("keydown", function(e) {
  if (e.key === "Enter") go();
 });
 
+function tAuth(o) {
+ var t = null;
+ try {
+  t = localStorage.getItem("eg_ttok");
+ } catch (e) {}
+ if ($("pw").value) o.password = $("pw").value; else if (t) o.ttoken = t;
+ return o;
+}
+
 (function() {
- var p = null;
+ var p = null, t = null;
  try {
   p = localStorage.getItem("eg_tpw");
+  t = localStorage.getItem("eg_ttok");
  } catch (e) {}
- if (p) {
-  $("pw").value = p;
+ if (p && !t) $("pw").value = p;
+ if (p || t) {
   $("lock").classList.add("hide");
   go();
  }
@@ -343,7 +361,33 @@ function drawLate() {
  box.innerHTML = "<h2>الطلبة اللي ما سلّموش الواجب" + (left ? '<span class="nw">' + left + "</span>" : "") + "</h2>" + '<div class="k" style="color:#5a6b62;font-size:13px">دوس على زرار الواتساب، وبعدين «إرسال» في الواتساب. الطالب اللي بعتّ له يتعلّم عليه «تم الإرسال».</div>' + html;
 }
 
-var QST = {}, TODAY = {}, AMARK = {}, TERM_START = "2027-01-04";
+var QST = {}, TODAY = {}, AMARK = {}, TERM_START = "2027-01-04", LASTBK = "";
+
+function parLbl(s) {
+ var a = [ s.fatherAcc, s.motherAcc ];
+ return a.indexOf("ok") > -1 ? "مفعّل" : a.indexOf("wait") > -1 ? "بانتظار تفعيلك" : a.indexOf("stop") > -1 ? "موقوف" : "لسه";
+}
+
+function parBtn(s, ix) {
+ var p = s.fatherAcc === "wait" ? s.father : s.motherAcc === "wait" ? s.mother : "";
+ return p ? '<button class="ok2" onclick="parOk(' + ix + ",'" + esc(p) + "')\">فعّل حساب ولي الأمر</button>" : "";
+}
+
+function parOk(ix, ph) {
+ post({
+  action: "pApprove",
+  phone: ph
+ }).then(function(r) {
+  alert(r.msg);
+  if (r.ok) {
+   var s = VIEW[ix];
+   if (s.father === ph) s.fatherAcc = "ok";
+   if (s.mother === ph) s.motherAcc = "ok";
+   draw();
+   drawPend();
+  }
+ });
+}
 var SCHED = { 0: "12 متقدم بريدج", 2: "12 متقدم بريدج", 4: "12 متقدم بريدج", 6: "12 متقدم إنسباير", 1: "12 متقدم إنسباير", 3: "12 متقدم إنسباير" };
 var CODE = { "12 متقدم بريدج": "b12", "12 متقدم إنسباير": "i12", "11 متقدم": "b11" };
 
@@ -495,11 +539,19 @@ function repShow(ix) {
 function drawPend() {
  var n = ALL.filter(function(s) {
   return s.status === "بانتظار الموافقة";
+ }).length, pn = ALL.filter(function(s) {
+  return s.fatherAcc === "wait" || s.motherAcc === "wait";
  }).length;
- $("pendBox").textContent = n ? "عندك " + (n == 1 ? "طالب واحد" : n == 2 ? "طالبين" : n + " طلبة") + " بانتظار الموافقة · دوس هنا علشان تشوفهم" : "";
+ var parts = [];
+ if (n) parts.push((n == 1 ? "طالب واحد" : n == 2 ? "طالبين" : n + " طلبة") + " بانتظار الموافقة");
+ if (pn) parts.push((pn == 1 ? "ولي أمر واحد" : pn + " أولياء أمور") + " بانتظار تفعيل حسابهم");
+ $("pendBox").textContent = parts.length ? "عندك " + parts.join("، و") + " · دوس هنا علشان تشوفهم" : "";
+ n = n + pn;
  $("pendBox").classList.toggle("hide", !n);
  $("pendBox").onclick = function() {
-  $("fShow").value = "p";
+  $("fShow").value = ALL.some(function(s) {
+   return s.status === "بانتظار الموافقة";
+  }) ? "p" : "";
   $("fTrack").value = "";
   draw();
   $("list").scrollIntoView();
@@ -507,6 +559,21 @@ function drawPend() {
  try {
   if (navigator.setAppBadge) n ? navigator.setAppBadge(n) : navigator.clearAppBadge();
  } catch (e) {}
+}
+
+function doArchive() {
+ var n = $("arcName").value.trim();
+ if (n.length < 3) return alert("اكتب اسم الفصل الأول");
+ if (!confirm("هتأرشف «" + n + "»؟\nكل الدرجات والحضور هيتنقلوا لملف الأرشيف، والمنصة هتبدأ فاضية للفصل الجديد.")) return;
+ if (!confirm("متأكد؟ اعمل كده في آخر الفصل بس.")) return;
+ $("arcMsg").textContent = "جاري الأرشيف… استنى ومتقفلش الصفحة";
+ post({
+  action: "archive",
+  name: n
+ }).then(function(r) {
+  $("arcMsg").textContent = r.msg;
+  if (r.ok) setTimeout(go, 1500);
+ });
 }
 
 function draw() {
@@ -524,7 +591,7 @@ function draw() {
  var pc = ALL.filter(function(s) {
   return s.status === "بانتظار الموافقة";
  }).length;
- $("sum").innerHTML = "<span>الطلبة: " + ALL.length + "</span><span>عندهم إنذارات: " + wc + "</span><span>بانتظار الموافقة: " + pc + "</span>";
+ $("sum").innerHTML = "<span>الطلبة: " + ALL.length + "</span><span>عندهم إنذارات: " + wc + "</span><span>بانتظار الموافقة: " + pc + "</span>" + (LASTBK ? "<span>آخر نسخة احتياطية: " + esc(LASTBK) + "</span>" : "");
  if (!L.length) {
   $("list").innerHTML = '<div class="card" style="text-align:center;color:#5a6b62">لا يوجد طلبة هنا</div>';
   return;
@@ -546,14 +613,14 @@ function draw() {
    return "<tr><td>" + esc(i.title) + "</td><td>" + v + "</td></tr>" + extra;
   }).join("");
   var fa = waLink(s.father, s), mo = waLink(s.mother, s);
-  return '<div class="card st"><div class="top"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(lbl(s.track)) + " · " + esc(s.phone) + "</div></div>" + '<span class="pill ' + cls + '">' + esc(s.status) + "</span></div>" + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">وافق على الطالب</button>" : "") + '<div class="vis"><span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + (s.fatherAcc || s.motherAcc ? "عامل" : "لسه") + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>وافقت عليه: " + esc(s.approved || "—") + "</span><span>أول حصة حضرها: " + esc(s.firstClass || "—") + "</span><span>الحضور: " + (s.att && s.att.n ? s.att.n - s.att.absent + " من " + s.att.n : "—") + "</span><span>دخل المنصة: " + (s.visits || 0) + " مرة</span><span>آخر دخول: " + esc(s.lastSeen || "لسه مادخلش") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
+  return '<div class="card st"><div class="top"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(lbl(s.track)) + " · " + esc(s.phone) + "</div></div>" + '<span class="pill ' + cls + '">' + esc(s.status) + "</span></div>" + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">وافق على الطالب</button>" : "") + '<div class="vis"><span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + parLbl(s) + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>وافقت عليه: " + esc(s.approved || "—") + "</span><span>أول حصة حضرها: " + esc(s.firstClass || "—") + "</span><span>الحضور: " + (s.att && s.att.n ? s.att.n - s.att.absent + " من " + s.att.n : "—") + "</span><span>دخل المنصة: " + (s.visits || 0) + " مرة</span><span>آخر دخول: " + esc(s.lastSeen || "لسه مادخلش") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
    return esc(x.title) + " (" + dayWord(x.days) + ")";
-  }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + repUi(s, ix) + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div>';
+  }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + parBtn(s, ix) + repUi(s, ix) + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div>';
  }).join("");
 }
 
 function post(o) {
- o.password = $("pw").value;
+ tAuth(o);
  return fetch(API, {
   method: "POST",
   headers: {
@@ -788,18 +855,9 @@ function saveG(b, phone, id, q) {
 function del(i) {
  var s = VIEW[i];
  if (!confirm("هتمسح «" + s.name + "» من المنصة نهائيًا؟\nمش هيقدر يدخل تاني غير لو سجّل من الأول.")) return;
- fetch(API, {
-  method: "POST",
-  headers: {
-   "Content-Type": "text/plain;charset=utf-8"
-  },
-  body: JSON.stringify({
-   action: "remove",
-   password: $("pw").value,
-   phone: s.phone
-  })
- }).then(function(r) {
-  return r.json();
+ post({
+  action: "remove",
+  phone: s.phone
  }).then(function(r) {
   alert(r.msg);
   if (r.ok) {
