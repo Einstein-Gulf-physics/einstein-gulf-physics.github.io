@@ -45,6 +45,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .warn ul{margin:0;padding-inline-start:20px}
 .tile{cursor:pointer;background:#fff;font-family:"Arimo","Tajawal"}
 .bank{display:block;width:100%;margin-top:12px}.bank small{color:var(--dim)}
+.sols{margin-top:8px}.sol{margin-top:6px}.sol b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}.sol audio{width:100%}
 .tile.on{border-color:var(--navy);background:#eef4f0}
 .tile b{display:inline-block;min-width:22px;background:var(--bad);color:#fff;border-radius:11px;font-size:12px;padding:0 6px;margin-inline-start:6px}
 .list{margin-top:16px}
@@ -601,6 +602,16 @@ function upPic(inp, id, q) {
  img.src = url;
 }
 
+function solHtml(i) {
+ var L = i.solutions || [];
+ if (!L.length) return "";
+ return '<div class="sols">' + L.map(function(x) {
+  var u = /^https?:/.test(x.url) ? x.url : "../" + x.url.replace(/^\/+/, "");
+  if (x.type === "صوت") return '<div class="sol"><b>اسمع شرح السؤال ' + esc(x.q) + '</b><audio controls preload="none" src="' + esc(u) + '"></audio></div>';
+  return '<div class="sol"><a class="open" href="' + esc(u) + '" target="_blank" rel="noopener">حل الأستاذ رامي عبد الفتاح' + (x.q ? " · السؤال " + esc(x.q) : "") + "</a></div>";
+ }).join("") + "</div>";
+}
+
 function show_(k) {
  [].forEach.call(document.querySelectorAll(".tile"), function(t) {
   t.classList.toggle("on", t.getAttribute("data-k") === k);
@@ -620,7 +631,7 @@ function show_(k) {
   var late2 = i.done && i.late ? ' <span class="badge b-late">تم التسليم متأخرًا ' + dayWord(i.late) + "</span>" : "";
   var btn = i.url && k !== "درجاتي" && (i.mode === "صور" || !i.done) ? '<a class="open" href="' + esc(i.url) + '">' + (i.mode === "صور" ? "افتح الأسئلة" : "افتح") + "</a>" : "";
   var pics = i.mode === "صور" && i.questions && k !== "درجاتي" ? picHtml(i) : "";
-  return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + late2 + "<br>" + btn + pics + "</div>";
+  return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + late2 + "<br>" + btn + pics + solHtml(i) + "</div>";
  }).join("");
 }
 

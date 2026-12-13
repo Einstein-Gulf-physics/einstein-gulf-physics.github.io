@@ -64,6 +64,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="msg" class="card msg hide">جاري التحميل…</div>
   <div id="box" class="hide"></div>
 </main>
+<script src="report.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbyiXBftwX0YpaCnIqAvH6v6P6SgPQOaG7TayophHD5wn1seVtMHCcucSHRJAbMEeSCF5Q/exec";
 
@@ -183,6 +184,33 @@ function out() {
  location.reload();
 }
 
+function repCard(k) {
+ var ms = k.months || [];
+ if (!ms.length) return "";
+ return '<div class="card"><h2>التقرير الشهري</h2><select class="rsel" id="rm-' + esc(k.phone) + '" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:12px">' + ms.map(function(m) {
+  return '<option value="' + esc(m) + '">' + esc(EGReport.monthName(m)) + "</option>";
+ }).join("") + '</select><button class="go" onclick="showRep(\'' + esc(k.phone) + '\', this)">اعرض التقرير</button><div id="rb-' + esc(k.phone) + '"></div></div>';
+}
+
+function showRep(ph, b) {
+ var box = $("rb-" + ph), m = $("rm-" + ph).value;
+ box.innerHTML = '<div class="msg">جاري التحميل…</div>';
+ api({
+  action: "pReport",
+  token: read(TK),
+  phone: ph,
+  month: m
+ }).then(function(r) {
+  if (!r.ok) {
+   box.innerHTML = '<div class="msg">' + esc(r.msg) + "</div>";
+   return;
+  }
+  box.innerHTML = '<div class="rwrap">' + EGReport.render(r.report) + '<button class="go noprint" onclick="EGReport.print(this.parentNode)">حمّل التقرير PDF</button></div>';
+ }).catch(function() {
+  box.innerHTML = '<div class="msg">مشكلة في الاتصال بالإنترنت، حاول تاني</div>';
+ });
+}
+
 function kidHtml(k) {
  var due = {};
  k.items.forEach(function(i) {
@@ -197,7 +225,7 @@ function kidHtml(k) {
  }).join("") : '<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
  return '<div class="kid"><div class="card"><p class="n">' + esc(k.student.name) + '</p><span class="trk">' + esc(/^11 متقدم/.test(k.student.trackLabel) ? "11 متقدم" : k.student.trackLabel) + "</span>" + '<div class="vis"><span>دخل المنصة: ' + k.visits + " مرة</span><span>آخر دخول: " + esc(k.lastSeen || "لم يدخل بعد") + "</span></div></div>" + ((k.news || []).length ? '<div class="card news"><h3>إعلانات الأستاذ رامي عبد الفتاح</h3>' + k.news.map(function(a) {
   return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + "</div>";
- }).join("") + "</div>" : "") + (w ? '<div class="card warn"><h3>إنذارات</h3><ul>' + w + "</ul></div>" : "") + '<div class="card"><h2>الدرجات والواجبات</h2>' + list + "</div></div>";
+ }).join("") + "</div>" : "") + (w ? '<div class="card warn"><h3>إنذارات</h3><ul>' + w + "</ul></div>" : "") + repCard(k) + '<div class="card"><h2>الدرجات والواجبات</h2>' + list + "</div></div>";
 }
 
 function load() {
