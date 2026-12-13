@@ -44,6 +44,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .warn li{margin:6px 0;font-weight:700;font-size:15px;line-height:1.7}
 .warn ul{margin:0;padding-inline-start:20px}
 .tile{cursor:pointer;background:#fff;font-family:"Arimo","Tajawal"}
+.bank{display:block;width:100%;margin-top:12px}.bank small{color:var(--dim)}
 .tile.on{border-color:var(--navy);background:#eef4f0}
 .tile b{display:inline-block;min-width:22px;background:var(--bad);color:#fff;border-radius:11px;font-size:12px;padding:0 6px;margin-inline-start:6px}
 .list{margin-top:16px}
@@ -92,7 +93,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <header>
   <div class="bas">بسم الله الرحمن الرحيم</div>
   <h1>منصة <span>أينشتاين الخليج</span> في الفيزياء</h1>
-  <p class="raas">إذا ما تقدر ترفع راس أهلك… لا تنزّله. وأنا واثق إنك تقدر ترفعه.</p>
+  <p class="raas">إذا ما تقدر ترفع راس أهلك… لا تنزّله.</p>
 </header>
 
 <main>
@@ -168,8 +169,9 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <button class="tile" data-k="درجاتي" onclick="pick(this)">درجاتي<small id="c-درجاتي"></small></button>
     </div>
     <div id="list" class="list"></div>
-    </div></div></div>
-    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div></div></div>
+    </div>
+    <button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
+    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div><button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
     <button class="out" onclick="logout()">تسجيل الخروج</button>
   </section>
 </main>
@@ -536,6 +538,10 @@ function renderAsk(qs) {
  $("askList").innerHTML = qs.length ? '<h4 style="margin:14px 0 4px;color:var(--navy)">أسئلتك</h4>' + qs.map(function(q) {
   return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(q.note) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">تم الرد</span>' + (q.reply ? '<div class="rep">' + esc(q.reply) + "</div>" : "") : '<span class="badge b-wait">بانتظار رد الأستاذ</span>') + "</div>";
  }).join("") : "";
+}
+
+function bankT(b) {
+ b.classList.toggle("on");
 }
 
 function pick(b) {
