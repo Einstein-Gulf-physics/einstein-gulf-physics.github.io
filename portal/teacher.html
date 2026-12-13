@@ -269,7 +269,7 @@ function message(s) {
  if (done.length) {
   lines.push("الدرجات:");
   done.forEach(function(i) {
-   lines.push("• " + i.title + ": " + i.score + " من " + i.total + (i.late ? " (تم التسليم متأخرًا " + dayWord(i.late) + ")" : ""));
+   lines.push("• " + i.title + ": " + (i.pending || i.score === "" ? "بانتظار التصحيح" : i.score + " من " + i.total) + (i.late ? " (تم التسليم متأخرًا " + dayWord(i.late) + ")" : ""));
   });
   lines.push("");
  }
@@ -372,7 +372,7 @@ function drawLate() {
    var k = lateKey(s, miss), sent = lateSent(k), msg = encodeURIComponent(lateMsg(s, miss));
    if (!sent) left++;
    var link = function(p, lab) {
-    return p ? '<a href="https://wa.me/' + intl(p) + "?text=" + msg + '" target="_blank" rel="noopener" onclick="markLate(this,\'' + esc(k).replace(/'/g, "\\'") + "')\">" + lab + "</a>" : "";
+    return p ? '<a href="https://wa.me/' + intl(p) + "?text=" + msg + '" target="_blank" rel="noopener" onclick="markLate(this,' + esc(JSON.stringify(k)) + ')">' + lab + "</a>" : "";
    };
    html += '<div class="li' + (sent ? " sent" : "") + '"><div class="n">' + esc(s.name) + (sent ? '<span class="ok">تم الإرسال</span>' : "") + "</div>" + '<div class="h">' + miss.map(function(x) {
     return "لم يسلّم «" + esc(x.title) + "» · متأخر " + dayWord(x.days);

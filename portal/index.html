@@ -274,7 +274,7 @@ function api(body, n) {
  if (DEMO) return demoApi(body);
  n = n || 0;
  return api1(body).then(function(r) {
-  return r && (r.code === "busy" && n < 3 || r.code === "net" && n < 2) ? new Promise(function(ok) {
+  return r && (r.code === "busy" && n < 5 || r.code === "net" && n < 4) ? new Promise(function(ok) {
    setTimeout(ok, 3000 + Math.random() * 5000);
   }).then(function() {
    return api(body, n + 1);

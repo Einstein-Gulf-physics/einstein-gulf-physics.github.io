@@ -11,7 +11,7 @@
  function post(body, n) {
   n = n || 0;
   return post1(body).then(function(r) {
-   return r && (r.code === "busy" && n < 4 || r.code === "net" && n < 3) ? new Promise(function(ok) {
+   return r && (r.code === "busy" && n < 6 || r.code === "net" && n < 5) ? new Promise(function(ok) {
     setTimeout(ok, 3000 + Math.random() * 5000);
    }).then(function() {
     return post(body, n + 1);
