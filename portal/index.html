@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="منصة أينشتاين الخليج">
+<meta property="og:site_name" content="منصة أينشتاين الخليج في الفيزياء">
 <meta property="og:title" content="منصة أينشتاين الخليج في الفيزياء">
 <meta property="og:description" content="الأستاذ رامي عبد الفتاح">
 <meta property="og:image" content="https://einstein-gulf-physics.github.io/og.jpg?v=3">
@@ -259,7 +259,7 @@ function sendSup() {
  var n = $("sName").value.trim(), ph = $("sPhone").value.trim();
  if (n.length < 3) return alert("اكتب اسمك");
  if (ph.replace(/\D/g, "").length < 8) return alert("اكتب رقم موبايلك");
- var t = [ "السلام عليكم أستاذ رامي،", "طلب دعم من منصة أينشتاين الخليج", "الاسم: " + n, "الموبايل: " + ph, "المشكلة: " + $("sType").value ];
+ var t = [ "السلام عليكم أستاذ رامي،", "طلب دعم من منصة أينشتاين الخليج في الفيزياء", "الاسم: " + n, "الموبايل: " + ph, "المشكلة: " + $("sType").value ];
  var m = $("sMsg").value.trim();
  if (m) t.push("التفاصيل: " + m);
  location.href = "https://wa.me/971507670323?text=" + encodeURIComponent(t.join("\n"));
