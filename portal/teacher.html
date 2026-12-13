@@ -69,6 +69,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .att .bt button.a{background:#fdecea;border-color:#a32d2d;color:#a32d2d}.att .bt button.l{background:#fff3c4;border-color:#854f0b;color:#7a5a00}.att .bt button.o{background:#e6f1fb;border-color:#185fa5;color:#185fa5}
 .att .top2{display:flex;gap:8px}.att .top2>*{flex:1}.remind{background:#fdecea;color:#a32d2d;border-radius:10px;padding:8px 10px;font-weight:800;margin-top:8px}
 .repbox select{margin-top:8px}
+.pend{border:2px solid var(--bad);background:#fdecea;color:var(--bad);font-weight:800;font-size:17px;cursor:pointer}
 .miss{font-size:13px;color:var(--bad);text-align:right!important}
 
 
@@ -87,6 +88,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 
   <section id="box" class="hide">
+    <div id="pendBox" class="card pend hide"></div>
     <div id="qbox" class="card qb"></div>
     <div id="lateBox" class="card lb"></div>
     <div class="card att"><h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">حضور الحصة</h2>
@@ -193,6 +195,7 @@ function go() {
   drawQ();
   drawLate();
   attInit();
+  drawPend();
   drawAnn();
   drawStats();
   $("lock").classList.add("hide");
@@ -489,6 +492,23 @@ function repShow(ix) {
  });
 }
 
+function drawPend() {
+ var n = ALL.filter(function(s) {
+  return s.status === "بانتظار الموافقة";
+ }).length;
+ $("pendBox").textContent = n ? "عندك " + (n == 1 ? "طالب واحد" : n == 2 ? "طالبين" : n + " طلبة") + " بانتظار الموافقة · دوس هنا علشان تشوفهم" : "";
+ $("pendBox").classList.toggle("hide", !n);
+ $("pendBox").onclick = function() {
+  $("fShow").value = "p";
+  $("fTrack").value = "";
+  draw();
+  $("list").scrollIntoView();
+ };
+ try {
+  if (navigator.setAppBadge) n ? navigator.setAppBadge(n) : navigator.clearAppBadge();
+ } catch (e) {}
+}
+
 function draw() {
  var t = $("fTrack").value, f = $("fShow").value, q = $("fName").value.trim();
  var L = ALL.filter(function(s) {
@@ -563,6 +583,7 @@ function setSt(i, st) {
   if (!r.ok) return alert(r.msg);
   s.status = st;
   draw();
+  drawPend();
  });
 }
 
