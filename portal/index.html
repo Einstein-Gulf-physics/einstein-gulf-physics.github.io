@@ -25,7 +25,7 @@ header h1{margin:0;font-size:24px;font-weight:800}
 header h1 span{color:var(--gold)}
 .raas{margin:10px auto 0;max-width:520px;font-size:15px;line-height:1.8;color:#fbe3a6}
 main{max-width:460px;margin:-14px auto 40px;padding:0 14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 20px;box-shadow:0 6px 24px rgba(27,69,53,.08)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 20px}
 .tabs{display:flex;background:var(--paper);border-radius:8px;padding:4px;margin-bottom:18px}
 .tabs button{flex:1;border:0;background:none;font:700 16px "Arimo","Tajawal";padding:10px;border-radius:8px;color:var(--dim);cursor:pointer}
 .tabs button.on{background:var(--navy);color:#fff}
@@ -510,7 +510,7 @@ function askSend() {
  if (n.length < 3) return alert("اكتب رقم السؤال، وإيه اللي مش فاهمه");
  var b = $("askBtn");
  b.disabled = true;
- b.textContent = "⏳ جاري الإرسال…";
+ b.textContent = "جاري الإرسال…";
  api({
   action: "ask",
   token: load("eg_token"),
@@ -570,7 +570,7 @@ function upPic(inp, id, q) {
  var f = inp.files && inp.files[0];
  if (!f) return;
  var lab = inp.parentNode;
- lab.firstChild.textContent = "⏳ جاري الرفع… ";
+ lab.firstChild.textContent = "جاري الرفع… ";
  var img = new Image, url = URL.createObjectURL(f);
  img.onload = function() {
   var m = 1600, w = img.width, h = img.height, k = Math.min(1, m / Math.max(w, h));
