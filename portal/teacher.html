@@ -57,6 +57,11 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .ann textarea{width:100%;font:600 15px "Arimo","Tajawal";padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:70px;margin:6px 0}
 .ai{border-top:1px dashed var(--line);padding:8px 0;white-space:pre-wrap}.ai .k{font-size:13px;color:var(--dim)}
 .stt td{white-space:normal;text-align:center;font-size:13px}.stt td:first-child{text-align:right}.stt tr.h td{font-weight:800;background:#eef4f0}
+.lb{border:2px solid var(--bad);background:#fff8f7}
+.lb h2{margin:0 0 4px;font-size:18px;color:var(--navy)}.lb .nw{background:var(--bad);color:#fff;border-radius:10px;padding:1px 9px;font-size:14px;margin-inline-start:6px}
+.lb h3{margin:12px 0 2px;font-size:15px;color:var(--dim)}
+.li{border-top:1px dashed var(--line);padding:9px 0}.li .n{font-weight:800}.li .h{color:var(--bad);font-weight:700;font-size:14px;margin-top:2px;line-height:1.7}
+.li .wa{margin-top:6px}.li.sent{opacity:.55}.li .ok{color:var(--ok);font-weight:800;font-size:13px;margin-inline-start:6px}
 .miss{font-size:13px;color:var(--bad);text-align:right!important}
 
 
@@ -76,6 +81,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
   <section id="box" class="hide">
     <div id="qbox" class="card qb"></div>
+    <div id="lateBox" class="card lb"></div>
     <div class="card ann"><h2 style="margin:0 0 4px;font-size:18px;color:var(--navy)">الإعلانات</h2>
       <select id="annTo"><option value="الكل">لكل الطلبة</option><option>12 متقدم بريدج</option><option>12 متقدم إنسباير</option><option>11 متقدم بريدج</option><option>11 متقدم إنسباير</option></select>
       <textarea id="annText" placeholder="اكتب الإعلان… بيظهر للطلبة وأولياء أمورهم"></textarea>
@@ -164,6 +170,7 @@ function go() {
   QS = r.questions || [];
   NEWS = r.news || [];
   drawQ();
+  drawLate();
   drawAnn();
   drawStats();
   $("lock").classList.add("hide");
@@ -219,6 +226,96 @@ function message(s) {
 
 function waLink(phone, s) {
  return phone ? "https://wa.me/" + intl(phone) + "?text=" + encodeURIComponent(message(s)) : "";
+}
+
+function lateDue(s, t) {
+ var x = (s.items || []).filter(function(i) {
+  return i.title === t;
+ })[0];
+ var m = String(x && x.due || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+ return m ? +m[3] + "-" + +m[2] + "-" + m[1] : "";
+}
+
+function lateMsg(s, miss) {
+ var L = [ "السلام عليكم ورحمة الله،", "معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.", "" ];
+ if (miss.length === 1) {
+  var d = lateDue(s, miss[0].title);
+  L.push("نحيطكم علمًا أن الطالب/ة: " + s.name + " لم يتم تسليم واجب «" + miss[0].title + "»" + (d ? "، وكان آخر موعد لتسليمه " + d : "") + ".");
+ } else {
+  L.push("نحيطكم علمًا أن الطالب/ة: " + s.name + " لم يتم تسليم الواجبات التالية:");
+  miss.forEach(function(x) {
+   var d = lateDue(s, x.title);
+   L.push("• " + x.title + (d ? " (آخر موعد " + d + ")" : ""));
+  });
+ }
+ L.push("", "نرجو متابعته/ا وتسليم الواجب في أقرب وقت.", "شاكرين متابعتكم.");
+ return L.join("\n");
+}
+
+function lateKey(s, miss) {
+ return "eg_late_" + s.phone + "_" + miss.map(function(x) {
+  return x.title;
+ }).join("|");
+}
+
+function lateSent(k) {
+ try {
+  return !!localStorage.getItem(k);
+ } catch (e) {
+  return false;
+ }
+}
+
+function markLate(a, k) {
+ try {
+  localStorage.setItem(k, "1");
+ } catch (e) {}
+ var row = a.closest(".li");
+ if (row && !row.classList.contains("sent")) {
+  row.classList.add("sent");
+  row.querySelector(".n").insertAdjacentHTML("beforeend", '<span class="ok">تم الإرسال</span>');
+ }
+}
+
+function drawLate() {
+ var order = [ "12 متقدم بريدج", "12 متقدم إنسباير", "11 متقدم بريدج", "11 متقدم إنسباير" ];
+ var L = ALL.filter(function(s) {
+  return s.status === "موافق" && s.warnings.some(function(x) {
+   return !x.done;
+  });
+ });
+ var box = $("lateBox");
+ if (!L.length) {
+  box.innerHTML = '<h2>الطلبة اللي ما سلّموش الواجب</h2><div class="k" style="color:#5a6b62">كل الطلبة سلّموا الواجبات.</div>';
+  return;
+ }
+ var tracks = order.concat(L.map(function(s) {
+  return s.track;
+ }).filter(function(t, i, a) {
+  return order.indexOf(t) < 0 && a.indexOf(t) === i;
+ }));
+ var left = 0, html = "";
+ tracks.forEach(function(t) {
+  var T = L.filter(function(s) {
+   return s.track === t;
+  });
+  if (!T.length) return;
+  html += "<h3>" + esc(t) + " (" + T.length + ")</h3>";
+  T.forEach(function(s) {
+   var miss = s.warnings.filter(function(x) {
+    return !x.done;
+   });
+   var k = lateKey(s, miss), sent = lateSent(k), msg = encodeURIComponent(lateMsg(s, miss));
+   if (!sent) left++;
+   var link = function(p, lab) {
+    return p ? '<a href="https://wa.me/' + intl(p) + "?text=" + msg + '" target="_blank" rel="noopener" onclick="markLate(this,\'' + esc(k).replace(/'/g, "\\'") + "')\">" + lab + "</a>" : "";
+   };
+   html += '<div class="li' + (sent ? " sent" : "") + '"><div class="n">' + esc(s.name) + (sent ? '<span class="ok">تم الإرسال</span>' : "") + "</div>" + '<div class="h">' + miss.map(function(x) {
+    return "لم يسلّم «" + esc(x.title) + "» · متأخر " + dayWord(x.days);
+   }).join("<br>") + "</div>" + '<div class="wa">' + (link(s.father, "واتساب ولي الأمر") || '<a class="off">لا يوجد رقم ولي الأمر</a>') + link(s.mother, "الرقم الثاني") + "</div></div>";
+  });
+ });
+ box.innerHTML = "<h2>الطلبة اللي ما سلّموش الواجب" + (left ? '<span class="nw">' + left + "</span>" : "") + "</h2>" + '<div class="k" style="color:#5a6b62;font-size:13px">دوس على زرار الواتساب، وبعدين «إرسال» في الواتساب. الطالب اللي بعتّ له يتعلّم عليه «تم الإرسال».</div>' + html;
 }
 
 function draw() {
