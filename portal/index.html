@@ -159,7 +159,6 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       </div>
       <div id="askList"></div>
     </div></div>
-    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الأول<span>▾</span></button><div class="tb hide" id="t1"></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb hide" id="t2">
     <div id="t2soon" class="soon">قريبًا إن شاء الله</div>
     <div id="t2box" class="hide">
@@ -192,7 +191,6 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <label>اكتب المشكلة بالتفصيل (اختياري)</label><textarea id="sMsg" maxlength="400"></textarea>
   <button class="btn" type="button" onclick="sendSup()">ابعت للأستاذ على الواتساب</button>
 </div></div>
-<script src="term1.js"></script>
 <script src="weekly.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwYP6_F_sC4DOfyFFeXv9KzDvFRI7LqdnJJ0vwpsMZcCJAl0akBx2lW5nWKMcNIG8ftHQ/exec";
@@ -431,31 +429,9 @@ function lbl(t) {
  return /^11 متقدم/.test(String(t || "")) ? "11 متقدم" : t;
 }
 
-function t1secs(track) {
- var T = window.TERM1 || {};
- if (track !== "b11" && track !== "i11") return T[track] || [];
- var out = [];
- (T.b11 || []).concat(T.i11 || []).forEach(function(sc) {
-  var x = out.filter(function(o) {
-   return o.t === sc.t;
-  })[0];
-  if (x) x.items = x.items.concat(sc.items); else out.push({
-   t: sc.t,
-   items: sc.items.slice()
-  });
- });
- return out;
-}
-
 function renderT1(track) {
  if (track === "i11") track = "b11";
  renderWk(track);
- var secs = t1secs(track);
- $("t1").innerHTML = secs.length ? secs.map(function(sc) {
-  return '<div class="sec"><h4>' + esc(sc.t) + "</h4>" + sc.items.map(function(i) {
-   return '<div class="item"><div class="t">' + esc(i.nm) + '</div><div class="m">' + esc(i.meta) + '</div><a class="open" href="../' + esc(i.href) + '">' + esc(i.btn || "افتح") + "</a></div>";
-  }).join("") + "</div>";
- }).join("") : '<div class="soon">لا يوجد محتوى لصفك في الفصل الأول</div>';
 }
 
 function render(r) {
