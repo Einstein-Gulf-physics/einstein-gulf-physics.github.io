@@ -135,7 +135,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwwb5H7DdJHITnFHfBHFwnTAM_aiF4yX8G1PzZSft2yVkvNa9JF3FqL_QLbrE0anEcJOw/exec";
 
-var ALL = [], VIEW = [];
+var ALL = [], VIEW = [], SHOWN = 30;
 
 function $(i) {
  return document.getElementById(i);
@@ -197,7 +197,26 @@ function go() {
   } catch (e) {}
   if (r.ttoken) $("pw").value = "";
   LASTBK = r.lastBackup || "";
-  ALL = r.students;
+  var D = r.idef || {};
+  ALL = (r.students || []).map(function(s) {
+   s.items = (s.items || []).map(function(x) {
+    var o = {}, k, d = D[x.id] || {};
+    for (k in d) o[k] = d[k];
+    for (k in x) o[k] = x[k];
+    if (!o.wrong) o.wrong = [];
+    if (!o.done) o.done = false;
+    if (!o.late) o.late = 0;
+    if (o.score == null) o.score = "";
+    if (o.total == null) o.total = "";
+    return o;
+   });
+   s.warnings = (s.warnings || []).map(function(w) {
+    if (!w.title) w.title = (D[w.id] || {}).title || "";
+    return w;
+   });
+   return s;
+  });
+  SHOWN = 30;
   QS = r.questions || [];
   QST = r.qstats || {};
   TODAY = r.today || {};
@@ -599,7 +618,8 @@ function draw() {
   return;
  }
  VIEW = L;
- $("list").innerHTML = L.map(function(s, ix) {
+ var more = L.length > SHOWN ? '<button class="see" onclick="SHOWN+=30;draw()">اعرض ' + Math.min(30, L.length - SHOWN) + ' طالب كمان (فاضل ' + (L.length - SHOWN) + ')</button>' : "";
+ $("list").innerHTML = L.slice(0, SHOWN).map(function(s, ix) {
   var cls = s.status === "موافق" ? "p-ok" : s.status === "موقوف" ? "p-stop" : "p-wait";
   var miss = s.warnings.filter(function(x) {
    return !x.done;
@@ -618,10 +638,21 @@ function draw() {
   return '<div class="card st"><div class="top"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(lbl(s.track)) + " · " + esc(s.phone) + "</div></div>" + '<span class="pill ' + cls + '">' + esc(s.status) + "</span></div>" + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">وافق على الطالب</button>" : "") + '<div class="vis"><span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + parLbl(s) + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>وافقت عليه: " + esc(s.approved || "—") + "</span><span>أول حصة حضرها: " + esc(s.firstClass || "—") + "</span><span>الحضور: " + (s.att && s.att.n ? s.att.n - s.att.absent + " من " + s.att.n : "—") + "</span><span>دخل المنصة: " + (s.visits || 0) + " مرة</span><span>آخر دخول: " + esc(s.lastSeen || "لسه مادخلش") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
    return esc(x.title) + " (" + dayWord(x.days) + ")";
   }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + parBtn(s, ix) + repUi(s, ix) + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div>';
- }).join("");
+ }).join("") + more;
 }
 
-function post(o) {
+function post(o, n) {
+ n = n || 0;
+ return post1(o).then(function(r) {
+  return r && r.code === "busy" && n < 3 ? new Promise(function(ok) {
+   setTimeout(ok, 3000 + Math.random() * 5000);
+  }).then(function() {
+   return post(o, n + 1);
+  }) : r;
+ });
+}
+
+function post1(o) {
  tAuth(o);
  return fetch(API, {
   method: "POST",
@@ -893,7 +924,14 @@ function see(i) {
     name: s.name,
     trackLabel: s.track
    },
-   items: s.items,
+   items: s.items.map(function(i) {
+    var o = {}, k, ready = i.mode === "صور" ? i.done && !i.pending && i.score !== "" : i.done;
+    for (k in i) o[k] = i[k];
+    o.solutions = ready ? (i.solutions || []).filter(function(e) {
+     return e.type !== "صوت" || !e.q || (i.wrong || []).indexOf(e.q) > -1;
+    }) : [];
+    return o;
+   }),
    warnings: s.warnings,
    questions: mq
   }));
