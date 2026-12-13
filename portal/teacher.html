@@ -177,11 +177,11 @@ function go() {
   return r.json();
  }).then(function(r) {
   if (!r.ok) {
-   try {
+   if (r.code !== "busy") try {
     localStorage.removeItem("eg_tpw");
    } catch (e) {}
    $("lock").classList.remove("hide");
-   $("msg").textContent = r.msg;
+   $("msg").textContent = r.code === "busy" ? r.msg : r.msg + " (لو متأكد إنه صح، ممكن يكون الدخول مقفول ربع ساعة بسبب محاولات غلط، استنى وحاول تاني)";
    return;
   }
   try {
