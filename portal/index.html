@@ -76,6 +76,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .th{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border:0;font:800 18px "Plex Arabic","Arimo";padding:13px 16px;cursor:pointer}
 .th span{color:var(--gold);transition:transform .2s}.th.on span{transform:rotate(180deg)}
 .tb{padding:12px 14px}
+.memo{margin:12px 0 4px}.memo h3{font-size:17px;color:var(--navy);margin:0 0 8px}.memo a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--gold);background:#fffaf0;border-radius:8px;padding:12px 14px;margin-bottom:8px;color:var(--navy);font-weight:800;font-size:16px;text-decoration:none}.memo a small{color:var(--dim);font-weight:600;font-size:12px}
 .soon{text-align:center;color:var(--dim);font-weight:800;font-size:17px;padding:16px 0}
 .sec h4{margin:12px 0 8px;font-size:16px;color:var(--navy);border-inline-start:4px solid var(--gold);padding-inline-start:8px}
 .qs{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
@@ -175,6 +176,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div id="askList"></div>
     </div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb hide" id="t2">
+    <div id="memoBox" class="memo hide"></div>
     <div id="t2soon" class="soon">قريبًا إن شاء الله</div>
     <div id="t2box" class="hide">
     <div class="grid">
@@ -207,6 +209,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <button class="btn" type="button" onclick="sendSup()">ابعت للأستاذ على الواتساب</button>
 </div></div>
 <script src="weekly.js?v=1"></script>
+<script src="memos.js?v=1"></script>
 <script src="portal.js?v=8"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwYP6_F_sC4DOfyFFeXv9KzDvFRI7LqdnJJ0vwpsMZcCJAl0akBx2lW5nWKMcNIG8ftHQ/exec";
@@ -448,6 +451,19 @@ function lbl(t) {
 function renderT1(track) {
  if (track === "i11") track = "b11";
  renderWk(track);
+ renderMemo(track);
+}
+
+function renderMemo(track) {
+ var m = window.MEMOS && MEMOS[track] || [], b = $("memoBox");
+ if (!m.length) {
+  b.classList.add("hide");
+  return;
+ }
+ b.innerHTML = "<h3>الملازم</h3>" + m.map(function(x) {
+  return '<a href="' + esc(x.f) + '" target="_blank" rel="noopener" download="' + esc(x.n) + '">' + esc(x.t) + "<small>PDF · تحميل</small></a>";
+ }).join("");
+ b.classList.remove("hide");
 }
 
 function render(r) {
@@ -459,7 +475,7 @@ function render(r) {
  }).join("");
  $("newsBox").classList.toggle("hide", !nw.length);
  var has = (r.items || []).length > 0;
- $("t2soon").classList.toggle("hide", has);
+ $("t2soon").classList.toggle("hide", has || !$("memoBox").classList.contains("hide"));
  $("t2box").classList.toggle("hide", !has);
  var w = r.warnings || [], ul = $("warnList");
  ul.innerHTML = w.map(function(x) {
