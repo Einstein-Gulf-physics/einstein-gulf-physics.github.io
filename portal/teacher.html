@@ -123,6 +123,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div id="sum" class="sum"></div>
     </div>
     <div id="list"></div>
+    <div class="card"><h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">الملازم المرفوعة</h2><div id="memoT"></div></div>
     <div class="card"><h2 style="margin:0 0 6px;font-size:18px;color:var(--navy)">أرشيف آخر الفصل</h2>
       <div style="color:#5a6b62;font-size:14px;line-height:1.7">استخدمه مرة واحدة بس في آخر كل فصل. الدرجات والحضور والواجبات اللي خلص ميعادها بتتنقل لملف أرشيف في الـ Drive بتاعك، والمنصة بتفضى للفصل الجديد. حسابات الطلبة وأولياء الأمور بتفضل زي ما هي.</div>
       <input id="arcName" placeholder="مثلًا: الفصل الدراسي الثاني 2026-2027" style="margin-top:8px">
@@ -131,6 +132,12 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 </main>
 
+<script src="memos.js?v=1"></script>
+<script>
+(function(){var L={b12:"12 متقدم بريدج",i12:"12 متقدم إنسباير",b11:"11 متقدم (بريدج وإنسباير)"},M=window.MEMOS||{},h="";
+for(var k in L){var a=M[k]||[];h+='<div style="margin:6px 0"><b style="color:#1b4535">'+L[k]+'</b>'+(a.length?a.map(function(x){return '<a href="'+x.f+'" target="_blank" rel="noopener" style="display:block;margin:4px 0;padding:9px 12px;border:1.5px solid #d4ab5a;border-radius:8px;background:#fffaf0;color:#1b4535;font-weight:800;text-decoration:none">'+x.t+'</a>'}).join(""):'<div style="color:#5a6b62;font-size:14px">لا توجد ملازم</div>')+'</div>'}
+document.getElementById("memoT").innerHTML=h})();
+</script>
 <script src="report.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwYP6_F_sC4DOfyFFeXv9KzDvFRI7LqdnJJ0vwpsMZcCJAl0akBx2lW5nWKMcNIG8ftHQ/exec";
