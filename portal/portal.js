@@ -134,14 +134,14 @@
   if (!BOX) {
    BOX = document.createElement("div");
    BOX.setAttribute("dir", "rtl");
-   BOX.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(10,25,50,.88);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Tajawal,Tahoma,sans-serif";
+   BOX.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(10,30,22,.85);display:flex;align-items:center;justify-content:center;padding:20px;font-family:\"Plex Arabic\",Arimo,Tahoma,sans-serif";
    document.body.appendChild(BOX);
   }
-  BOX.innerHTML = '<div style="background:#fff;border-radius:8px;max-width:420px;width:100%;padding:26px 20px;text-align:center;font-size:19px;line-height:1.8;color:#0e2a5c;box-shadow:0 10px 40px rgba(0,0,0,.35)">' + html + "</div>";
+  BOX.innerHTML = '<div style="background:#fff;border-radius:8px;max-width:420px;width:100%;padding:26px 20px;text-align:center;font-size:19px;line-height:1.8;color:#14261f;border:2px solid #d4ab5a">' + html + "</div>";
   if (ok) {
    var b = document.createElement("button");
    b.textContent = "تمام";
-   b.style.cssText = "margin-top:14px;padding:10px 34px;border:0;border-radius:8px;background:#0e2a5c;color:#fff;font-size:18px;font-family:inherit";
+   b.style.cssText = "display:block;margin:16px auto 0;padding:10px 34px;border:0;border-radius:8px;background:#1b4535;color:#fff;font-size:18px;font-family:inherit";
    b.onclick = function() {
     BOX.remove();
     BOX = null;
