@@ -60,16 +60,17 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div class="tabs"><button id="t1" class="on" onclick="tab(1)">تسجيل الدخول</button><button id="t2" onclick="tab(2)">حساب جديد</button></div>
     <label>رقم موبايل ولي الأمر</label>
     <input id="ph" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" autocomplete="username">
-    <p class="note" id="hint" style="display:none">لازم يكون نفس رقم ولي الأمر اللي ابنك كتبه وهو بيسجّل في المنصة.</p>
+    <p class="note" id="hint" style="display:none">يجب أن يكون هذا رقم ولي الأمر الذي كتبه الطالب عند التسجيل، وليس رقم الطالب.</p>
     <label>الباسورد</label>
     <input id="p1" type="password" autocomplete="current-password">
-    <div id="p2w" style="display:none"><label>اكتب الباسورد مرة تانية</label><input id="p2" type="password" autocomplete="new-password"></div>
+    <div id="p2w" style="display:none"><label>اكتب الباسورد مرة ثانية</label><input id="p2" type="password" autocomplete="new-password"></div>
     <button class="go" id="gob" onclick="send()">دخول</button>
     <div class="err" id="err"></div>
   </div>
   <div id="msg" class="card msg hide">لحظة…</div>
   <div id="box" class="hide"></div>
 </main>
+<script src="msg.js?v=3"></script>
 <script src="report.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbywXWK3PF__piGFy-mqVwS4UuLRByWIwh1Ox8BfeSDZatgVo_uwmR6penyzZizax_KD6g/exec";
@@ -135,11 +136,11 @@ function api1(o) {
   body: JSON.stringify(o)
  }).then(function(r) {
   return r.json();
- }).catch(function() {
+ }).then(egMsg).catch(function() {
   return {
    ok: false,
    code: "net",
-   msg: "مشكلة في الاتصال بالإنترنت، حاول تاني"
+   msg: "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى"
   };
  });
 }
@@ -172,7 +173,7 @@ function send() {
   }).then(function(r) {
    done();
    if (!r.ok) {
-    $("err").textContent = String(r.msg).replace("الرقم ده مش مكتوب كرقم أب أو أم عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل", "الرقم ده مش مكتوب كرقم ولي أمر عند أي طالب في المنصة. لازم يكون نفس الرقم اللي ابنك كتبه وهو بيسجّل");
+    $("err").textContent = r.msg;
     return;
    }
    tab(1);
@@ -180,7 +181,7 @@ function send() {
    $("err").textContent = r.msg;
   }).catch(function() {
    done();
-   $("err").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+   $("err").textContent = "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى";
   });
  } else {
   api({
@@ -197,7 +198,7 @@ function send() {
    load();
   }).catch(function() {
    done();
-   $("err").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+   $("err").textContent = "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى";
   });
  }
 }
@@ -212,7 +213,7 @@ function repCard(k) {
  if (!ms.length) return "";
  return '<div class="card"><h2>التقرير الشهري</h2><select class="rsel" id="rm-' + esc(k.phone) + '" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px">' + ms.map(function(m) {
   return '<option value="' + esc(m) + '">' + esc(EGReport.monthName(m)) + "</option>";
- }).join("") + '</select><button class="go" onclick="showRep(\'' + esc(k.phone) + '\', this)">اعرض التقرير</button><div id="rb-' + esc(k.phone) + '"></div></div>';
+ }).join("") + '</select><button class="go" onclick="showRep(\'' + esc(k.phone) + '\', this)">عرض التقرير</button><div id="rb-' + esc(k.phone) + '"></div></div>';
 }
 
 function showRep(ph, b) {
@@ -230,7 +231,7 @@ function showRep(ph, b) {
   }
   box.innerHTML = '<div class="rwrap">' + EGReport.render(r.report) + '<button class="go noprint" onclick="EGReport.print(this.parentNode)">داونلود التقرير PDF</button></div>';
  }).catch(function() {
-  box.innerHTML = '<div class="msg">مشكلة في الاتصال بالإنترنت، حاول تاني</div>';
+  box.innerHTML = '<div class="msg">مشكلة في الاتصال بالإنترنت، حاول مرة أخرى</div>';
  });
 }
 
@@ -274,7 +275,7 @@ function load() {
   $("box").classList.remove("hide");
   $("box").innerHTML = (r.kids.length ? r.kids.map(kidHtml).join("") : '<div class="card msg">حساب ابنك لسه بانتظار موافقة الأستاذ رامي عبد الفتاح</div>') + '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
  }).catch(function() {
-  $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+  $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى";
  });
 }
 

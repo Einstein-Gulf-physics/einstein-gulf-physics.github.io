@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "14";
+ var V = "15";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -182,6 +182,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <span id="hTrack" class="trk"></span>
     <div id="wkBox" class="wk hide"></div>
     <div id="newsBox" class="news hide"></div>
+    <div id="parBox" class="warn hide"></div>
     <div id="warnBox" class="warn hide"><h3>إنذارات</h3><ul id="warnList"></ul></div>
     <div class="term"><button class="th" onclick="tg(this)">اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
       <div id="askForm">
@@ -228,7 +229,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <button class="btn" type="button" onclick="sendSup()">تواصل مع الدعم على الواتساب</button>
 </div></div>
 <script src="weekly.js?v=1"></script>
-<script src="msg.js?v=2"></script>
+<script src="msg.js?v=3"></script>
 <script src="portal.js?v=10"></script>
 <script src="q.js?v=2"></script>
 <script src="stamp.js?v=2"></script>
@@ -553,6 +554,10 @@ function render(r) {
  var has = (r.items || []).length > 0;
  $("t2soon").classList.toggle("hide", has || !$("memoBox").classList.contains("hide"));
  $("t2box").classList.toggle("hide", !has);
+ var pa = r.parentAcc, pb = $("parBox");
+ pb.classList.toggle("hide", pa !== "" && pa !== "wait");
+ if (pa === "") pb.innerHTML = '<h3>إنذار: لم يتم تسجيل ولي الأمر</h3><p style="margin:0;line-height:1.8">يجب تسجيل حساب ولي الأمر ليتابع درجاتك وواجباتك. سجّله برقم موبايل ولي الأمر الذي كتبته عند التسجيل، وليس برقمك.</p><a class="open" href="parent.html">تسجيل ولي الأمر</a>';
+ if (pa === "wait") pb.innerHTML = '<p style="margin:0;line-height:1.8">تم تسجيل ولي الأمر. الحساب بانتظار موافقة الأستاذ رامي عبد الفتاح.</p>';
  var w = r.warnings || [], ul = $("warnList");
  ul.innerHTML = w.map(function(x) {
   var d = dueOf(x.title);
