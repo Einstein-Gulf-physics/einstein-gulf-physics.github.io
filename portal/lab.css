@@ -43,7 +43,7 @@ svg.act{touch-action:none;cursor:crosshair}
 .box p{margin:0 0 8px}
 .btn{display:block;width:100%;border:0;border-radius:6px;background:var(--gold);color:var(--g);font-weight:700;font-size:17px;padding:11px;margin-top:10px}
 .btn.alt{background:#fff;border:1.5px solid var(--g)}
-.lnk{border:0;background:none;text-decoration:underline;color:var(--g);font-weight:700;padding:8px 0;margin-top:4px}
+.lnk{display:block;border:0;background:none;text-decoration:underline;color:var(--g);font-weight:700;padding:8px 0;margin-top:4px}
 .say{margin:8px 0 0!important;font-weight:700}.say.ok{color:var(--ok)}.say.bad{color:var(--bad)}
 .op{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:9px 12px;margin-top:7px;font-weight:600;min-height:48px}
 .op.good{border-color:var(--ok);background:#e9f6ee}.op.no{border-color:var(--bad);background:#fbecea}
@@ -61,3 +61,16 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:16px;border-top
 .gate a{display:inline-block;margin-top:12px;color:var(--g)}
 [hidden]{display:none!important}
 .tt{margin:0 0 10px}
+.en{font-family:"Arimo",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+header h1 .en{color:#e2c07a;font-size:19px}
+.tt .en{font-size:18px;margin-inline-start:6px}
+.def{margin:0 0 12px}.def .en{display:block;color:var(--dim);font-size:15px;text-align:left;margin-top:4px}
+.iso{flex-wrap:wrap}.iso button{flex:1 1 22%;line-height:1.35;padding:7px 2px}.iso small{display:block;font-weight:400;font-size:12.5px}
+.key{margin:2px 0 6px;text-align:center;font-size:14px}.key span:not(.en){display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-inline-end:5px}
+.k1{background:#d4ab5a;border:1.5px solid #6f4700}.k2{background:#fff;border:1.5px solid #9aa8a0}
+.e2{display:block;color:var(--dim);font-size:14.5px;text-align:left;font-weight:400}
+.op .e2{color:inherit}
+#tb{margin-top:12px;overflow-x:auto}#tb table{direction:rtl}#tb th{white-space:normal;font-size:13px;line-height:1.35}#tb th .en{display:block;font-weight:400;font-size:12px}
+.btn .en{font-size:15px;margin-inline-start:6px}
+#qz{margin-top:14px}
+#tb tr.now td{background:#fbeecb;font-weight:700}

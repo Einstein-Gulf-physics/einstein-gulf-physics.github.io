@@ -9,7 +9,7 @@
 
   var Q = [
     { no: 5,
-      text: "الجدول التالي يوضح العلاقة بين طول السلك (" + m(L) + ") مساحة مقطعه " + m("0.1 m<sup>2</sup>") + " ومقاومته (" + m(R) + "). ارسم العلاقة البيانية، ثم أوجد المقاومة النوعية لمادة السلك، ومقاومة السلك الذي طوله " + m("25 m") + ".",
+      text: "الجدول التالي يوضح العلاقة بين طول سلك (" + m(L) + ") ومقاومته (" + m(R) + ")، ومساحة مقطع السلك " + m("0.1 m<sup>2</sup>") + ". ارسم العلاقة البيانية، ثم أوجد المقاومة النوعية لمادة السلك، ومقاومة السلك الذي طوله " + m("25 m") + ".",
       x: { s: L, h: L + " (m)", u: "m", t: ["L", " (m)"], max: 35, maj: 5, min: 1 },
       y: { s: R, h: R + " (Ω)", u: "Ω", t: ["R", " (Ω)"], max: 20, maj: 5, min: 1 },
       snap: 5, rx: 0.5, ry: 0.5, yfirst: 1,
@@ -67,7 +67,7 @@
   ];
 
   var $ = function (i) { return document.getElementById(i); }, svg = $("g"), NS = svg.namespaceURI;
-  var cur = 0, S, D = {};
+  var cur = 0, S, D = {}, HOLD = 0;
   try { D = JSON.parse(localStorage.getItem("eg_lab_graph") || "{}") || {}; } catch (e) {}
 
   function el(t, a, p, txt) {
@@ -155,7 +155,7 @@
       var p = s.p[S.i];
       b.innerHTML = "<p><b>حدّد النقطة " + (S.i + 1) + " من " + s.p.length + wire() + "</b></p>" + eq(q.x.s, p[0] + " " + q.x.u) + eq(q.y.s, p[1] + " " + q.y.u) +
         "<p>حرّك إصبعك على ورقة الرسم حتى تصل إلى القيمتين، ثم ارفعه لتثبيت النقطة.</p><p class=\"say\" id=\"say\"></p>" + (S.miss > 1 ? '<button class="btn alt" id="hp">أظهر مكان النقطة</button>' : "");
-      if ($("hp")) $("hp").onclick = function () { put(); };
+      if ($("hp")) $("hp").onclick = function () { put(true); };
     } else if (S.step === 1) {
       b.innerHTML = "<p><b>النقط كلها في مكانها" + wire() + ".</b></p><p>النقط تقع على خط مستقيم يمر بنقطة الأصل.</p><button class=\"btn\" id=\"ln\">ارسم الخط المستقيم</button>";
       $("ln").onclick = function () { drawLine(s, true); S.pts.parentNode.appendChild(S.pts); S.step = 2; S.pk = []; show(); };
@@ -163,11 +163,12 @@
     else concl();
   }
   function say(t, ok) { var e = $("say"); if (e) { e.innerHTML = t; e.className = "say " + (ok ? "ok" : "bad"); } }
-  function put() {
+  function put(help) {
+    HOLD = Date.now();
     var s = Q[cur].series[S.s], p = s.p[S.i];
     dot(p, s.c, S.pts); cross(p[0], p[1], s.c);
     S.i++; S.miss = 0;
-    if (S.i >= s.p.length) { S.step = 1; S.crs.innerHTML = ""; $("read").innerHTML = ""; show(); } else { show(); say("صح. ضع النقطة التالية.", 1); }
+    if (S.i >= s.p.length) { S.step = 1; S.crs.innerHTML = ""; $("read").innerHTML = ""; show(); } else { show(); say(help ? "هذا مكان النقطة. ضع النقطة التالية." : "صح. ضع النقطة التالية.", 1); }
   }
 
   function slope() {
@@ -179,7 +180,7 @@
     var a = S.pk[0], c = S.pk[1], e = q.x.e ? " × 10<sup>6</sup>" : "", dy = n(c[1] - a[1]), dx = n(c[0] - a[0]);
     b.innerHTML = h + eq("(<i>x</i><sub>1</sub> , <i>y</i><sub>1</sub>)", "(" + n(a[0]) + e + " , " + n(a[1]) + ")") + eq("(<i>x</i><sub>2</sub> , <i>y</i><sub>2</sub>)", "(" + n(c[0]) + e + " , " + n(c[1]) + ")") +
       eq(SL, fr(n(c[1]) + " − " + n(a[1]), (e ? "(" : "") + n(c[0]) + " − " + n(a[0]) + (e ? ")" + e : "")), fr(dy, dx + e), '<span class="res">' + q.slope[S.s] + "</span>") +
-      '<p>لو اخترت أي نقطتين أخريين على الخط، فستحصل على الميل نفسه.</p><button class="btn" id="nx">التالي</button><button class="lnk" id="re">اختر نقطتين أخريين</button>';
+      '<p>إذا اخترت أي نقطتين أخريين على الخط، فستحصل على الميل نفسه.</p><button class="btn" id="nx">التالي</button><button class="lnk" id="re">اختر نقطتين أخريين</button>';
     $("re").onclick = function () { S.pk = []; S.leg.innerHTML = ""; show(); };
     $("nx").onclick = function () {
       if (S.s < q.series.length - 1) { S.s++; S.i = 0; S.step = 0; S.leg.innerHTML = ""; } else { S.step = 3; if (q.series.length > 1) S.leg.innerHTML = ""; }
@@ -258,7 +259,7 @@
     }
   }
   svg.addEventListener("pointerdown", function (e) {
-    if (!svg.classList.contains("act")) return;
+    if (!svg.classList.contains("act") || Date.now() - HOLD < 400) return;
     e.preventDefault(); down = true; try { svg.setPointerCapture(e.pointerId); } catch (z) {}
     move(e);
   });
@@ -285,6 +286,14 @@
       S.pk.push(best); S.pk.sort(function (a, b) { return a[0] - b[0]; });
       legs(); show();
     }
+  });
+  var LAST = 0;
+  [$("box")].forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      if (!e.target.closest("button")) return;
+      var d = Date.now();
+      if (d - LAST < 400) { e.stopPropagation(); e.preventDefault(); } else LAST = d;
+    }, true);
   });
   go(0);
 })();

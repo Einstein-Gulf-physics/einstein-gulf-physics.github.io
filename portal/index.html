@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "20";
+ var V = "21";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -478,7 +478,10 @@ function lbl(t) {
 function renderT1(track) {
  if (track === "i11") track = "b11";
  renderWk(track);
- $("labA").classList.toggle("hide", track !== "b12");
+ var lab = { b12: "lab.html", i12: "half.html" }[track];
+ $("labA").classList.toggle("hide", !track);
+ if (lab) $("labA").href = lab; else $("labA").removeAttribute("href");
+ $("labA").querySelector("small").textContent = lab ? "بعض أسئلة المنهج" : "قريبًا إن شاء الله";
 }
 
 function renderMemo(m) {

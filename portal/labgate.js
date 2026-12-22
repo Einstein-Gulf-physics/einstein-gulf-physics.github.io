@@ -1,5 +1,5 @@
 (function() {
- var P = window.EGPortal, gate = document.getElementById("gate"), view = null, tt = null;
+ var P = window.EGPortal, gate = document.getElementById("gate"), view = null, tt = null, me = document.currentScript.dataset;
  try {
   view = sessionStorage.getItem("eg_view");
   tt = localStorage.getItem("eg_ttok");
@@ -8,7 +8,7 @@
   gate.hidden = true;
   document.getElementById("lab").hidden = false;
   var s = document.createElement("script");
-  s.src = "lab.js?v=3";
+  s.src = me.src;
   document.body.appendChild(s);
  }
  function no(t) {
@@ -37,6 +37,6 @@
    return;
   }
   var s = r.student || {};
-  if (s.track === "b12" || s.trackLabel === "12 متقدم بريدج" || s.track === "12 متقدم بريدج") open(); else no("هذا المختبر لطلاب الصف 12 متقدم بريدج.");
+  if (s.track === me.track || s.trackLabel === me.label || s.track === me.label) open(); else no("هذا المختبر لطلاب الصف " + me.label + ".");
  });
 })();

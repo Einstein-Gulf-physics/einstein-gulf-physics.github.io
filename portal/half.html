@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="author" content="الأستاذ رامي عبد الفتاح">
+<meta name="theme-color" content="#1b4535">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="lab.css?v=5">
+<title>مختبر تفاعلي · منصة أينشتاين الخليج في الفيزياء</title>
+</head>
+<body>
+<header>
+  <div class="bas">بسم الله الرحمن الرحيم</div>
+  <h1>مختبر تفاعلي <span class="en">Interactive Lab</span></h1>
+  <p>إذا ما تقدر ترفع راس أهلك… لا تنزّله.</p>
+</header>
+<div id="gate" class="gate">لحظة…</div>
+<main id="lab" hidden>
+  <h2 class="tt">عمر النصف <span class="en">Half-Life</span></h2>
+  <p class="def">الزمن اللازم لاضمحلال نصف ذرات أي كمية من نظير مشع.<span class="en">The time required for half of the atoms in any given quantity of a radioactive isotope to decay.</span></p>
+  <div class="tabs iso" id="iso"></div>
+  <div class="grid">
+    <div class="lft">
+      <div class="paper nuc"><svg id="n" viewBox="0 0 360 194" role="img" aria-label="64 نواة"></svg>
+        <p class="key"><span class="k1"></span>لم تضمحل <span class="en">Undecayed</span> &nbsp; <span class="k2"></span>اضمحلت <span class="en">Decayed</span></p></div>
+      <button class="btn" id="go"></button>
+      <div class="paper" style="margin-top:14px"><svg id="g" viewBox="0 0 360 262" role="img" aria-label="منحنى الاضمحلال"></svg></div>
+    </div>
+    <div>
+      <div class="box" id="box" aria-live="polite"></div>
+      <div id="tb"></div>
+      <button class="lnk" id="re">أعد التجربة <span class="en">Restart</span></button>
+      <div class="box" id="qz" hidden></div>
+      <a class="bk" id="bk" href="/portal/">العودة إلى صفحتي</a>
+    </div>
+  </div>
+</main>
+<footer>منصة أينشتاين الخليج في الفيزياء · الأستاذ رامي عبد الفتاح</footer>
+<script src="msg.js?v=3"></script>
+<script src="portal.js?v=11"></script>
+<script src="labgate.js?v=2" data-track="i12" data-label="12 متقدم إنسباير" data-src="half.js?v=2"></script>
+</body>
+</html>
