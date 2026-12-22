@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "17";
+ var V = "22";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -34,6 +34,7 @@ header h1{margin:0;font-size:22px}header h1 span{color:var(--gold)}
 main{max-width:760px;margin:16px auto 40px;padding:0 12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
 input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.labs a,.labs .soonl{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;font-weight:800;color:var(--navy);text-decoration:none}.labs small{display:block;font-weight:700;font-size:14px;color:#5a6b62;margin-top:2px}.labs .soonl{opacity:.65}
 .btn{border:0;border-radius:8px;background:var(--gold);color:var(--navy);font:800 17px "Plex Arabic","Arimo";padding:11px;width:100%;margin-top:12px;cursor:pointer}
 .msg{color:var(--bad);font-weight:700;margin-top:10px}
 .hide{display:none}
@@ -106,6 +107,11 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div id="pendBox" class="card pend hide"></div>
     <div id="qbox" class="card qb"></div>
     <div id="lateBox" class="card lb"></div>
+    <div class="card labs"><h2 style="margin:0 0 4px;font-size:18px;color:var(--navy)">المختبر التفاعلي</h2>
+      <div style="color:#5a6b62;font-size:14px;line-height:1.7">المسائل كما يراها الطالب.</div>
+      <a href="lab.html#teacher">12 متقدم بريدج<small>التمثيل البياني: المقاومة وقانون أوم</small></a>
+      <a href="half.html#teacher">12 متقدم إنسباير<small>عمر النصف</small></a>
+      <div class="soonl">11 متقدم<small>قريبًا إن شاء الله</small></div></div>
     <div class="card att"><h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">حضور الحصة</h2>
       <div id="remind"></div>
       <div class="top2"><select id="aTrack" onchange="attLoad()"><option value="12 متقدم بريدج">12 متقدم بريدج</option><option value="12 متقدم إنسباير">12 متقدم إنسباير</option><option value="11 متقدم">11 متقدم</option></select>

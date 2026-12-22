@@ -1,5 +1,5 @@
 (function() {
- var P = window.EGPortal, gate = document.getElementById("gate"), view = null, tt = null, me = document.currentScript.dataset;
+ var P = window.EGPortal, T = location.hash === "#teacher", home = T ? "/portal/teacher.html" : "/portal/", back = T ? "العودة إلى صفحة الأستاذ" : "العودة إلى صفحتي", gate = document.getElementById("gate"), view = null, tt = null, me = document.currentScript.dataset;
  try {
   view = sessionStorage.getItem("eg_view");
   tt = localStorage.getItem("eg_ttok");
@@ -12,15 +12,22 @@
   document.body.appendChild(s);
  }
  function no(t) {
-  gate.innerHTML = t + '<br><a href="/portal/">العودة إلى صفحتي</a>';
+  gate.innerHTML = t + '<br><a href="' + home + '">' + back + '</a>';
  }
- if (view && tt) {
-  document.getElementById("bk").href = "/portal/index.html#view";
+ if (T && !tt) {
+  location.replace(home);
+  return;
+ }
+ if ((T || view) && tt) {
+  document.getElementById("bk").href = T ? home : "/portal/index.html#view";
+  if (T) document.getElementById("bk").textContent = back;
   P.post({
    action: "teacher",
    ttoken: tt
   }).then(function(r) {
    if (r.ok) open(); else no(r.msg || "حدث خطأ، حاول مرة أخرى.");
+  }).catch(function() {
+   no("مشكلة في الاتصال بالإنترنت، حاول مرة أخرى.");
   });
   return;
  }
