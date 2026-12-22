@@ -57,3 +57,7 @@ svg.act{touch-action:none;cursor:crosshair}
 .st{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 .st b.n{color:var(--g)}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:16px;border-top:1px solid var(--line)}
+.gate{max-width:520px;margin:36px auto;padding:0 18px;text-align:center;font-weight:700}
+.gate a{display:inline-block;margin-top:12px;color:var(--g)}
+[hidden]{display:none!important}
+.tt{margin:0 0 10px}
