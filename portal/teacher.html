@@ -11,6 +11,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
+<script>
+(function() {
+ var V = "12";
+ fetch("ver.txt?" + Date.now(), {
+  cache: "no-store"
+ }).then(function(r) {
+  return r.ok ? r.text() : V;
+ }).then(function(t) {
+  t = t.trim();
+  if (/^\d+$/.test(t) && t !== V && location.search.indexOf("v=" + t) < 0) location.replace(location.pathname + "?v=" + t + location.search.replace(/^\?/, "&").replace(/&v=\d+/, "") + location.hash);
+ }).catch(function() {});
+})();
+</script>
 <style>
 :root{--navy:#1b4535;--gold:#d4ab5a;--paper:#f5f7f4;--ink:#14261f;--dim:#5a6b62;--line:#dce5df;--ok:#1f8a4c;--bad:#c0392b;--wa:#1fa855}
 *{box-sizing:border-box}

@@ -20,6 +20,19 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#1b4535">
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
+<script>
+(function() {
+ var V = "12";
+ fetch("ver.txt?" + Date.now(), {
+  cache: "no-store"
+ }).then(function(r) {
+  return r.ok ? r.text() : V;
+ }).then(function(t) {
+  t = t.trim();
+  if (/^\d+$/.test(t) && t !== V && location.search.indexOf("v=" + t) < 0) location.replace(location.pathname + "?v=" + t + location.search.replace(/^\?/, "&").replace(/&v=\d+/, "") + location.hash);
+ }).catch(function() {});
+})();
+</script>
 <style>
 :root{--navy:#1b4535;--gold:#d4ab5a;--paper:#f5f7f4;--ink:#14261f;--dim:#5a6b62;--line:#dce5df;--ok:#1f8a4c;--bad:#c0392b}
 *{box-sizing:border-box}
@@ -214,7 +227,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <script src="weekly.js?v=1"></script>
 <script src="portal.js?v=9"></script>
 <script src="q.js?v=2"></script>
-<script src="stamp.js?v=1"></script>
+<script src="stamp.js?v=2"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbywXWK3PF__piGFy-mqVwS4UuLRByWIwh1Ox8BfeSDZatgVo_uwmR6penyzZizax_KD6g/exec";
 
@@ -489,8 +502,8 @@ function openMemo(b, i) {
    a.href = URL.createObjectURL(new Blob([ v ], {
     type: "application/pdf"
    }));
-   a.download = x.n;
-   a.innerHTML = esc(x.t) + "<small>جاهزة · دوس هنا</small>";
+   a.download = x.n.replace(/\.pdf$/i, "") + " - " + nm.replace(/[\\\/:*?"<>|]/g, " ") + ".pdf";
+   a.innerHTML = esc(x.t) + "<small>جاهزة باسم " + esc(nm) + " · دوس هنا</small>";
    b.replaceWith(a);
    a.click();
   });
