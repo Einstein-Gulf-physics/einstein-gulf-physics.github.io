@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "16";
+ var V = "17";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -84,6 +84,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .att .top2{display:flex;gap:8px}.att .top2>*{flex:1}.remind{background:#fdecea;color:#a32d2d;border-radius:8px;padding:8px 10px;font-weight:800;margin-top:8px}
 .repbox select{margin-top:8px}
 .pend{border:2px solid var(--bad);background:#fdecea;color:var(--bad);font-weight:800;font-size:17px;cursor:pointer}
+.dl{font-size:15px;line-height:1.8;margin:8px 0}.dl ol{margin:2px 0;padding-inline-start:24px}.dl li{font-weight:700}.dl small{display:block;color:#5a6b62;font-weight:600;font-size:13px}
 .miss{font-size:13px;color:var(--bad);text-align:right!important}
 
 
@@ -707,11 +708,12 @@ function drawMemos() {
    }), no = st.filter(function(s) {
     return !L[s.phone];
    });
-   return '<div class="qi"><b>' + esc(m.t) + '</b><div class="k">' + (m.ready ? "داونلود: " + yes.length + " من " + st.length + " طالب" : "لسه بتتجهز") + '</div><div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button><button class="sm" onclick="this.parentNode.nextElementSibling.classList.toggle(\'hide\')">عدد مرات الداونلود</button></div><div class="hide" style="font-size:14px;line-height:1.9">' + (yes.map(function(s) {
-    return esc(s.name) + ": " + (L[s.phone][0] === 1 ? "مرة" : L[s.phone][0] === 2 ? "مرتين" : L[s.phone][0] + " مرات") + " · آخر مرة " + esc(L[s.phone][1]);
-   }).join("<br>") || "مفيش داونلود لسه") + (no.length ? '<div class="miss">ما عملوش داونلود: ' + no.map(function(s) {
+   return '<div class="qi"><b>' + esc(m.t) + '</b><div class="k">' + (m.ready ? "داونلود: " + yes.length + " من " + st.length + " طالب" : "لسه بتتجهز") + '</div><div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div><div class="dl">' + (yes.length ? '<b>الطلاب الذين عملوا داونلود:</b><ol>' + yes.map(function(s) {
+    var c = L[s.phone][0];
+    return "<li>" + esc(s.name) + "<small>" + (c === 1 ? "مرة واحدة" : c === 2 ? "مرتين" : c + (c < 11 ? " مرات" : " مرة")) + " · آخر مرة " + esc(L[s.phone][1]) + "</small></li>";
+   }).join("") + "</ol>" : "لا يوجد داونلود بعد") + '</div>' + (no.length ? '<button class="sm" onclick="this.nextElementSibling.classList.toggle(\'hide\')">لم يعملوا داونلود (' + no.length + ')</button><div class="hide miss">' + no.map(function(s) {
     return esc(s.name);
-   }).join("، ") + "</div>" : "") + "</div></div>";
+   }).join("، ") + "</div>" : "") + "</div>";
   }).join("") : '<div style="color:#5a6b62;font-size:14px">لا يوجد ملازم</div>') + "</div>";
  }).join("");
 }
