@@ -22,7 +22,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "12";
+ var V = "13";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -203,7 +203,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     </div>
     <div id="list" class="list"></div>
     </div>
-    <a class="tile bank" id="bankA" href="bank.html" style="text-decoration:none">بنك الأسئلة<small>أسئلتك اللي غلطت فيها، وأسئلة الصف</small></a></div></div>
+    <a class="tile bank" id="bankA" href="bank.html" style="text-decoration:none">بنك الأسئلة<small>أسئلتك التي أخطأت فيها، وأسئلة الصف</small></a></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div><button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
     <button class="out" onclick="logout()">تسجيل الخروج</button>
   </section>
@@ -220,12 +220,13 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <label>اسمك</label><input id="sName" autocomplete="name">
   <label>رقم موبايلك</label><input id="sPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
   <label>المشكلة</label>
-  <select id="sType"><option>مش عارف أعمل حساب جديد</option><option>مش عارف أدخل المنصة</option><option>نسيت الباسورد</option><option>حسابي بانتظار الموافقة من زمان</option><option>حسابي مفتوح على جهازين ومش عارف أدخل</option><option>مشكلة تانية</option></select>
+  <select id="sType"><option>مش عارف أعمل حساب جديد</option><option>مش عارف أدخل المنصة</option><option>نسيت الباسورد</option><option>حسابي بانتظار الموافقة من زمان</option><option>حسابي على جهازين ومش عارف أدخل</option><option>مشكلة تانية</option></select>
   <label>اكتب المشكلة بالتفصيل (اختياري)</label><textarea id="sMsg" maxlength="400"></textarea>
   <button class="btn" type="button" onclick="sendSup()">ابعت للأستاذ على الواتساب</button>
 </div></div>
 <script src="weekly.js?v=1"></script>
-<script src="portal.js?v=9"></script>
+<script src="msg.js?v=1"></script>
+<script src="portal.js?v=10"></script>
 <script src="q.js?v=2"></script>
 <script src="stamp.js?v=2"></script>
 <script>
@@ -325,6 +326,8 @@ function api1(body) {
   body: JSON.stringify(body)
  }).then(function(r) {
   return r.json();
+ }).then(function(r) {
+  return egMsg(r);
  }).catch(function() {
   return {
    ok: false,
@@ -716,10 +719,10 @@ function show_(k) {
   return;
  }
  $("list").innerHTML = list.map(function(i) {
-  var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · بانتظار التصحيح</span>' : '<span class="badge b-ok">تم التسليم · ' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.state === "closed" ? '<span class="badge b-late">انتهى وقت الامتحان</span>' : i.state === "early" ? '<span class="badge b-wait">يفتح يوم ' + esc(dmy(i.open)) + " الساعة " + esc(i.open.slice(11)) + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
+  var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · بانتظار التصحيح</span>' : '<span class="badge b-ok">تم التسليم · ' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.state === "closed" ? '<span class="badge b-late">انتهى وقت الامتحان</span>' : i.state === "early" ? '<span class="badge b-wait">يبدأ يوم ' + esc(dmy(i.open)) + " الساعة " + esc(i.open.slice(11)) + " بتوقيت الإمارات" + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
   var late2 = i.done && i.late ? ' <span class="badge b-late">تم التسليم متأخرًا ' + dayWord(i.late) + "</span>" : "";
   var url = i.exam ? "exam.html?id=" + encodeURIComponent(i.id) : i.url;
-  var btn = url && i.state !== "closed" && k !== "درجاتي" && (i.mode === "صور" || !i.done) ? '<a class="open" href="' + esc(url) + '">' + (i.mode === "صور" ? "افتح الأسئلة" : "افتح") + "</a>" : "";
+  var btn = url && i.state !== "closed" && k !== "درجاتي" && (i.mode === "صور" || !i.done) ? '<a class="open" href="' + esc(url) + '">' + (i.mode === "صور" ? "عرض الأسئلة" : i.exam && i.state === "early" ? "موعد الامتحان" : "دخول") + "</a>" : "";
   var pics = i.mode === "صور" && i.questions && k !== "درجاتي" ? picHtml(i) : "";
   return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + late2 + "<br>" + btn + pics + solHtml(i) + partBtns(i) + "</div>";
  }).join("");

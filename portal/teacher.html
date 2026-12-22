@@ -13,7 +13,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "12";
+ var V = "13";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -145,6 +145,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 </main>
 
+<script src="msg.js?v=1"></script>
 <script src="report.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbywXWK3PF__piGFy-mqVwS4UuLRByWIwh1Ox8BfeSDZatgVo_uwmR6penyzZizax_KD6g/exec";
@@ -679,6 +680,8 @@ function post1(o) {
   body: JSON.stringify(o)
  }).then(function(r) {
   return r.json();
+ }).then(function(r) {
+  return egMsg(r);
  }).catch(function() {
   return {
    ok: false,
@@ -740,7 +743,7 @@ function monHtml(s, i, ix) {
  var m = i.mon, h = "";
  if (m) {
   var A = [ m.x ? '<span class="' + (m.x > 2 ? "q-hi" : "q-md") + '">خرج من الصفحة ' + (m.x === 1 ? "مرة" : m.x === 2 ? "مرتين" : m.x + " مرات") + "</span>" : '<span class="q-lo">ما خرجش من الصفحة</span>' ];
-  if (m.n > 1) A.push('<span class="q-md">فتح الامتحان ' + (m.n === 2 ? "مرتين" : m.n + " مرات") + "</span>");
+  if (m.n > 1) A.push('<span class="q-md">دخل الامتحان ' + (m.n === 2 ? "مرتين" : m.n + " مرات") + "</span>");
   if (m.ov) A.push('<span class="q-hi">سلّم بعد الوقت بـ ' + m.ov + " دقيقة</span>");
   A.push('<span class="q-lo">مدة الحل ' + m.m + " دقيقة</span>");
   var K = Object.keys(m.t || {});
@@ -748,7 +751,7 @@ function monHtml(s, i, ix) {
    return '<span class="' + (m.t[k] < 5 ? "q-hi" : "q-lo") + '">س' + esc(k) + ": " + m.t[k] + "</span>";
   }).join("") : "");
  }
- return '<tr><td colspan="2" class="qs2">' + h + (s.status === "موافق" ? '<div><button class="sm" onclick="reopen(' + ix + ",'" + esc(i.id) + "')\">" + (i.done ? "اسمح له يعيد" : "افتحه للطالب ده") + "</button></div>" : "") + "</td></tr>";
+ return '<tr><td colspan="2" class="qs2">' + h + (s.status === "موافق" ? '<div><button class="sm" onclick="reopen(' + ix + ",'" + esc(i.id) + "')\">" + (i.done ? "اسمح له يعيد" : "السماح لهذا الطالب بالامتحان") + "</button></div>" : "") + "</td></tr>";
 }
 
 function reopen(ix, id) {
@@ -756,7 +759,7 @@ function reopen(ix, id) {
   return x.id === id;
  })[0];
  if (i.done && !confirm("«" + s.name + "» سلّم وجاب " + i.score + " من " + i.total + ".\nلو سمحت له يعيد، درجته القديمة هتتلغي وتتحسب الجديدة. تكمّل؟")) return;
- var m = prompt("هيفضل مفتوح لـ «" + s.name + "» كام دقيقة من دلوقتي؟", String(Math.max(60, (i.mins || 0) + 15)));
+ var m = prompt("كم دقيقة يبقى الامتحان متاحًا للطالب «" + s.name + "» من الآن؟", String(Math.max(60, (i.mins || 0) + 15)));
  if (m === null) return;
  post({
   action: "reopen",

@@ -1,5 +1,5 @@
 (function() {
- var P = window.EGPortal, L = null, BACK = '<a class="btn alt" href="/portal/">رجوع لصفحتي</a>';
+ var P = window.EGPortal, L = null, BACK = '<a class="btn alt" href="/portal/">العودة إلى صفحتي</a>';
  function call(b) {
   b.token = P.token();
   return P.post(b);
@@ -19,13 +19,13 @@
    if (!r.ok) return err(r);
    L = r;
    var row = function(x, i, a) {
-    return '<button class="row" data-a="' + a + '" data-i="' + i + '"' + (x.next ? " disabled" : "") + "><span>السؤال " + Q.esc(x.k) + "<small>" + Q.esc(x.title) + (x.lesson ? " · " + Q.esc(x.lesson) : "") + "</small></span><i>" + (x.next ? "يرجعلك يوم " + day(x.next) : x.pct ? "غلط فيه " + x.pct + "٪ من الصف" : "حلّه") + "</i></button>";
+    return '<button class="row" data-a="' + a + '" data-i="' + i + '"' + (x.next ? " disabled" : "") + "><span>السؤال " + Q.esc(x.k) + "<small>" + Q.esc(x.title) + (x.lesson ? " · " + Q.esc(x.lesson) : "") + "</small></span><i>" + (x.next ? "يعود إليك يوم " + day(x.next) : x.pct ? "أخطأ فيه " + x.pct + "٪ من الصف" : "حل السؤال") + "</i></button>";
    };
-   Q.$("m").innerHTML = '<div class="card"><h2>أسئلتي اللي غلطت فيها</h2>' + (r.mine.length ? '<div class="dim">السؤال بيخرج من هنا لما تحله صح مرتين في يومين مختلفين من غير تلميح.</div>' + r.mine.map(function(x, i) {
+   Q.$("m").innerHTML = '<div class="card"><h2>أسئلتي التي أخطأت فيها</h2>' + (r.mine.length ? '<div class="dim">يخرج السؤال من هنا عندما تحله حلًا صحيحًا مرتين في يومين مختلفين دون تلميح.</div>' + r.mine.map(function(x, i) {
     return row(x, i, "mine");
-   }).join("") : '<div class="dim">مفيش أسئلة هنا دلوقتي.</div>') + (r.done ? '<div class="note n-ok">خلّصت ' + r.done + (r.done > 10 ? " سؤال" : r.done > 2 ? " أسئلة" : r.done === 2 ? " سؤالين" : " سؤال") + "</div>" : "").replace("خلّصت 2 سؤالين", "خلّصت سؤالين").replace("خلّصت 1 سؤال", "خلّصت سؤال واحد") + '</div><div class="card"><h2>بنك الصف</h2>' + (r.cls.length ? r.cls.map(function(x, i) {
+   }).join("") : '<div class="dim">لا توجد أسئلة هنا الآن.</div>') + (r.done ? '<div class="note n-ok">عدد الأسئلة التي أتقنتها: ' + r.done + "</div>" : "") + '</div><div class="card"><h2>بنك الصف</h2>' + (r.cls.length ? r.cls.map(function(x, i) {
     return row(x, i, "cls");
-   }).join("") : '<div class="dim">هنا هتظهر الأسئلة اللي طلاب كتير غلطوا فيها.</div>') + "</div>" + BACK;
+   }).join("") : '<div class="dim">تظهر هنا الأسئلة التي أخطأ فيها عدد كبير من طلاب الصف.</div>') + "</div>" + BACK;
    [].forEach.call(document.querySelectorAll(".row"), function(b) {
     b.onclick = function() {
      open(L[b.getAttribute("data-a")][+b.getAttribute("data-i")]);
@@ -46,7 +46,7 @@
    });
    Q.card('<div class="top"><span>' + Q.esc(x.title) + " · السؤال " + Q.esc(x.k) + "</span></div><div" + (r.lang === "en" ? ' dir="ltr"' : "") + ">" + r.before.map(function(b) {
     return '<div class="q"><div>' + b.html + "</div>" + Q.imgs(b.img) + "</div>";
-   }).join("") + Q.html(r.q, r.q.fix ? ks : Q.shuffle(ks)) + '</div><div id="fb"></div><div id="pt"></div><button class="btn" id="ck" disabled>تأكيد الإجابة</button><button class="btn alt" id="bk">رجوع للبنك</button>');
+   }).join("") + Q.html(r.q, r.q.fix ? ks : Q.shuffle(ks)) + '</div><div id="fb"></div><div id="pt"></div><button class="btn" id="ck" disabled>تأكيد الإجابة</button><button class="btn alt" id="bk">العودة إلى البنك</button>');
    var pick = "";
    Q.$("bk").onclick = list;
    var ops = [].slice.call(document.querySelectorAll(".op"));
@@ -79,19 +79,19 @@
      })[0];
      cur.classList.remove("on");
      cur.classList.add(a.right ? "good" : "bad");
-     if (a.right) f.innerHTML = '<div class="note n-ok">إجابة صحيحة' + (a.done ? ". السؤال ده خرج من بنكك." : a.next ? ". هيرجعلك مرة كمان يوم " + day(a.next) + "." : ".") + "</div>"; else if (a.final) {
+     if (a.right) f.innerHTML = '<div class="note n-ok">إجابة صحيحة' + (a.done ? ". خرج هذا السؤال من بنك أسئلتك." : a.next ? ". سيعود إليك مرة أخرى يوم " + day(a.next) + "." : ".") + "</div>"; else if (a.final) {
       ops.forEach(function(o) {
        if (String(o.getAttribute("data-o")).toUpperCase() === a.answer) o.classList.add("good");
       });
-      f.innerHTML = '<div class="note n-bad">الإجابة الصحيحة معلّمة بالأخضر' + (a.next ? ". السؤال هيرجعلك يوم " + day(a.next) + "." : ".") + "</div>";
-     } else f.innerHTML = '<div class="note n-bad">مش صح، حاول مرة ثانية</div>' + (a.hint ? '<div class="note n-hint">تلميح: ' + Q.esc(a.hint) + "</div>" : "");
+      f.innerHTML = '<div class="note n-bad">الإجابة الصحيحة باللون الأخضر' + (a.next ? ". سيعود إليك السؤال يوم " + day(a.next) + "." : ".") + "</div>";
+     } else f.innerHTML = '<div class="note n-bad">إجابة خاطئة، حاول مرة ثانية</div>' + (a.hint ? '<div class="note n-hint">تلميح: ' + Q.esc(a.hint) + "</div>" : "");
      if (a.right || a.final) {
       Q.$("ck").dataset.end = 1;
       Q.$("ck").classList.add("hide");
       Q.$("ck").style.display = "none";
      }
      if (!a.right && r.part && !Q.$("pt").firstChild) {
-      Q.$("pt").innerHTML = '<button class="btn alt">راجع الجزء ده: ' + Q.esc(r.part.t) + "</button>";
+      Q.$("pt").innerHTML = '<button class="btn alt">راجع هذا الجزء: ' + Q.esc(r.part.t) + "</button>";
       Q.$("pt").firstChild.onclick = function() {
        Q.part({
         token: P.token()

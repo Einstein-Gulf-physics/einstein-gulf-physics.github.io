@@ -1,7 +1,7 @@
 (function() {
  var ID = (location.search.match(/[?&]id=([^&]+)/) || [])[1] || "", P = window.EGPortal, D = null, EX = null, S = null, TM = null, SKEW = 0, SENT = false, EXAM = true;
  ID = decodeURIComponent(ID);
- var BACK = '<a class="btn alt" href="/portal/">رجوع لصفحتي</a>';
+ var BACK = '<a class="btn alt" href="/portal/">العودة إلى صفحتي</a>';
  function call(b) {
   b.token = P.token();
   b.id = ID;
@@ -23,7 +23,8 @@
   if (r.code === "early") {
    var d = new Date(r.at + 4 * 36e5).toISOString();
    SKEW = r.now - Date.now();
-   Q.card("<h2>الامتحان لسه ما فتحش</h2><p class=\"dim\">هيفتح يوم " + d.slice(0, 10) + " الساعة " + d.slice(11, 16) + ' بتوقيت الإمارات</p><div class="big ltr" id="cd"></div>' + BACK, "c");
+   var hh = +d.slice(11, 13), wd = [ "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت" ][new Date(r.at + 4 * 36e5).getUTCDay()];
+   Q.card("<h2>لم يبدأ الامتحان بعد</h2><p class=\"dim\">يبدأ الامتحان يوم " + wd + " " + d.slice(0, 10).split("-").reverse().map(Number).join("-") + "<br>الساعة " + (hh % 12 || 12) + d.slice(13, 16) + (hh < 12 ? " صباحًا" : " مساءً") + ' بتوقيت الإمارات</p><div class="big ltr" id="cd"></div>' + BACK, "c");
    var t = setInterval(function() {
     var s = (r.at - now()) / 1e3, h = Math.floor(s / 3600);
     if (s <= 0) {
@@ -50,7 +51,7 @@
   });
   if (P.pending(ID)) {
    P.flush();
-   return Q.card("<h2>بنبعت إجاباتك اللي اتحفظت</h2><p class=\"dim\">سيب الصفحة مفتوحة دقيقة، وبعدين ارجع لصفحتك وشوف درجتك.</p>" + BACK, "c");
+   return Q.card("<h2>جارٍ إرسال إجاباتك المحفوظة</h2><p class=\"dim\">انتظر دقيقة ولا تغلق الصفحة، ثم عد إلى صفحتك لترى درجتك.</p>" + BACK, "c");
   }
   call({
    action: "exam",
@@ -58,13 +59,13 @@
   }).then(function(r) {
    if (!r.ok) return stop(r);
    EXAM = r.type === "امتحان";
-   Q.card("<h2>" + Q.esc(r.title) + "</h2><p class=\"dim\">الطالب/ة: <b>" + Q.esc(r.name) + "</b></p>" + (EXAM ? '<ul class="ins"><li>افتح من كروم أو سفاري العادي، مش من الوضع الخفي.</li>' + (r.mins ? "<li>مدة الامتحان كلها: <b>" + r.mins + " دقيقة</b>، والوقت محسوب على المنصة.</li>" : "") + "<li>كل سؤال له وقت، ولما يخلص بينتقل للي بعده لوحده.</li><li>مفيش رجوع للسؤال اللي فات.</li><li>الخروج من الصفحة بيتسجّل ويظهر للأستاذ.</li><li>محاولة واحدة بس، ومن نفس الجهاز.</li><li>لو النت قطع، افتح الصفحة تاني من نفس الجهاز وكمّل.</li></ul>" : '<ul class="ins"><li>حل براحتك، وتقدر ترجع لأي سؤال قبل التسليم.</li><li>التسليم مرة واحدة بس.</li></ul>') + '<button class="btn" id="go">' + (r.resume ? "كمّل" : "ابدأ") + "</button>" + BACK);
+   Q.card("<h2>" + Q.esc(r.title) + "</h2><p class=\"dim\">الطالب/ة: <b>" + Q.esc(r.name) + "</b></p>" + (EXAM ? '<ul class="ins"><li>استخدم متصفح كروم أو سفاري العادي، وليس الوضع الخفي.</li>' + (r.mins ? "<li>مدة الامتحان كاملًا: <b>" + r.mins + " دقيقة</b>، والوقت يُحسب على المنصة.</li>" : "") + "<li>لكل سؤال وقت محدد، وعند انتهائه ينتقل الامتحان تلقائيًا إلى السؤال التالي.</li><li>لا يمكنك الرجوع إلى السؤال السابق.</li><li>الخروج من صفحة الامتحان يُسجَّل ويظهر للأستاذ رامي عبد الفتاح.</li><li>محاولة واحدة فقط، ومن الجهاز نفسه.</li><li>إذا انقطع الإنترنت، فادخل مرة أخرى من الجهاز نفسه وأكمل.</li></ul>" : '<ul class="ins"><li>يمكنك الرجوع إلى أي سؤال قبل التسليم.</li><li>التسليم مرة واحدة فقط.</li></ul>') + '<button class="btn" id="go">' + (r.resume ? "متابعة الامتحان" : "بدء الامتحان") + "</button>" + BACK);
    Q.$("go").onclick = begin;
   });
  }
  function begin() {
   Q.$("go").disabled = true;
-  Q.$("go").textContent = "بنجهّز الأسئلة…";
+  Q.$("go").textContent = "جارٍ تجهيز الأسئلة…";
   call({
    action: "exam"
   }).then(function(r) {
@@ -141,12 +142,12 @@
    var miss = ks.some(function(k) {
     return !S.ans[k];
    });
-   if (miss && !confirm(EXAM ? "لسه ما جاوبتش. تنتقل من غير إجابة؟ مش هتقدر ترجع." : "لسه ما جاوبتش السؤال ده. تكمّل؟")) return;
+   if (miss && !confirm(EXAM ? "لم تجب عن هذا السؤال. هل تريد الانتقال دون إجابة؟ لن تتمكن من الرجوع إليه." : "لم تجب عن هذا السؤال. هل تريد المتابعة؟")) return;
    if (!EXAM && S.i === S.scr.length - 1) {
     var left = EX.q.filter(function(q) {
      return !S.ans[q.k];
     }).length;
-    if (!confirm(left ? "فاضل " + left + " سؤال من غير إجابة. تسلّم؟" : "تسلّم الواجب؟")) return;
+    if (!confirm(left ? "عدد الأسئلة التي لم تجب عنها: " + left + ". هل تريد التسليم؟" : "هل تريد تسليم الواجب؟")) return;
    }
    next(1);
   };
@@ -182,9 +183,9 @@
   SENT = true;
   clearInterval(TM);
   document.body.classList.remove("run");
-  Q.card("<h2>جاري التسليم…</h2>", "c");
+  Q.card("<h2>جارٍ التسليم…</h2>", "c");
   P.sendExam(ID, S.ans, function(st) {
-   if (st.state === "done") Q.card("<h2>تم التسليم</h2>" + (st.score != null ? '<div class="big">' + Q.esc(st.score) + " من " + Q.esc(st.total) + "</div>" : "") + '<p class="dim">' + (EXAM ? "الأسئلة اللي غلطت فيها هتظهر في بنك الأسئلة بعد ما الامتحان يقفل للكل." : "الأسئلة اللي غلطت فيها هتظهر في بنك الأسئلة بعد آخر موعد للتسليم.") + "</p>" + BACK, "c"); else if (st.state === "saved" || st.state === "auth" || st.state === "error") Q.card("<h2>لسه ما اتسلّمش</h2>" + BACK, "c");
+   if (st.state === "done") Q.card("<h2>تم التسليم</h2>" + (st.score != null ? '<div class="big">' + Q.esc(st.score) + " من " + Q.esc(st.total) + "</div>" : "") + '<p class="dim">' + (EXAM ? "ستظهر الأسئلة التي أخطأت فيها في بنك الأسئلة بعد انتهاء موعد الامتحان لجميع الطلاب." : "ستظهر الأسئلة التي أخطأت فيها في بنك الأسئلة بعد آخر موعد للتسليم.") + "</p>" + BACK, "c"); else if (st.state === "saved" || st.state === "auth" || st.state === "error") Q.card("<h2>لم يتم التسليم بعد</h2>" + BACK, "c");
   }, {
    x: S.x,
    t: S.t

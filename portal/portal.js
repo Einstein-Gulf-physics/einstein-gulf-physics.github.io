@@ -27,11 +27,13 @@
    body: JSON.stringify(body)
   }).then(function(r) {
    return r.json();
+  }).then(function(r) {
+   return window.egMsg ? egMsg(r) : r;
   }).catch(function() {
    return {
     ok: false,
     code: "net",
-    msg: "مشكلة في الاتصال بالإنترنت، حاول تاني"
+    msg: "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى"
    };
   });
  }
@@ -154,7 +156,7 @@
   BOX.innerHTML = '<div style="background:#fff;border-radius:8px;max-width:420px;width:100%;padding:26px 20px;text-align:center;font-size:19px;line-height:1.8;color:#14261f;border:2px solid #d4ab5a">' + html + "</div>";
   if (ok) {
    var b = document.createElement("button");
-   b.textContent = "تمام";
+   b.textContent = "موافق";
    b.style.cssText = "display:block;margin:16px auto 0;padding:10px 34px;border:0;border-radius:8px;background:#1b4535;color:#fff;font-size:18px;font-family:inherit";
    b.onclick = function() {
     BOX.remove();
@@ -164,12 +166,12 @@
   }
  }
  function ui(st) {
-  if (st.state === "sending") box("<b>جاري تسليم إجاباتك…</b><br>ما تقفلش الصفحة لحد ما يظهر «تم التسليم»");
-  else if (st.state === "retry") box("<b>النت ضعيف أو المنصة عليها ضغط</b><br>إجاباتك محفوظة، وهنحاول نبعتها تاني لوحدنا بعد " + st.wait + " ثانية.<br><b>ما تقفلش الصفحة.</b>");
+  if (st.state === "sending") box("<b>جارٍ تسليم إجاباتك…</b><br>لا تغلق الصفحة حتى تظهر عبارة «تم التسليم»");
+  else if (st.state === "retry") box("<b>الإنترنت ضعيف أو المنصة مزدحمة</b><br>إجاباتك محفوظة، وستُرسل تلقائيًا بعد " + st.wait + " ثانية.<br><b>لا تغلق الصفحة.</b>");
   else if (st.state === "done") box('<b style="font-size:1.3rem;color:#1b4535">تم التسليم</b>' + (st.score !== undefined && st.score !== "" && st.score != null ? "<br>درجتك: " + st.score + " من " + st.total : ""), true);
-  else if (st.state === "saved") box("<b>لسه ما اتبعتتش</b><br>إجاباتك محفوظة على الجهاز ده. افتح المنصة تاني من <b>نفس الجهاز ونفس المتصفح</b> وهتتبعت لوحدها.", true);
-  else if (st.state === "auth") box("<b>لازم تسجّل دخول تاني</b><br>إجاباتك محفوظة على الجهاز ده. سجّل دخول من نفس الجهاز وهتتبعت لوحدها.", true);
-  else box("<b>ما اتسلّمش</b><br>" + (st.msg || "حصل خطأ") + "<br>كلّم الأستاذ رامي عبد الفتاح.", true);
+  else if (st.state === "saved") box("<b>لم تُرسل إجاباتك بعد</b><br>إجاباتك محفوظة على هذا الجهاز. ادخل المنصة مرة أخرى من <b>الجهاز نفسه والمتصفح نفسه</b> لتُرسل تلقائيًا.", true);
+  else if (st.state === "auth") box("<b>سجّل الدخول مرة أخرى</b><br>إجاباتك محفوظة على هذا الجهاز، وستُرسل تلقائيًا بعد تسجيل الدخول منه.", true);
+  else box("<b>لم يتم التسليم</b><br>" + (st.msg || "حصل خطأ") + "<br>تواصل مع الأستاذ رامي عبد الفتاح.", true);
  }
  function flush() {
   if (!load("eg_token")) return;
