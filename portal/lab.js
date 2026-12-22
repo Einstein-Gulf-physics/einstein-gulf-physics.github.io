@@ -172,13 +172,14 @@
   }
 
   function slope() {
-    var q = Q[cur], s = q.series[S.s], b = $("box"), h = "<p><b>احسب الميل" + wire() + "</b></p>" + eq(SL, fr("Δ<i>y</i>", "Δ<i>x</i>"), fr("<i>y</i><sub>2</sub> − <i>y</i><sub>1</sub>", "<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>"));
+    var q = Q[cur], s = q.series[S.s], b = $("box"), h = "<p><b>احسب الميل" + wire() + "</b></p>" + eq(SL, fr("<i>y</i><sub>2</sub> − <i>y</i><sub>1</sub>", "<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>"));
     if (S.pk.length < 2) {
       b.innerHTML = h + "<p>" + (S.pk.length ? "اختر النقطة الثانية على الخط، بعيدة عن الأولى." : "اختر نقطتين على الخط. المس الخط لاختيار النقطة الأولى.") + '</p><p class="say" id="say"></p>';
       return;
     }
     var a = S.pk[0], c = S.pk[1], e = q.x.e ? " × 10<sup>6</sup>" : "", dy = n(c[1] - a[1]), dx = n(c[0] - a[0]);
-    b.innerHTML = h + eq("(<i>x</i><sub>1</sub> , <i>y</i><sub>1</sub>)", "(" + n(a[0]) + e + " , " + n(a[1]) + ")") + eq("(<i>x</i><sub>2</sub> , <i>y</i><sub>2</sub>)", "(" + n(c[0]) + e + " , " + n(c[1]) + ")") +
+    b.innerHTML = h + "<p>من السهم إلى محور " + m("<i>y</i>") + ":</p>" + eq("<i>y</i><sub>2</sub>", n(c[1]) + " " + q.y.u) + eq("<i>y</i><sub>1</sub>", n(a[1]) + " " + q.y.u) +
+      "<p>من السهم إلى محور " + m("<i>x</i>") + ":</p>" + eq("<i>x</i><sub>2</sub>", n(c[0]) + " " + q.x.u) + eq("<i>x</i><sub>1</sub>", n(a[0]) + " " + q.x.u) +
       eq(SL, fr(n(c[1]) + " − " + n(a[1]), (e ? "(" : "") + n(c[0]) + " − " + n(a[0]) + (e ? ")" + e : "")), fr(dy, dx + e), '<span class="res">' + q.slope[S.s] + "</span>") +
       '<p>إذا اخترت أي نقطتين أخريين على الخط، فستحصل على الميل نفسه.</p><button class="btn" id="nx">التالي</button><button class="lnk" id="re">اختر نقطتين أخريين</button>';
     $("re").onclick = function () { S.pk = []; S.leg.innerHTML = ""; show(); };
@@ -190,19 +191,25 @@
   function legs() {
     var s = Q[cur].series[S.s], a = S.pk[0], c = S.pk[1];
     S.leg.innerHTML = "";
-    if (c) {
-      var xm = (px(a[0]) + px(c[0])) / 2, ym = (py(a[1]) + py(c[1])) / 2, rt = px(c[0]) > 290;
-      el("path", { d: "M" + px(a[0]) + " " + py(a[1]) + "H" + px(c[0]) + "V" + py(c[1]), fill: "none", stroke: "#8a5a00", "stroke-width": 1.8, "stroke-dasharray": "5 4" }, S.leg);
-      lab(xm, Math.min(py(a[1]) + 15, Y0 - 4), "x₂ − x₁", "middle"); lab(px(c[0]) + 6, ym + 5, "y₂ − y₁", "start", rt);
-    }
+    S.pk.forEach(function (p, i) {
+      var x = px(p[0]), y = py(p[1]), k = i ? "₂" : "₁", zero = !p[0];
+      if (!zero) {
+        arrow("M" + (x - 8) + " " + y + "H" + (X0 + 8), "M" + (X0 + 1) + " " + y + "l9-4.5v9z");
+        arrow("M" + x + " " + (y + 8) + "V" + (Y0 - 8), "M" + x + " " + (Y0 - 1) + "l-4.5-9h9z");
+      }
+      lab(X0 + (zero ? 5 : 11), y < 45 ? y + 17 : y - (zero ? 22 : 6), "y" + k, "start");
+      if (x > 330) lab(x - 7, Y0 - 6, "x" + k, "end"); else lab(x + (zero ? 26 : 7), Y0 - 6, "x" + k, "start");
+    });
     S.pk.forEach(function (p, i) {
       el("circle", { cx: px(p[0]), cy: py(p[1]), r: 6.5, fill: "#d4ab5a", stroke: s.c, "stroke-width": 2 }, S.leg);
-      lab(px(p[0]) - 10, py(p[1]) - 8, i ? "2" : "1", "end");
     });
   }
-  function lab(x, y, t, an, flip) {
-    var e = el("text", { x: x, y: y, "font-size": 13, "font-weight": 700, "font-style": /y|x/.test(t) ? "italic" : "normal", fill: "#6f4700", "text-anchor": an, direction: "ltr", stroke: "#fff", "stroke-width": 3.5, "paint-order": "stroke" }, S.leg, t);
-    if (flip && x + e.getComputedTextLength() > 357) e.setAttribute("x", 357 - e.getComputedTextLength());
+  function arrow(d, h) {
+    el("path", { d: d, fill: "none", stroke: "#b83a2b", "stroke-width": 1.8, "stroke-dasharray": "5 4" }, S.leg);
+    el("path", { d: h, fill: "#b83a2b" }, S.leg);
+  }
+  function lab(x, y, t, an) {
+    el("text", { x: x, y: y, "font-size": /y|x/.test(t) ? 16 : 13, "font-weight": 700, "font-style": /y|x/.test(t) ? "italic" : "normal", fill: /y|x/.test(t) ? "#b83a2b" : "#6f4700", "text-anchor": an, direction: "ltr", stroke: "#fff", "stroke-width": 3.5, "paint-order": "stroke" }, S.leg, t);
   }
 
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
