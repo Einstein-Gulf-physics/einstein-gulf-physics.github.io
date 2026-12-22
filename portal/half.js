@@ -44,7 +44,7 @@
   function text() {
     var q = ISO[iso], u = q.u, b = $("go");
     b.disabled = t >= MAX;
-    b.innerHTML = t >= MAX ? "انتهت التجربة <span class=\"en\">Finished</span>" : "مرور عمر نصف واحد <span class=\"en\">One half-life passes</span>";
+    b.innerHTML = t >= MAX ? "انتهت التجربة <span class=\"en\">Finished</span>" : "اضغط هنا: مرور عمر نصف واحد <span class=\"en\">Tap: one half-life passes</span>";
     $("box").innerHTML = "<p><b>عمر النصف: " + m(time(1)) + " " + (q.w || u[0]) + '</b><span class="e2 en">Half-life of ' + q.en + "-" + q.a + ": " + time(1) + " " + u[1] + "</span></p>" +
       eq('<span class="ar">المتبقي</span>', '<span class="ar">الأصلي</span> (' + fr(1, 2) + ")<sup><i>t</i></sup>") + eq("remaining", "original " + "(" + fr(1, 2) + ")<sup><i>t</i></sup>") + eq("remaining", N0 + " (" + fr(1, 2) + ")<sup>" + t + "</sup>", '<span class="res">' + left(t) + "</span>") +
       "<p>" + m("<i>t</i>") + ' عدد أعمار النصف التي مرّت.<span class="e2 en"><i>t</i> is the number of half-lives that have passed.</span></p>' +
@@ -53,6 +53,7 @@
     for (var i = 0; i <= t; i++) r += "<tr" + (i === t ? ' class="now"' : "") + "><td>" + i + "</td><td>" + m(i ? time(i) : "0") + "</td><td>" + left(i) + "</td><td>" + m(i ? fr(1, Math.pow(2, i)) : "1") + "</td></tr>";
     $("tb").innerHTML = "<table><tr><th>عدد أعمار النصف<span class=\"en\">Half-lives</span></th><th>الزمن (" + u[0] + ")<span class=\"en\">Time (" + u[1] + ")</span></th><th>المتبقي<span class=\"en\">Remaining</span></th><th>الجزء المتبقي<span class=\"en\">Fraction</span></th></tr>" + r + "</table>";
     $("re").hidden = !t;
+    $("how").hidden = t >= MAX;
   }
   function reset() { cancelAnimationFrame(raf); busy = false; t = 0; tabs(); nuclei(); graph(0); text(); }
   $("re").onclick = reset;
@@ -105,5 +106,7 @@
       if (d - LAST < 400) { e.stopPropagation(); e.preventDefault(); } else LAST = d;
     }, true);
   });
+  $("g").style.cursor = "pointer";
+  $("g").addEventListener("click", function () { $("go").click(); });
   reset();
 })();
