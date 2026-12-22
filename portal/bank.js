@@ -5,7 +5,7 @@
   return P.post(b);
  }
  function day(t) {
-  return new Date(t + 4 * 36e5).toISOString().slice(0, 10).split("-").reverse().map(Number).join("-");
+  return '<span style="white-space:nowrap">' + new Date(t + 4 * 36e5).toISOString().slice(0, 10).split("-").reverse().map(Number).join("-") + "</span>";
  }
  function err(r) {
   if (r.code === "auth") location.href = "/portal/?back=" + encodeURIComponent(location.pathname);
