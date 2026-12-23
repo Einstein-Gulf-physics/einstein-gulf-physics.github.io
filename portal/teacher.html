@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "27";
+ var V = "28";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -105,7 +105,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
   <section id="box" class="hide">
     <button id="newMsg" class="hide" onclick="showNew()"></button>
-    <div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل صوت وإشعار الرسائل</button></div>
+    <div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل الصوت والإشعارات</button></div>
     <div id="pendBox" class="card pend hide"></div>
     <div id="absBox" class="card hide" style="border:2px solid var(--bad)"></div>
     <div id="qbox" class="card qb"></div>
@@ -251,7 +251,11 @@ function go() {
   NEWQ = null;
   $("newMsg").classList.add("hide");
   sndLabel();
-  if (!POLL) POLL = setInterval(poll, 60000);
+  PKEY = pendKeys(ALL);
+  if (!POLL) {
+   POLL = setInterval(poll, 60000);
+   setInterval(pollPend, 120000);
+  }
   QST = r.qstats || {};
   TODAY = r.today || {};
   NEWS = r.news || [];
@@ -266,6 +270,10 @@ function go() {
   $("lock").classList.add("hide");
   $("box").classList.remove("hide");
   draw();
+  if (GOPEND) {
+   GOPEND = false;
+   if (!$("pendBox").classList.contains("hide")) $("pendBox").onclick();
+  }
  }).catch(function() {
   $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
  });
@@ -1044,7 +1052,7 @@ document.addEventListener("pointerdown", sndWake);
 
 function sndLabel() {
  var ok = !("Notification" in window) || Notification.permission === "granted";
- $("sndBtn").textContent = ok ? "صوت الرسائل شغّال · اضغط لتجربته" : "شغّل صوت وإشعار الرسائل";
+ $("sndBtn").textContent = ok ? "الصوت شغّال للرسائل والتسجيل · اضغط لتجربته" : "شغّل الصوت والإشعارات";
 }
 
 function sndOn() {
@@ -1066,20 +1074,52 @@ function poll() {
   });
   SEEN = t;
   NEWQ = L;
-  ding();
-  $("newMsg").textContent = "رسالة جديدة من " + n[0].name + " · اضغط لعرضها";
-  $("newMsg").classList.remove("hide");
-  try {
-   if (document.hidden && Notification.permission === "granted") navigator.serviceWorker.ready.then(function(g) {
-    g.showNotification("منصة أينشتاين الخليج", {
-     body: "رسالة جديدة من " + n[0].name,
-     icon: "icon-ramy-192.png",
-     tag: "eg-msg",
-     renotify: true
-    });
-   });
-  } catch (e) {}
+  alertBar("رسالة جديدة من " + n[0].name, "msg");
  });
+}
+
+var PKEY = {}, BAR = "", GOPEND = false;
+
+/* اللي مستني موافقة: طالب أو ولي أمر */
+function pendKeys(L) {
+ var o = {};
+ L.forEach(function(s) {
+  if (s.status === "بانتظار الموافقة") o["s" + s.phone] = "طالب جديد بانتظار موافقتك: " + s.name;
+  if (s.fatherAcc === "wait") o["p" + s.father] = "ولي أمر جديد بانتظار موافقتك: ولي أمر " + s.name;
+  if (s.motherAcc === "wait") o["p" + s.mother] = "ولي أمر جديد بانتظار موافقتك: ولي أمر " + s.name;
+ });
+ return o;
+}
+
+function pollPend() {
+ if ($("box").classList.contains("hide")) return;
+ post1({
+  action: "teacher"
+ }).then(function(r) {
+  if (!r.ok) return;
+  var now = pendKeys(r.students || []), n = Object.keys(now).filter(function(k) {
+   return !PKEY[k];
+  });
+  PKEY = now;
+  if (n.length) alertBar(now[n[0]] + (n.length > 1 ? " (ومعاه " + (n.length - 1) + ")" : ""), "pend");
+ });
+}
+
+function alertBar(m, kind) {
+ BAR = kind === "pend" || BAR === "pend" ? "pend" : "msg";
+ ding();
+ $("newMsg").textContent = m + " · اضغط للعرض";
+ $("newMsg").classList.remove("hide");
+ try {
+  if (document.hidden && Notification.permission === "granted") navigator.serviceWorker.ready.then(function(g) {
+   g.showNotification("منصة أينشتاين الخليج", {
+    body: m,
+    icon: "icon-ramy-192.png",
+    tag: "eg-" + kind,
+    renotify: true
+   });
+  });
+ } catch (e) {}
 }
 
 function showNew() {
@@ -1087,6 +1127,13 @@ function showNew() {
   return t.value.trim();
  });
  if (typed && !confirm("الرد اللي بتكتبه لسه ما اتبعتش وهيتمسح. تعرض الرسالة الجديدة؟")) return;
+ if (BAR === "pend") {
+  if (/^حاضر/.test($("aSum").textContent) && !confirm("الحضور اللي علّمت عليه لسه ما اتحفظش وهيتمسح. تكمّل؟")) return;
+  BAR = "";
+  GOPEND = true;
+  return go();
+ }
+ BAR = "";
  if (NEWQ) QS = NEWQ;
  NEWQ = null;
  $("newMsg").classList.add("hide");
