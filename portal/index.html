@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "23";
+ var V = "24";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -457,7 +457,7 @@ function home(s) {
   action: "home",
   token: load("eg_token")
  }).then(function(r) {
-  if (r.ok) render(r); else if (r.code === "auth") logout();
+  if (r.ok) render(r); else if (r.code === "auth") /^تم إيقاف/.test(r.msg) ? stopped(r.msg) : logout();
  });
 }
 
@@ -751,6 +751,13 @@ function show_(k) {
  }).join("");
 }
 
+function stopped(m) {
+ store("eg_token", null);
+ $("homeBox").classList.add("hide");
+ $("authBox").classList.remove("hide");
+ show(m, false);
+}
+
 function logout() {
  store("eg_token", null);
  location.reload();
@@ -792,7 +799,7 @@ if (!VIEWDATA && tok) api({
  action: "me",
  token: tok
 }).then(function(r) {
- if (r.ok) home(r.student); else store("eg_token", null);
+ if (r.ok) home(r.student); else if (r.code === "auth") /^تم إيقاف/.test(r.msg) ? stopped(r.msg) : store("eg_token", null);
 });
 
 function demoApi(b) {
