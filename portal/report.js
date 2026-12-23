@@ -26,7 +26,7 @@
     if (!a || !a.n) return 'لم تُسجَّل حصص بعد';
     var s = 'حضر ' + (a.n - a.absent) + ' من ' + a.n + ' حصة';
     var p = [];
-    if (a.late) p.push('منها ' + times(a.late, 'مرة', 'مرتين', 'مرات') + ' متأخر');
+    if (a.late) p.push('منها ' + times(a.late, 'مرة', 'مرتين', 'مرات') + ' متأخر' + (a.lexc ? ' (بعذر مقبول: ' + a.lexc + ')' : ''));
     if (a.out) p.push('وخرج أثناء الحصة ' + times(a.out, 'مرة', 'مرتين', 'مرات'));
     if (a.absent) p.push('وغاب ' + times(a.absent, 'حصة واحدة', 'حصتين', 'حصص') + (a.exc ? ' (بعذر مقبول: ' + a.exc + ')' : ''));
     return s + (p.length ? '، ' + p.join('، ') : '');

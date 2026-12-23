@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "24";
+ var V = "25";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -184,6 +184,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <span id="hTrack" class="trk"></span>
     <div id="wkBox" class="wk hide"></div>
     <div id="newsBox" class="news hide"></div>
+    <div id="absWarn" class="warn hide"></div>
     <div id="parBox" class="warn hide"></div>
     <div id="warnBox" class="warn hide"><h3>إنذارات</h3><ul id="warnList"></ul></div>
     <div class="term"><button class="th" onclick="tg(this)">اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
@@ -568,6 +569,8 @@ function render(r) {
  var has = (r.items || []).length > 0;
  $("t2soon").classList.toggle("hide", has || !$("memoBox").classList.contains("hide"));
  $("t2box").classList.toggle("hide", !has);
+ $("absWarn").classList.toggle("hide", !r.absWarn);
+ $("absWarn").innerHTML = r.absWarn ? '<h3>إنذار غياب</h3><p style="margin:0;line-height:1.8">عدد غياباتك المحسوبة بدون عذر مقبول: ' + esc(r.absWarn) + ". غياب واحد آخر بدون عذر يؤدي إلى إيقاف حسابك حتى يتم التواصل مع ولي الأمر. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا.</p>" : "";
  var pa = r.parentAcc, pb = $("parBox");
  pb.classList.toggle("hide", pa !== "" && pa !== "wait");
  if (pa === "") pb.innerHTML = '<h3>إنذار: لم يتم تسجيل ولي الأمر</h3><p style="margin:0;line-height:1.8">يجب تسجيل حساب ولي الأمر ليتابع درجاتك وواجباتك. سجّله برقم موبايل ولي الأمر الذي كتبته عند التسجيل، وليس برقمك.</p><a class="open" href="parent.html?new=1">تسجيل ولي الأمر</a>';
