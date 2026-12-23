@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "26";
+ var V = "27";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -81,7 +81,7 @@ td{border-top:1px solid var(--line);padding:5px 4px}td:last-child{text-align:lef
 .q-hi{background:#fdecea;color:#a32d2d}.q-md{background:#fff3c4;color:#7a5a00}.q-lo{background:#e6f5ec;color:#1f8a4c}
 .att .row{border-top:1px dashed var(--line);padding:8px 0}.att .row b{display:block;margin-bottom:6px}.att .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .att .bt button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:7px 2px;font:700 13px "Plex Arabic","Arimo";cursor:pointer;color:var(--ink)}
-.att .bt button.a{background:#fdecea;border-color:#a32d2d;color:#a32d2d}.att .bt button.e{background:#eef4f0;border-color:#0f6e56;color:#0f6e56}.att .bt button.x{background:#eef4f0;border-color:#0f6e56;color:#0f6e56}.att .bt button:last-child{grid-column:1/-1}.att .bt button.l{background:#fff3c4;border-color:#854f0b;color:#7a5a00}.att .bt button.o{background:#e6f1fb;border-color:#185fa5;color:#185fa5}
+.att .bt button.a{background:#fdecea;border-color:#a32d2d;color:#a32d2d}.att .bt button.e{background:#eef4f0;border-color:#0f6e56;color:#0f6e56}#newMsg{position:fixed;top:10px;left:12px;right:12px;z-index:90;border:0;border-radius:8px;padding:14px;background:#a32d2d;color:#fff;font:800 17px "Plex Arabic","Arimo";box-shadow:0 6px 20px rgba(0,0,0,.35)}#newMsg.hide{display:none}.att .bt button.x{background:#eef4f0;border-color:#0f6e56;color:#0f6e56}.att .bt button:last-child{grid-column:1/-1}.att .bt button.l{background:#fff3c4;border-color:#854f0b;color:#7a5a00}.att .bt button.o{background:#e6f1fb;border-color:#185fa5;color:#185fa5}
 .att .top2{display:flex;gap:8px}.att .top2>*{flex:1}.remind{background:#fdecea;color:#a32d2d;border-radius:8px;padding:8px 10px;font-weight:800;margin-top:8px}
 .repbox select{margin-top:8px}
 .pend{border:2px solid var(--bad);background:#fdecea;color:var(--bad);font-weight:800;font-size:17px;cursor:pointer}
@@ -104,6 +104,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 
   <section id="box" class="hide">
+    <button id="newMsg" class="hide" onclick="showNew()"></button>
+    <div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل صوت وإشعار الرسائل</button></div>
     <div id="pendBox" class="card pend hide"></div>
     <div id="absBox" class="card hide" style="border:2px solid var(--bad)"></div>
     <div id="qbox" class="card qb"></div>
@@ -155,7 +157,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 </main>
 
-<script src="msg.js?v=3"></script>
+<script src="msg.js?v=4"></script>
 <script src="report.js?v=3"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwXlQL0lJz371PM9_yZrbSNYoPZIbv4reIpVsKU4_Yqprm0wvLNQ0ljp3lBGkd1P_YW/exec";
@@ -245,6 +247,11 @@ function go() {
   });
   SHOWN = 30;
   QS = r.questions || [];
+  SEEN = newest(QS);
+  NEWQ = null;
+  $("newMsg").classList.add("hide");
+  sndLabel();
+  if (!POLL) POLL = setInterval(poll, 60000);
   QST = r.qstats || {};
   TODAY = r.today || {};
   NEWS = r.news || [];
@@ -988,9 +995,103 @@ function drawQ() {
  });
  var one = function(q) {
   var i = QS.indexOf(q), done = q.status === "تم الرد";
-  return '<div class="qi"><div><b>' + esc(q.name) + '</b> <span class="k">· ' + esc(lbl(q.track)) + " · " + esc(q.time) + "</span></div>" + '<div class="note">' + (/^\[دعم\]/.test(q.note) ? '<b style="color:#a32d2d">مشكلة في المنصة: </b>' + esc(q.note.replace(/^\[دعم\]\s*/, "")) : esc(q.note)) + "</div>" + '<div class="acts"><button class="sm" onclick="qpic(this,' + i + ')">اعرض الصورة</button>' + '<a class="sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + intl(q.phone) + '">واتساب الطالب</a></div><div class="pimg"></div>' + (done ? '<div class="rep">' + esc(q.reply || "تم الرد") + "</div>" : '<textarea placeholder="ردّك يظهر للطالب في صفحته (اختياري)"></textarea><div class="acts"><button class="sm" onclick="qdone(this,' + i + ')">تم الرد</button></div>') + "</div>";
+  return '<div class="qi"><div><b>' + esc(q.name) + '</b> <span class="k">· ' + esc(lbl(q.track)) + " · " + esc(q.time) + "</span></div>" + (q.tk ? '<div class="k" style="color:#7a5a00;font-weight:700">' + esc(who(q)) + "</div>" : "") + '<div class="note">' + (/^\[دعم\]/.test(q.note) ? '<b style="color:#a32d2d">مشكلة في المنصة: </b>' + esc(q.note.replace(/^\[دعم\]\s*/, "")) : esc(q.note)) + "</div>" + '<div class="acts">' + (q.fileId ? '<button class="sm" onclick="qpic(this,' + i + ')">اعرض الصورة</button>' : '<span class="k">من غير صورة</span>') + (/^\[دعم\]/.test(q.note) ? "" : '<a class="sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + intl(q.phone) + '">واتساب الطالب</a>') + '</div><div class="pimg"></div>' + (done ? '<div class="rep">' + esc(q.reply || "تم الرد") + "</div>" : '<textarea placeholder="' + (/^\[دعم\]/.test(q.note) ? "ردّك يظهر باسم سكرتارية المنصة" : "ردّك يظهر للطالب في صفحته (اختياري)") + '"></textarea><div class="acts"><button class="sm" onclick="qdone(this,' + i + ')">تم الرد</button></div>') + "</div>";
  };
- $("qbox").innerHTML = "<h2>أسئلة الطلبة ورسائل الدعم" + (nw.length ? '<span class="nw">' + nw.length + " جديد</span>" : "") + "</h2>" + (nw.length ? nw.map(one).join("") : '<div class="k" style="color:#5a6b62">مفيش رسائل جديدة</div>') + (dn.length ? '<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">' + (SHOWDONE ? "إخفاء" : "عرض") + " اللي اترد عليه (" + dn.length + ")</button>" + (SHOWDONE ? dn.map(one).join("") : "") : "");
+ $("qbox").innerHTML = "<h2>أسئلة الطلبة ورسائل السكرتارية" + (nw.length ? '<span class="nw">' + nw.length + " جديد</span>" : "") + "</h2>" + (nw.length ? nw.map(one).join("") : '<div class="k" style="color:#5a6b62">مفيش رسائل جديدة</div>') + (dn.length ? '<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">' + (SHOWDONE ? "إخفاء" : "عرض") + " اللي اترد عليه (" + dn.length + ")</button>" + (SHOWDONE ? dn.map(one).join("") : "") : "");
+}
+
+/* رسالة من خارج الحساب: صاحبها كتب الاسم والرقم بنفسه */
+function who(q) {
+ var s = ALL.filter(function(x) {
+  return x.phone === q.phone;
+ })[0], p = s ? null : ALL.filter(function(x) {
+  return x.father === q.phone || x.mother === q.phone;
+ })[0];
+ return (s ? "الرقم " + q.phone + " مسجّل باسم: " + s.name : p ? "الرقم " + q.phone + " هو رقم ولي أمر: " + p.name : "الرقم " + q.phone + " مش مسجّل على المنصة") + ". الرسالة من خارج الحساب، فاتأكد من صاحبها قبل ما تكتب أي باسورد.";
+}
+
+var AC = null, NEWQ = null, SEEN = 0, POLL = 0;
+
+function newest(L) {
+ return L.reduce(function(m, q) {
+  return Math.max(m, q.t || 0);
+ }, 0);
+}
+
+function ding() {
+ if (!AC || AC.state !== "running") return;
+ [ [ 880, 0 ], [ 1175, .18 ], [ 880, .5 ], [ 1175, .68 ] ].forEach(function(n) {
+  var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + n[1];
+  o.frequency.value = n[0];
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(.5, t + .02);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .32);
+  o.connect(g);
+  g.connect(AC.destination);
+  o.start(t);
+  o.stop(t + .34);
+ });
+}
+
+function sndWake() {
+ try {
+  AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state !== "running") AC.resume();
+ } catch (e) {}
+}
+
+document.addEventListener("pointerdown", sndWake);
+
+function sndLabel() {
+ var ok = !("Notification" in window) || Notification.permission === "granted";
+ $("sndBtn").textContent = ok ? "صوت الرسائل شغّال · اضغط لتجربته" : "شغّل صوت وإشعار الرسائل";
+}
+
+function sndOn() {
+ sndWake();
+ setTimeout(ding, 150);
+ if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(sndLabel); else sndLabel();
+}
+
+function poll() {
+ if ($("box").classList.contains("hide")) return;
+ post1({
+  action: "tNew"
+ }).then(function(r) {
+  if (!r.ok) return;
+  var L = r.questions || [], t = newest(L);
+  if (t <= SEEN) return;
+  var n = L.filter(function(q) {
+   return q.t > SEEN;
+  });
+  SEEN = t;
+  NEWQ = L;
+  ding();
+  $("newMsg").textContent = "رسالة جديدة من " + n[0].name + " · اضغط لعرضها";
+  $("newMsg").classList.remove("hide");
+  try {
+   if (document.hidden && Notification.permission === "granted") navigator.serviceWorker.ready.then(function(g) {
+    g.showNotification("منصة أينشتاين الخليج", {
+     body: "رسالة جديدة من " + n[0].name,
+     icon: "icon-ramy-192.png",
+     tag: "eg-msg",
+     renotify: true
+    });
+   });
+  } catch (e) {}
+ });
+}
+
+function showNew() {
+ var typed = [].some.call(document.querySelectorAll("#qbox textarea"), function(t) {
+  return t.value.trim();
+ });
+ if (typed && !confirm("الرد اللي بتكتبه لسه ما اتبعتش وهيتمسح. تعرض الرسالة الجديدة؟")) return;
+ if (NEWQ) QS = NEWQ;
+ NEWQ = null;
+ $("newMsg").classList.add("hide");
+ drawQ();
+ $("qbox").scrollIntoView();
 }
 
 function qpic(b, i) {
