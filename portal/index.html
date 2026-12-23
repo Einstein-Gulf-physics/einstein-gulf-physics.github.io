@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "25";
+ var V = "26";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -211,6 +211,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <a class="tile bank" id="bankA" href="bank.html" style="text-decoration:none">بنك الأسئلة<small>أسئلتك التي أخطأت فيها، وأسئلة الصف</small></a>
     <a class="tile bank hide" id="labA" href="lab.html" style="text-decoration:none">مختبر تفاعلي<small>بعض أسئلة المنهج</small></a></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div><button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
+    <div id="supList"></div>
     <button class="sup" type="button" onclick="openSup()">واجهتك مشكلة؟ تواصل مع الدعم</button>
     <button class="out" onclick="logout()">تسجيل الخروج</button>
   </section>
@@ -223,14 +224,15 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </div></div>
 <div id="supM" class="mod hide" onclick="if(event.target===this)closeSup()"><div class="bx">
   <button class="cl" onclick="closeSup()" aria-label="إغلاق">✕</button>
-  <h3>الدعم · الأستاذ رامي عبد الفتاح</h3>
-  <label>اسمك</label><input id="sName" autocomplete="name">
-  <label>رقم موبايلك</label><input id="sPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
+  <h3>دعم المنصة</h3>
+  <div id="sWho"><label>اسمك</label><input id="sName" autocomplete="name">
+  <label>رقم موبايلك</label><input id="sPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></div>
   <label>المشكلة</label>
   <select id="sType"><option>لا أستطيع إنشاء حساب جديد</option><option>لا أستطيع دخول المنصة</option><option>نسيت الباسورد</option><option>حسابي ينتظر الموافقة منذ مدة</option><option>حسابي مسجّل على جهازين ولا أستطيع الدخول</option><option>مشكلة في ملزمة</option><option>مشكلة في امتحان أو واجب</option><option>مشكلة أخرى</option></select>
   <label>اكتب المشكلة بالتفصيل (اختياري)</label><textarea id="sMsg" maxlength="400"></textarea>
-  <div class="hint" style="margin-top:12px;line-height:1.9"><b>لإرسال صورة المشكلة:</b><br>1. صوّر الشاشة التي ظهرت فيها المشكلة. لا تصوّر الباسورد.<br>2. اضغط الزر في الأسفل، ثم اضغط «إرسال» في الواتساب.<br>3. أرسل الصورة في المحادثة نفسها.</div>
-  <button class="btn" type="button" onclick="sendSup()">تواصل مع الدعم على الواتساب</button>
+  <div id="sPicW" class="hide" style="margin-top:12px"><label class="upl pick">أضف صورة الشاشة<input id="sFile" type="file" accept="image/*" onchange="supPick(this)"></label><img id="sPrev" class="hide" alt="" style="max-width:100%;border-radius:8px;margin-top:8px;display:block"><div class="hint" style="margin-top:8px">صوّر الشاشة التي ظهرت فيها المشكلة. لا تصوّر الباسورد.</div></div>
+  <div id="sHint" class="hint" style="margin-top:12px;line-height:1.9"><b>لإرسال صورة المشكلة:</b><br>1. صوّر الشاشة التي ظهرت فيها المشكلة. لا تصوّر الباسورد.<br>2. اضغط الزر في الأسفل، ثم اضغط «إرسال» في الواتساب.<br>3. أرسل الصورة في المحادثة نفسها.</div>
+  <button class="btn" id="sBtn" type="button" onclick="sendSup()">إرسال إلى الدعم</button>
 </div></div>
 <script src="weekly.js?v=1"></script>
 <script src="msg.js?v=3"></script>
@@ -282,7 +284,15 @@ function closeVid() {
 }
 
 function openSup() {
+ var on = supIn();
  $("supM").classList.remove("hide");
+ $("sWho").classList.toggle("hide", on);
+ $("sHint").classList.toggle("hide", on);
+ $("sPicW").classList.toggle("hide", !on);
+ [].forEach.call($("sType").options, function(o, i) {
+  o.hidden = o.disabled = on && i < 5;
+ });
+ $("sType").selectedIndex = on ? 5 : 0;
  if ($("lPhone").value && !$("sPhone").value) $("sPhone").value = $("lPhone").value;
 }
 
@@ -290,11 +300,54 @@ function closeSup() {
  $("supM").classList.add("hide");
 }
 
+var SUPDATA = "", SUPTAG = "[دعم] ";
+
+/* الطالب داخل حسابه: الرسالة والصورة تُرسلان من داخل المنصة. قبل الدخول: واتساب */
+function supIn() {
+ return !!load("eg_token") && !$("homeBox").classList.contains("hide") && !VIEWDATA;
+}
+
+function supPick(inp) {
+ shrink(inp, function(d) {
+  SUPDATA = d.split(",")[1];
+  $("sPrev").src = d;
+  $("sPrev").classList.remove("hide");
+ });
+}
+
+function sendSupIn() {
+ if (!SUPDATA) return alert("أضف صورة الشاشة أولًا");
+ var b = $("sBtn"), m = $("sMsg").value.trim();
+ b.disabled = true;
+ b.textContent = "جاري الإرسال…";
+ api({
+  action: "ask",
+  token: load("eg_token"),
+  data: SUPDATA,
+  note: SUPTAG + $("sType").value + (m ? " · " + m : "")
+ }).then(function(r) {
+  b.disabled = false;
+  b.textContent = "إرسال إلى الدعم";
+  alert(r.ok ? "وصلت رسالتك إلى الدعم. سيظهر الرد هنا في صفحتك." : r.msg || "حدث خطأ");
+  if (!r.ok) return;
+  SUPDATA = "";
+  $("sMsg").value = "";
+  $("sFile").value = "";
+  $("sPrev").classList.add("hide");
+  closeSup();
+  home({
+   name: $("hName").textContent,
+   trackLabel: $("hTrack").textContent
+  });
+ });
+}
+
 function sendSup() {
+ if (supIn()) return sendSupIn();
  var n = $("sName").value.trim(), ph = $("sPhone").value.trim();
  if (n.length < 3) return alert("اكتب اسمك");
  if (ph.replace(/\D/g, "").length < 8) return alert("اكتب رقم موبايلك");
- var t = [ "السلام عليكم أستاذ رامي،", "أحتاج إلى مساعدة في منصة أينشتاين الخليج في الفيزياء.", "الاسم: " + n, "الموبايل: " + ph, "المشكلة: " + $("sType").value ];
+ var t = [ "السلام عليكم ورحمة الله،", "أحتاج إلى مساعدة في منصة أينشتاين الخليج في الفيزياء.", "الاسم: " + n, "الموبايل: " + ph, "المشكلة: " + $("sType").value ];
  var m = $("sMsg").value.trim();
  if (m) t.push("التفاصيل: " + m);
  t.push("سأرسل صورة المشكلة بعد هذه الرسالة.");
@@ -602,6 +655,14 @@ function render(r) {
 var ASKDATA = "";
 
 function askPick(inp) {
+ shrink(inp, function(d) {
+  ASKDATA = d.split(",")[1];
+  $("askPrev").src = d;
+  $("askPrev").classList.remove("hide");
+ });
+}
+
+function shrink(inp, cb) {
  var f = inp.files && inp.files[0];
  if (!f) return;
  var img = new Image, url = URL.createObjectURL(f);
@@ -612,10 +673,7 @@ function askPick(inp) {
   c.height = Math.round(img.height * k);
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
   URL.revokeObjectURL(url);
-  var d = c.toDataURL("image/jpeg", .75);
-  ASKDATA = d.split(",")[1];
-  $("askPrev").src = d;
-  $("askPrev").classList.remove("hide");
+  cb(c.toDataURL("image/jpeg", .75));
  };
  img.onerror = function() {
   alert("هذا الملف ليس صورة");
@@ -653,7 +711,15 @@ function askSend() {
 }
 
 function renderAsk(qs) {
- qs = (qs || []).slice().reverse();
+ var all = (qs || []).slice().reverse(), sp = all.filter(function(q) {
+  return String(q.note).indexOf(SUPTAG.trim()) === 0;
+ }).slice(0, 3);
+ qs = all.filter(function(q) {
+  return String(q.note).indexOf(SUPTAG.trim()) !== 0;
+ });
+ $("supList").innerHTML = sp.length ? '<div class="card" style="margin-top:12px"><h4 style="margin:0 0 4px;color:var(--navy)">رسائلك إلى الدعم</h4>' + sp.map(function(q) {
+  return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(String(q.note).slice(SUPTAG.length)) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">تم الرد</span>' + (q.reply ? '<div class="rep">' + esc(q.reply) + "</div>" : "") : '<span class="badge b-wait">بانتظار رد الدعم</span>') + "</div>";
+ }).join("") + "</div>" : "";
  $("askList").innerHTML = qs.length ? '<h4 style="margin:14px 0 4px;color:var(--navy)">أسئلتك</h4>' + qs.map(function(q) {
   return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(q.note) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">تم الرد</span>' + (q.reply ? '<div class="rep">' + esc(q.reply) + "</div>" : "") : '<span class="badge b-wait">بانتظار رد الأستاذ</span>') + "</div>";
  }).join("") : "";

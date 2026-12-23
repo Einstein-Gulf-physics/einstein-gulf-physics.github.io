@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "25";
+ var V = "26";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -988,9 +988,9 @@ function drawQ() {
  });
  var one = function(q) {
   var i = QS.indexOf(q), done = q.status === "تم الرد";
-  return '<div class="qi"><div><b>' + esc(q.name) + '</b> <span class="k">· ' + esc(lbl(q.track)) + " · " + esc(q.time) + "</span></div>" + '<div class="note">' + esc(q.note) + "</div>" + '<div class="acts"><button class="sm" onclick="qpic(this,' + i + ')">اعرض صورة السؤال</button>' + '<a class="sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + intl(q.phone) + '">واتساب الطالب</a></div><div class="pimg"></div>' + (done ? '<div class="rep">' + esc(q.reply || "تم الرد") + "</div>" : '<textarea placeholder="ردّك يظهر للطالب في صفحته (اختياري)"></textarea><div class="acts"><button class="sm" onclick="qdone(this,' + i + ')">تم الرد</button></div>') + "</div>";
+  return '<div class="qi"><div><b>' + esc(q.name) + '</b> <span class="k">· ' + esc(lbl(q.track)) + " · " + esc(q.time) + "</span></div>" + '<div class="note">' + (/^\[دعم\]/.test(q.note) ? '<b style="color:#a32d2d">مشكلة في المنصة: </b>' + esc(q.note.replace(/^\[دعم\]\s*/, "")) : esc(q.note)) + "</div>" + '<div class="acts"><button class="sm" onclick="qpic(this,' + i + ')">اعرض الصورة</button>' + '<a class="sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + intl(q.phone) + '">واتساب الطالب</a></div><div class="pimg"></div>' + (done ? '<div class="rep">' + esc(q.reply || "تم الرد") + "</div>" : '<textarea placeholder="ردّك يظهر للطالب في صفحته (اختياري)"></textarea><div class="acts"><button class="sm" onclick="qdone(this,' + i + ')">تم الرد</button></div>') + "</div>";
  };
- $("qbox").innerHTML = "<h2>أسئلة الطلبة" + (nw.length ? '<span class="nw">' + nw.length + " جديد</span>" : "") + "</h2>" + (nw.length ? nw.map(one).join("") : '<div class="k" style="color:#5a6b62">مفيش أسئلة جديدة</div>') + (dn.length ? '<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">' + (SHOWDONE ? "إخفاء" : "عرض") + " الأسئلة اللي اترد عليها (" + dn.length + ")</button>" + (SHOWDONE ? dn.map(one).join("") : "") : "");
+ $("qbox").innerHTML = "<h2>أسئلة الطلبة ورسائل الدعم" + (nw.length ? '<span class="nw">' + nw.length + " جديد</span>" : "") + "</h2>" + (nw.length ? nw.map(one).join("") : '<div class="k" style="color:#5a6b62">مفيش رسائل جديدة</div>') + (dn.length ? '<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">' + (SHOWDONE ? "إخفاء" : "عرض") + " اللي اترد عليه (" + dn.length + ")</button>" + (SHOWDONE ? dn.map(one).join("") : "") : "");
 }
 
 function qpic(b, i) {
