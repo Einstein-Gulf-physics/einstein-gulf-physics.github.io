@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "28";
+ var V = "29";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -105,7 +105,11 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
   <section id="box" class="hide">
     <button id="newMsg" class="hide" onclick="showNew()"></button>
-    <div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل الصوت والإشعارات</button></div>
+    <div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل الصوت والإشعارات</button>
+      <label class="see" style="display:block;text-align:center;margin:8px 0 0;cursor:pointer">اختار رنة من موبايلك<input id="tnFile" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav" style="display:none" onchange="tonePick(this)"></label>
+      <select id="tnFor" style="margin-top:8px"><option value="all">الرنة دي لكل التنبيهات</option><option value="msg">للرسايل بس</option><option value="s">لتسجيل طالب جديد بس</option><option value="p">لتسجيل ولي أمر بس</option></select>
+      <div id="tnMsg" style="color:#5a6b62;font-size:14px;margin-top:6px"></div>
+      <button class="lnk hide" id="tnDel" onclick="toneClear()">رجّع الرنة العادية</button></div>
     <div id="pendBox" class="card pend hide"></div>
     <div id="absBox" class="card hide" style="border:2px solid var(--bad)"></div>
     <div id="qbox" class="card qb"></div>
@@ -1026,8 +1030,114 @@ function newest(L) {
  }, 0);
 }
 
-function ding() {
+/* رنة الأستاذ محفوظة على جهازه هو بس، ومش بتترفع على الموقع */
+var TONES = {}, TSRC = null;
+
+function toneDb(fn) {
+ return new Promise(function(ok, no) {
+  var q = indexedDB.open("eg_tones", 1);
+  q.onupgradeneeded = function() {
+   q.result.createObjectStore("t");
+  };
+  q.onerror = no;
+  q.onsuccess = function() {
+   var x = q.result.transaction("t", "readwrite"), r = fn(x.objectStore("t"));
+   x.oncomplete = function() {
+    q.result.close();
+    ok(r && r.result);
+   };
+   x.onerror = x.onabort = no;
+  };
+ });
+}
+
+function toneUi(m) {
+ var N = {
+  msg: "الرسايل",
+  s: "الطالب الجديد",
+  p: "ولي الأمر"
+ }, k = Object.keys(N).filter(function(x) {
+  return TONES[x];
+ });
+ $("tnMsg").textContent = (m ? m + " " : "") + (k.length ? "رنتك شغالة لـ: " + k.map(function(x) {
+  return N[x];
+ }).join("، ") + "." : "");
+ $("tnDel").classList.toggle("hide", !k.length);
+}
+
+function toneLoad() {
+ [ "msg", "s", "p" ].forEach(function(k) {
+  toneDb(function(o) {
+   return o.get(k);
+  }).then(function(b) {
+   if (b) TONES[k] = b;
+   toneUi();
+  }).catch(function() {});
+ });
+}
+
+function tonePick(inp) {
+ var fl = inp.files && inp.files[0], w = $("tnFor").value;
+ inp.value = "";
+ if (!fl) return;
+ if (fl.size > 8e6) return toneUi("الملف كبير. اختار مقطع أقصر.");
+ sndWake();
+ var rd = new FileReader();
+ rd.onload = function() {
+  var buf = rd.result;
+  AC.decodeAudioData(buf.slice(0)).then(function() {
+   var ks = w === "all" ? [ "msg", "s", "p" ] : [ w ];
+   ks.forEach(function(k) {
+    TONES[k] = buf;
+   });
+   toneUi("تمام.");
+   ding(ks[0]);
+   return toneDb(function(o) {
+    ks.forEach(function(k) {
+     o.put(buf, k);
+    });
+   });
+  }).catch(function() {
+   toneUi("الملف ده مش شغال كصوت، جرّب ملف تاني.");
+  });
+ };
+ rd.readAsArrayBuffer(fl);
+}
+
+function toneClear() {
+ TONES = {};
+ toneDb(function(o) {
+  o.clear();
+ }).catch(function() {});
+ toneStop();
+ toneUi("رجعت الرنة العادية.");
+}
+
+function toneStop() {
+ try {
+  if (TSRC) TSRC.stop();
+ } catch (e) {}
+ TSRC = null;
+}
+
+document.addEventListener("pointerdown", toneStop);
+
+toneLoad();
+
+function ding(k) {
  if (!AC || AC.state !== "running") return;
+ var b = TONES[k || "msg"];
+ if (!b) return beep();
+ AC.decodeAudioData(b.slice(0)).then(function(d) {
+  toneStop();
+  TSRC = AC.createBufferSource();
+  TSRC.buffer = d;
+  TSRC.connect(AC.destination);
+  TSRC.start(0, 0, 15);
+ }).catch(beep);
+}
+
+function beep() {
  [ [ 880, 0 ], [ 1175, .18 ], [ 880, .5 ], [ 1175, .68 ] ].forEach(function(n) {
   var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + n[1];
   o.frequency.value = n[0];
@@ -1057,7 +1167,9 @@ function sndLabel() {
 
 function sndOn() {
  sndWake();
- setTimeout(ding, 150);
+ setTimeout(function() {
+  ding("msg");
+ }, 250);
  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(sndLabel); else sndLabel();
 }
 
@@ -1101,13 +1213,13 @@ function pollPend() {
    return !PKEY[k];
   });
   PKEY = now;
-  if (n.length) alertBar(now[n[0]] + (n.length > 1 ? " (ومعاه " + (n.length - 1) + ")" : ""), "pend");
+  if (n.length) alertBar(now[n[0]] + (n.length > 1 ? " (ومعاه " + (n.length - 1) + ")" : ""), "pend", n[0].charAt(0));
  });
 }
 
-function alertBar(m, kind) {
+function alertBar(m, kind, tone) {
  BAR = kind === "pend" || BAR === "pend" ? "pend" : "msg";
- ding();
+ ding(tone || "msg");
  $("newMsg").textContent = m + " · اضغط للعرض";
  $("newMsg").classList.remove("hide");
  try {
