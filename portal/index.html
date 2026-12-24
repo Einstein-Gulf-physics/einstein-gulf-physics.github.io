@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "38";
+ var V = "39";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -88,24 +88,23 @@ input[type=tel]{direction:ltr;text-align:right}
 .open{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:8px}
 .empty{color:var(--dim);text-align:center;padding:18px 0;font-weight:600}
 .viewbar{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;font-size:15px;padding:10px}.viewbar a{color:#1b4535}
-.lmap{padding:18px 0 4px}#labA.on{display:none}
-.mc{display:block;border:0;cursor:pointer;width:max-content;margin:0 auto;background:var(--navy);color:var(--gold);font:700 20px "El Messiri","Plex Arabic";padding:11px 26px 13px;border-radius:50%/60%}
-.wr{display:block;width:100%;height:46px;overflow:visible}
-.wr path{fill:none;stroke:var(--gold);stroke-width:3;vector-effect:non-scaling-stroke}
-.mr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mn{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:12px 6px 13px;font-family:"Plex Arabic","Arimo";cursor:pointer;text-align:center}
-.mn b{display:block;font-size:16px;line-height:1.45}.mn small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:3px}
-.mn .pic{display:block;width:84px;height:60px;margin:0 auto 6px;fill:var(--navy)}
+.unit{border:2px solid var(--navy);border-radius:8px;margin-bottom:12px;overflow:hidden}
+.uh{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:#fffaf0;color:var(--navy);font-family:"Plex Arabic","Arimo";padding:14px 13px;cursor:pointer;text-align:start}
+.uh b{display:block;font-size:18px;line-height:1.5}.uh small{display:block;font-size:14px;font-weight:600;direction:ltr;text-align:right}
+.uh i{font-style:normal;color:var(--gold);transition:transform .2s}.unit.on .uh{background:var(--navy);color:#fff}.unit.on .uh i{transform:rotate(180deg)}
+.ug{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;padding:14px 10px 12px;position:relative}
+.unit .ug::before{content:"";position:absolute;top:0;bottom:80px;left:50%;width:3px;margin-left:-1.5px;background:var(--gold)}
+.ut{position:relative;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:10px 5px 11px;font-family:"Plex Arabic","Arimo";cursor:pointer;text-align:center;text-decoration:none;display:block}
+.unit .ut::after{content:"";position:absolute;top:50%;width:15px;height:3px;margin-top:-1.5px;background:var(--gold)}.unit .ut.o1::after{left:-15px}.unit .ut.o2::after{right:-15px}
+.ut b{display:block;font-size:16px;line-height:1.45}.ut small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.ut small em{font-style:normal;color:var(--bad)}
+.ut.on{background:#eef4f0;box-shadow:inset 0 0 0 2px var(--gold)}
+.ut .pic{display:block;width:62px;height:44px;margin:0 auto 4px;fill:var(--navy)}
 .pic path{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pic .ln{stroke:#b98a2e;stroke-width:3}.pic .ds{stroke-width:1.3;stroke-dasharray:3 4;stroke:var(--dim)}.pic .mt{fill:#fff;stroke:var(--navy);stroke-width:2.4}
-.mn.on{background:#eef4f0;box-shadow:inset 0 0 0 2px var(--gold)}
-.un{border:2px solid var(--gold);border-radius:8px;margin-bottom:10px;overflow:hidden}
-.ub{display:block;width:100%;border:0;background:#fffaf0;color:var(--navy);font-family:"Plex Arabic","Arimo";padding:12px;cursor:pointer;text-align:center}
-.ub b{display:block;font-size:17px}.ub span{display:block;font-size:14px;font-weight:600}.ub small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}
-.ub.on{background:var(--navy);color:#fff}.ub.on small{color:#d9e4dd}
-.uc{padding:10px 10px 2px}.uc.hide{display:none}.uc .lf{background:#fff;border-color:var(--navy)}.uc .lf.no{border-color:var(--line)}
-.lf{display:block;border:2px solid var(--gold);border-radius:8px;padding:13px 12px;text-align:center;font-weight:800;font-size:16px;color:var(--navy);text-decoration:none;background:#fffaf0;margin-bottom:8px}
-.lf small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.lf.no{border:2px dashed var(--line);background:none;color:var(--dim)}
-@media (prefers-reduced-motion:no-preference){.wr path{stroke-dasharray:1;animation:mdr .55s ease-out both}@keyframes mdr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+.up{grid-column:1/-1;position:relative;z-index:1;background:#fff;border:2px solid var(--gold);border-radius:8px;padding:10px}
+.up .memo{margin:0}.up .memo button:last-child,.up .lf:last-child,.up .item:last-child{margin-bottom:0}
+.gen{border-top:2px solid var(--line);margin-top:4px}.gen .ug{gap:12px;padding:14px 0 4px}
+.lf{display:block;border:2px solid var(--navy);border-radius:8px;padding:12px;text-align:center;font-weight:800;font-size:16px;color:var(--navy);text-decoration:none;background:#fff;margin-bottom:8px}
+.lf small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.lf.no{border:2px dashed var(--line);color:var(--dim)}
 .term{border:1.5px solid var(--line);border-radius:8px;margin-top:14px;overflow:hidden}
 .th{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border:0;font:800 18px "Plex Arabic","Arimo";padding:13px 16px;cursor:pointer}
 .th span{color:var(--gold);transition:transform .2s}.th.on span{transform:rotate(180deg)}
@@ -217,28 +216,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div id="askList"></div>
     </div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb hide" id="t2">
-    <div id="memoBox" class="memo hide"></div>
-    <div id="t2soon" class="soon">قريبًا إن شاء الله</div>
-    <div id="t2box" class="hide">
-    <div class="grid">
-      <button class="tile" data-k="واجب" onclick="pick(this)">الواجبات<small id="c-واجب"></small></button>
-      <button class="tile" data-k="امتحان" onclick="pick(this)">الامتحانات<small id="c-امتحان"></small></button>
-      <button class="tile" data-k="مراجعة" onclick="pick(this)">المراجعات<small id="c-مراجعة"></small></button>
-      <button class="tile" data-k="درجاتي" onclick="pick(this)">درجاتي<small id="c-درجاتي"></small></button>
-    </div>
-    <div id="list" class="list"></div>
-    </div>
-    <a class="tile bank" id="bankA" href="bank.html" style="text-decoration:none">بنك الأسئلة<small>أسئلتك التي أخطأت فيها، وأسئلة الصف</small></a>
-    <button class="tile bank hide" id="labA" type="button" aria-expanded="false" onclick="mapT()">التعلّم التفاعلي<small>مسائل وتجارب تعملها بنفسك</small></button>
-    <div id="lmap" class="lmap hide">
-      <button type="button" class="mc" onclick="mapT()" aria-label="إغلاق التعلّم التفاعلي">التعلّم التفاعلي</button>
-      <svg class="wr" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 0C150 34 225 12 225 48"/><path pathLength="1" d="M150 0C150 34 75 12 75 48"/></svg>
-      <div class="mr">
-        <button type="button" class="mn" data-m="p" onclick="mapN(this)"><svg class="pic" viewBox="0 0 84 60" aria-hidden="true"><path d="M14 6v44h62" class="ax"/><path d="M14 50 68 12" class="ln"/><path d="M32 37H14M32 37v13M56 20H14M56 20v30" class="ds"/><circle cx="32" cy="37" r="3.6"/><circle cx="56" cy="20" r="3.6"/></svg><b>مسائل تفاعلية</b><small>حل المسألة خطوة بخطوة</small></button>
-        <button type="button" class="mn" data-m="l" onclick="mapN(this)"><svg class="pic" viewBox="0 0 84 60" aria-hidden="true"><path d="M20 12v36M64 12v12M64 36v12M20 12h16M48 12h16M20 48h44" class="ax"/><path d="M36 12l2-5 4 10 4-10 2 5" class="ln"/><path d="M56 24h16M60 36h8" class="ax"/><circle cx="20" cy="30" r="8" class="mt"/><path d="M17 34l6-8" class="ln"/></svg><b>مختبر أينشتاين الخليج</b><small>تجارب تفاعلية</small></button>
-      </div>
-      <div id="mlf"></div>
-    </div></div></div>
+    <div id="uBox"></div></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div><button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
     <div id="supList"></div>
     <button class="sup" type="button" onclick="openSup()">واجهتك مشكلة؟ تواصل مع سكرتارية المنصة</button>
@@ -517,7 +495,7 @@ function doLogin(e) {
  });
 }
 
-var DATA = null, CUR = "واجب";
+var DATA = null;
 
 function esc(t) {
  return String(t == null ? "" : t).replace(/[&<>"']/g, function(c) {
@@ -596,76 +574,159 @@ function renderT1(track) {
  if (track === "i11") track = "b11";
  renderWk(track);
  MAPK = track;
- $("labA").classList.toggle("hide", !track);
+ renderUnits();
 }
 
-/* خريطة التعلّم التفاعلي: الوحدات بترتيب التدريس، p المسائل، l تجارب المختبر */
-var MAPK = "", LMAP = {
+/* الوحدات بترتيب التدريس. re: كلمات تحدد وحدة الملزمة أو الواجب أو الامتحان من عنوانه ودرسه.
+   ما يخص وحدة واحدة يظهر داخلها، وما يخص أكثر من وحدة يظهر في «الشاملة». p المسائل، l التجارب */
+var MAPK = "", UN = {
  b12: [
-  { t: "الوحدة 4: المكثفات", p: [["توصيل المكثفات", "سؤال وزارة 2019-2020", "cap.html"]], l: [["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين الصفيحتين", "plates.html"]] },
-  { t: "الوحدة 5: التيار الكهربائي والمقاومة", p: [["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html", 4]] }
+  { no: /الوحدة (4|الرابعة)/, re: /مكثف|سعة/, t: "الوحدة 4: المكثفات", p: [["توصيل المكثفات", "سؤال وزارة 2019-2020", "cap.html"]], l: [["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين الصفيحتين", "plates.html"]] },
+  { no: /الوحدة (5|الخامسة)/, re: /تيار|مقاوم|أوم(?![\u0621-\u064a])/, t: "الوحدة 5: التيار الكهربائي والمقاومة", p: [["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html", 4]] }
  ],
  i12: [
-  { t: "النواة", e: "The Nucleus", l: [["عمر النصف", "Half-life", "half.html"]] },
-  { t: "الحركة في خط مستقيم", e: "Motion in a Straight Line" }
+  { no: /^$/, re: /نواة|نووي|عمر النصف|اضمحلال|إشعاع|nucle|half|decay/i, t: "النواة", e: "The Nucleus", l: [["عمر النصف", "Half-life", "half.html"]] },
+  { no: /^$/, re: /خط مستقيم|حركة|سرعة|تسارع|motion|veloc|accel/i, t: "الحركة في خط مستقيم", e: "Motion in a Straight Line" }
  ],
  b11: [
-  { t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation" },
-  { t: "الوحدة 11: الطاقة الحرارية", e: "Thermal Energy" },
-  { t: "الوحدة 12: حالات المادة", e: "States of Matter", l: [["التماسك والتلاصق", "Cohesion and Adhesion", "coh.html"]] }
+  { no: /الوحدة (10|العاشرة)/, re: /وحفظها|حفظ الطاقة|طاقة الوضع|الطاقة الحركية|تصادم|conservation|kinetic|potential/i, t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation" },
+  { no: /الوحدة (11|الحادية)/, re: /حراري|حرارة|انصهار|thermal|heat/i, t: "الوحدة 11: الطاقة الحرارية", e: "Thermal Energy" },
+  { no: /الوحدة (12|الثانية عشرة)/, re: /موائع|حالات المادة|تماسك|تلاصق|ضغط|طفو|fluid|matter|cohes|pressure/i, t: "الوحدة 12: حالات المادة", e: "States of Matter", l: [["التماسك والتلاصق", "Cohesion and Adhesion", "coh.html"]] }
  ]
+}, PIC = {
+ m: '<path d="M42 14c-7-5-17-6-28-5v38c11-1 21 0 28 5 7-5 17-6 28-5V9c-11-1-21 0-28 5z"/><path class="ln" d="M42 14v38"/>',
+ h: '<path d="M22 6h32l8 8v40H22z"/><path d="M30 22h24M30 31h24"/><path class="ln" d="M30 42h12"/>',
+ x: '<path d="M22 6h40v48H22z"/><path class="ln" d="M29 18l3 3 6-7M29 34l3 3 6-7"/><path d="M44 19h11M44 35h11M29 47h26"/>',
+ r: '<path d="M62 30a20 20 0 1 1-6-14"/><path d="M57 6v11H46"/><path class="ln" d="M42 20v11l8 5"/>',
+ p: '<path d="M14 6v44h62"/><path d="M14 50 68 12" class="ln"/><path d="M32 37H14M32 37v13M56 20H14M56 20v30" class="ds"/><circle cx="32" cy="37" r="3.6"/><circle cx="56" cy="20" r="3.6"/>',
+ l: '<path d="M20 12v36M64 12v12M64 36v12M20 12h16M48 12h16M20 48h44"/><path d="M36 12l2-5 4 10 4-10 2 5" class="ln"/><path d="M56 24h16M60 36h8"/><circle cx="20" cy="30" r="8" class="mt"/><path d="M17 34l6-8" class="ln"/>',
+ g: '<path d="M42 7l10 20 22 3-16 15 4 9-20-7-20 7 4-9L10 30l22-3z"/>',
+ b: '<path d="M12 18h60v34H12zM12 18l8-10h44l8 10"/><path class="ln" d="M34 30h16"/>'
+}, US = {
+ u: -1,
+ s: "",
+ g: ""
 };
 
-function mapT() {
- var o = $("lmap").classList.toggle("hide");
- $("labA").classList.toggle("on", !o);
- $("labA").setAttribute("aria-expanded", String(!o));
- $("mlf").innerHTML = "";
- [].forEach.call(document.querySelectorAll(".mn"), function(b) {
-  b.classList.remove("on");
+try {
+ US = JSON.parse(sessionStorage.getItem("eg_u") || "null") || US;
+} catch (e) {}
+
+/* رقم الوحدة، أو -1 إذا كان شاملًا لأكثر من وحدة */
+function unitOf(t) {
+ var u = UN[MAPK] || [], a;
+ t = String(t || "");
+ if (/شامل/.test(t)) return -1;
+ [ "no", "re" ].some(function(k) {
+  a = [];
+  u.forEach(function(x, i) {
+   if (x[k].test(t)) a.push(i);
+  });
+  return a.length;
  });
- if (!o) $("lmap").scrollIntoView({
-  behavior: "smooth",
-  block: "center"
- });
+ return a && a.length === 1 ? a[0] : -1;
 }
 
-function mapN(b) {
- var k = b.getAttribute("data-m"), x = k === "p" ? 225 : 75, w = { p: ["مسألة واحدة", "مسائل"], l: ["تجربة واحدة", "تجارب"] }[k];
- [].forEach.call(document.querySelectorAll(".mn"), function(z) {
-  z.classList.toggle("on", z === b);
- });
- $("mlf").innerHTML = '<svg class="wr" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M' + x + ' 0C' + x + ' 30 150 16 150 48"/></svg>' + (LMAP[MAPK] || []).map(function(u) {
-  var a = u[k] || [], n = a.reduce(function(c, y) {
-   return c + (y[3] || 1);
-  }, 0);
-  return '<div class="un"><button type="button" class="ub" aria-expanded="false" onclick="mapU(this)"><b>' + esc(u.t) + "</b>" + (u.e ? '<span dir="ltr">' + esc(u.e) + "</span>" : "") + "<small>" + (n ? n === 1 ? w[0] : n + " " + w[1] : "قريبًا إن شاء الله") + '</small></button><div class="uc hide">' + (a.length ? a.map(function(y) {
-   return '<a class="lf" href="' + y[2] + '">' + esc(y[0]) + "<small>" + esc(y[1]) + "</small></a>";
-  }).join("") : '<div class="lf no">قريبًا إن شاء الله</div>') + "</div></div>";
- }).join("");
- $("mlf").scrollIntoView({
+function uSet(k, v) {
+ if (k === "u") {
+  US.u = US.u === v ? -1 : v;
+  US.s = "";
+ } else US[k] = US[k] === v ? "" : v;
+ try {
+  sessionStorage.setItem("eg_u", JSON.stringify(US));
+ } catch (e) {}
+ renderUnits();
+ var el = document.querySelector(k === "u" ? ".unit.on" : k === "s" ? ".unit.on .up" : ".gen .up");
+ if (el) el.scrollIntoView({
   behavior: "smooth",
   block: "nearest"
  });
 }
 
-function mapU(b) {
- var o = !b.classList.contains("on");
- [].forEach.call(document.querySelectorAll(".ub"), function(z) {
-  var h = z === b && o;
-  z.classList.toggle("on", h);
-  z.setAttribute("aria-expanded", String(h));
-  z.nextElementSibling.classList.toggle("hide", !h);
- });
+function cnt(n, a, b, c) {
+ return n === 0 ? "قريبًا إن شاء الله" : n === 1 ? a : n === 2 ? b : n + " " + c;
 }
 
-function renderMemo(m) {
- var b = $("memoBox");
- m = m || [];
- b.classList.toggle("hide", !m.length);
- b.innerHTML = "<h3>الملازم</h3>" + m.map(function(x, i) {
-  return '<button type="button" onclick="openMemo(this,' + i + ')">' + esc(x.t) + "<small>PDF" + (x.s ? " · " + (x.s / 1048576).toFixed(1) + " ميجا" : "") + "</small></button>";
+/* a: قائمة الأيقونات [المفتاح، الاسم، الرسم، السطر الصغير، المحتوى، رابط] وتظهر محتويات الأيقونة تحت صفها */
+function tiles(a, k) {
+ var h = "", i, j, on;
+ for (i = 0; i < a.length; i += 2) {
+  on = "";
+  for (j = i; j < i + 2 && j < a.length; j++) {
+   var x = a[j], o = US[k] === x[0] && !x[5], c = 'class="ut o' + (j - i + 1) + (o ? " on" : "") + '"', b = '<svg class="pic" viewBox="0 0 84 60" aria-hidden="true">' + PIC[x[2]] + "</svg><b>" + x[1] + "</b><small>" + x[3] + "</small>";
+   h += x[5] ? "<a " + c + (x[5] === "#" ? "" : ' href="' + x[5] + '"') + ">" + b + "</a>" : '<button type="button" ' + c + ' aria-expanded="' + o + '" onclick="uSet(\'' + k + "','" + x[0] + "')\">" + b + "</button>";
+   if (o) on = '<div class="up">' + x[4]() + "</div>";
+  }
+  h += on;
+ }
+ return '<div class="ug">' + h + "</div>";
+}
+
+function renderUnits() {
+ var un = UN[MAPK] || [], items = DATA && DATA.items || [], memos = DATA && DATA.memos || [];
+ items.forEach(function(i) {
+  i.un = unitOf(i.title + " " + (i.lesson || ""));
+ });
+ memos.forEach(function(m) {
+  m.un = unitOf(m.t);
+ });
+ function no() {
+  return '<div class="lf no">قريبًا إن شاء الله</div>';
+ }
+ function of(u, type) {
+  return items.filter(function(i) {
+   return i.un === u && i.type === type;
+  });
+ }
+ function it(u, type, key, name, pic, w) {
+  var l = of(u, type), left = l.filter(function(i) {
+   return !i.done && i.state !== "closed";
+  }).length, late = type === "واجب" ? l.filter(function(i) {
+   return !i.done && i.late;
+  }).length : 0;
+  return [ key, name, pic, !l.length ? "قريبًا إن شاء الله" : left ? left + " لم يتم تسليمه" + (late ? " <em>(" + late + " متأخر)</em>" : "") : "تم تسليم الكل", function() {
+   return l.length ? itemsHtml(l, type) : no();
+  } ];
+ }
+ function me(u) {
+  var l = memos.filter(function(m) {
+   return m.un === u;
+  });
+  return [ "m", "الملازم", "m", cnt(l.length, "ملزمة واحدة", "ملزمتان", "ملازم"), function() {
+   return l.length ? '<div class="memo">' + l.map(function(x) {
+    return '<button type="button" onclick="openMemo(this,' + memos.indexOf(x) + ')">' + esc(x.t) + "<small>PDF" + (x.s ? " · " + (x.s / 1048576).toFixed(1) + " ميجا" : "") + "</small></button>";
+   }).join("") + "</div>" : no();
+  }, null, l.length ];
+ }
+ function ex(l, key, name, w) {
+  l = l || [];
+  var n = l.reduce(function(c, y) {
+   return c + (y[3] || 1);
+  }, 0);
+  return [ key, name, key, cnt(n, w[0], w[1], w[2]), function() {
+   return l.length ? l.map(function(y) {
+    return '<a class="lf" href="' + y[2] + '">' + esc(y[0]) + "<small>" + esc(y[1]) + "</small></a>";
+   }).join("") : no();
+  } ];
+ }
+ var h = un.map(function(u, i) {
+  var o = US.u === i;
+  return '<div class="unit' + (o ? " on" : "") + '"><button type="button" class="uh" aria-expanded="' + o + '" onclick="uSet(\'u\',' + i + ')"><span><b>' + esc(u.t) + "</b>" + (u.e ? "<small>" + esc(u.e) + "</small>" : "") + "</span><i>▼</i></button>" + (o ? tiles([ me(i), it(i, "واجب", "h", "الواجبات", "h"), it(i, "امتحان", "x", "الامتحانات", "x"), it(i, "مراجعة", "r", "المراجعات", "r"), ex(u.p, "p", "مسائل تفاعلية", [ "مسألة واحدة", "مسألتان", "مسائل" ]), ex(u.l, "l", "مختبر أينشتاين الخليج", [ "تجربة واحدة", "تجربتان", "تجارب" ]) ], "s") : "") + "</div>";
  }).join("");
+ var g = [ it(-1, "امتحان", "gx", "امتحانات شاملة", "x"), it(-1, "واجب", "gh", "واجبات شاملة", "h") ], dn = items.filter(function(i) {
+  return i.done;
+ });
+ if (of(-1, "مراجعة").length) g.push(it(-1, "مراجعة", "gr", "مراجعات شاملة", "r"));
+ if (me(-1)[6]) {
+  var m = me(-1);
+  m[0] = "gm";
+  m[1] = "ملازم أخرى";
+  g.push(m);
+ }
+ g.push([ "gg", "درجاتي", "g", dn.length ? cnt(dn.length, "درجة واحدة", "درجتان", "درجات") : "لا يوجد بعد", function() {
+  return dn.length ? itemsHtml(dn, "درجاتي") : '<div class="empty">لا توجد درجات بعد</div>';
+ } ], [ "gb", "بنك الأسئلة", "b", "أسئلتك التي أخطأت فيها، وأسئلة الصف", null, VIEWDATA ? "#" : "bank.html" ]);
+ $("uBox").innerHTML = h + '<div class="gen">' + tiles(g, "g") + "</div>";
 }
 
 function openMemo(b, i) {
@@ -726,16 +787,12 @@ function openPart(b, id, k) {
 
 function render(r) {
  DATA = r;
- renderMemo(r.memos);
  renderAsk(r.questions);
  var nw = r.news || [];
  $("newsBox").innerHTML = "<h3>إعلانات الأستاذ رامي عبد الفتاح</h3>" + nw.map(function(a) {
   return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + "</div>";
  }).join("");
  $("newsBox").classList.toggle("hide", !nw.length);
- var has = (r.items || []).length > 0;
- $("t2soon").classList.toggle("hide", has || !$("memoBox").classList.contains("hide"));
- $("t2box").classList.toggle("hide", !has);
  $("absWarn").classList.toggle("hide", !r.absWarn);
  $("absWarn").innerHTML = r.absWarn ? '<h3>إنذار غياب</h3><p style="margin:0;line-height:1.8">عدد غياباتك المحسوبة بدون عذر مقبول: ' + esc(r.absWarn) + ". غياب واحد آخر بدون عذر يؤدي إلى إيقاف حسابك حتى يتم التواصل مع ولي الأمر. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا.</p>" : "";
  var pa = r.parentAcc, pb = $("parBox");
@@ -748,22 +805,7 @@ function render(r) {
   return "<li>" + (x.done ? "تم تسليم واجب «" + esc(x.title) + "» متأخرًا " + dayWord(x.days) + (d ? " (آخر موعد كان " + d + ")" : "") : "لم يتم تسليم واجب «" + esc(x.title) + "»" + (d ? "، وكان آخر موعد لتسليمه " + d : "") + " (متأخر " + dayWord(x.days) + ")") + "</li>";
  }).join("");
  $("warnBox").classList.toggle("hide", !w.length);
- [ "واجب", "امتحان", "مراجعة" ].forEach(function(k) {
-  var all = r.items.filter(function(i) {
-   return i.type === k;
-  }), left = all.filter(function(i) {
-   return !i.done && i.state !== "closed";
-  }).length;
-  var late = k === "واجب" ? w.filter(function(x) {
-   return !x.done;
-  }).length : 0;
-  $("c-" + k).innerHTML = all.length ? (left ? left + " لم يتم تسليمه" : "تم تسليم الكل ") + (late ? " <b>" + late + "</b>" : "") : "لا يوجد بعد";
- });
- var g = r.items.filter(function(i) {
-  return i.done;
- }).length;
- $("c-درجاتي").textContent = g ? g + " درجة" : "لا يوجد بعد";
- show_(CUR);
+ renderUnits();
 }
 
 var ASKDATA = "";
@@ -841,11 +883,6 @@ function bankT(b) {
  b.classList.toggle("on");
 }
 
-function pick(b) {
- CUR = b.getAttribute("data-k");
- show_(CUR);
-}
-
 function devId() {
  var d = load("eg_dev");
  if (!d) {
@@ -908,21 +945,8 @@ function solHtml(i) {
  }).join("") + "</div>";
 }
 
-function show_(k) {
- [].forEach.call(document.querySelectorAll(".tile"), function(t) {
-  t.classList.toggle("on", t.getAttribute("data-k") === k);
- });
- var items = DATA ? DATA.items : [];
- var list = k === "درجاتي" ? items.filter(function(i) {
-  return i.done;
- }) : items.filter(function(i) {
-  return i.type === k;
- });
- if (!list.length) {
-  $("list").innerHTML = '<div class="empty">' + (k === "درجاتي" ? "لا توجد درجات بعد" : "لا يوجد شيء هنا بعد") + "</div>";
-  return;
- }
- $("list").innerHTML = list.map(function(i) {
+function itemsHtml(list, k) {
+ return list.map(function(i) {
   var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · قيد التصحيح</span>' : '<span class="badge b-ok">تم التسليم · ' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.state === "closed" ? '<span class="badge b-late">انتهى وقت الامتحان</span>' : i.state === "early" ? '<span class="badge b-wait">يبدأ يوم ' + esc(dmy(i.open)) + " الساعة " + esc(i.open.slice(11)) + " بتوقيت الإمارات" + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
   var late2 = i.done && i.late ? ' <span class="badge b-late">تم التسليم متأخرًا ' + dayWord(i.late) + "</span>" : "";
   var url = i.exam ? "exam.html?id=" + encodeURIComponent(i.id) : i.url;
@@ -967,7 +991,6 @@ if (VIEWDATA) {
  document.body.insertBefore(vb, document.body.firstChild);
  document.querySelector(".out").classList.add("hide");
  $("askForm").classList.add("hide");
- $("bankA").removeAttribute("href");
  renderT1({
   "12 متقدم بريدج": "b12",
   "12 متقدم إنسباير": "i12",
