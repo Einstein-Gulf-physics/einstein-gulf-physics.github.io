@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "63";
+ var V = "64";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -43,6 +43,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 .sum span{background:#eef4f0;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
 .st{padding:0 14px}.st.on{padding-bottom:14px}.st .top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:12px 0;margin:0;text-align:start;color:inherit;cursor:pointer;min-height:56px}.st .stR{display:flex;align-items:center;gap:8px;flex:none}.st .stR i{font-style:normal;color:var(--gold);font-size:13px}.st.on .stR i{transform:rotate(180deg)}.st .stH{font-size:13px;font-weight:700;color:var(--bad)}.st>.ok2,.st>button:not(.top){margin-bottom:12px}
 .cls{background:#fff;border:1.5px solid var(--navy);border-radius:8px;margin-bottom:10px;overflow:hidden}.ch{display:flex;align-items:center;gap:8px;width:100%;min-height:64px;padding:10px 14px;border:0;background:none;text-align:start;color:var(--ink);cursor:pointer}.ch span{flex:1}.ch b{display:block;font-size:17px;color:var(--navy)}.ch small{color:var(--dim);font-size:14px;font-weight:600}.ch em{font-style:normal;font-size:12px;font-weight:700;background:#fff3cf;color:#7a5a00;border-radius:8px;padding:2px 8px}.ch i{font-style:normal;font-size:13px;color:var(--gold)}.cls.on .ch{background:var(--navy);color:#fff}.cls.on .ch b{color:#fff}.cls.on .ch small{color:#e2c07a}.cls.on .ch i{transform:rotate(180deg)}.cb{padding:10px 8px 2px;background:var(--paper)}.cb .st{margin-bottom:8px}.cb .st .k{direction:rtl}
+details.mm{padding:4px 14px;margin-bottom:8px;box-shadow:none}details.mm[open]{padding-bottom:12px}
 details.labs>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:40px}details.labs>summary::-webkit-details-marker{display:none}details.labs>summary h2{margin:0!important}details.labs>summary i{font-style:normal;color:var(--gold);font-size:13px}details.labs[open]>summary i{transform:rotate(180deg)}
 .st .n{font-weight:800;font-size:17px}
 .st .k{font-size:13px;color:var(--dim)}
@@ -159,7 +160,6 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div id="sum" class="sum"></div>
     </div>
     <div id="list"></div>
-    <div class="card"><h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">الملازم المرفوعة</h2><div id="memoT"></div></div>
     <div class="card"><h2 style="margin:0 0 6px;font-size:18px;color:var(--navy)">أرشيف آخر الفصل</h2>
       <div style="color:#5a6b62;font-size:14px;line-height:1.7">استخدمه مرة واحدة بس في آخر كل فصل. الدرجات والحضور والواجبات اللي خلص ميعادها بتتنقل لملف أرشيف في الـ Drive بتاعك، والمنصة بتفضى للفصل الجديد. حسابات الطلبة وأولياء الأمور بتفضل زي ما هي.</div>
       <input id="arcName" placeholder="مثلًا: الفصل الدراسي الثاني 2026-2027" style="margin-top:8px">
@@ -277,7 +277,7 @@ function go() {
   drawAbs();
   drawAnn();
   drawStats();
-  drawMemos();
+  draw();
   $("lock").classList.add("hide");
   $("box").classList.remove("hide");
   draw();
@@ -786,7 +786,7 @@ function draw() {
    }), w = M.filter(function(s) {
     return s.status === "بانتظار الموافقة";
    }).length, o = CLS === c, n = M.length;
-   return '<div class="cls' + (o ? " on" : "") + '"><button type="button" class="ch" aria-expanded="' + o + '" onclick="clsTog(\'' + esc(c) + '\')"><span><b>' + esc(c) + "</b><small>" + (n ? n === 1 ? "طالب واحد" : n === 2 ? "طالبان" : n + (n < 11 ? " طلاب" : " طالبًا") : "لا يوجد طلاب بعد") + "</small></span>" + (w ? "<em>بانتظار الموافقة: " + w + "</em>" : "") + "<i>▼</i></button>" + (o ? '<div class="cb">' + (body || '<div style="text-align:center;color:#5a6b62;padding:14px">لا يوجد طلاب بعد</div>') + "</div>" : "") + "</div>";
+   return '<div class="cls' + (o ? " on" : "") + '"><button type="button" class="ch" aria-expanded="' + o + '" onclick="clsTog(\'' + esc(c) + '\')"><span><b>' + esc(c) + "</b><small>" + (n ? n === 1 ? "طالب واحد" : n === 2 ? "طالبان" : n + (n < 11 ? " طلاب" : " طالبًا") : "لا يوجد طلاب بعد") + "</small></span>" + (w ? "<em>بانتظار الموافقة: " + w + "</em>" : "") + "<i>▼</i></button>" + (o ? '<div class="cb">' + memoHtml(c) + (body || '<div style="text-align:center;color:#5a6b62;padding:14px">لا يوجد طلاب بعد</div>') + "</div>" : "") + "</div>";
   }).join("");
  };
  if (!flat) {
@@ -862,30 +862,36 @@ function post1(o) {
  });
 }
 
-var MEMO = [], MLOG = {};
+var MEMO = [], MLOG = {}, MOP = false;
 
-function drawMemos() {
- var T = [ "12 متقدم بريدج", "12 متقدم إنسباير", "11 متقدم" ];
- $("memoT").innerHTML = T.map(function(t) {
-  var M = MEMO.filter(function(m) {
-   return m.track === t && m.visible;
-  }), st = ALL.filter(function(s) {
-   return lbl(s.track) === t && s.status === "موافق";
+function cnt(n) {
+ return n === 1 ? "طالب واحد" : n === 2 ? "طالبان" : n + (n < 11 ? " طلاب" : " طالبًا");
+}
+
+function memoHtml(t) {
+ var M = MEMO.filter(function(m) {
+  return m.track === t && m.visible;
+ }), st = ALL.filter(function(s) {
+  return lbl(s.track) === t && s.status === "موافق";
+ });
+ var nm = function(L) {
+  return '<div class="hide dl"><ol>' + L.join("") + "</ol></div>";
+ }, bt = function(x) {
+  return '<button class="sm" style="margin:6px 0 0 6px" onclick="this.nextElementSibling.classList.toggle(\'hide\')">' + x + "</button>";
+ };
+ return '<details class="card labs mm"' + (MOP ? " open" : "") + ' ontoggle="MOP=this.open"><summary><h2 style="font-size:16px;color:var(--navy)">الملازم' + (M.length ? " (" + M.length + ")" : "") + "</h2><i>▼</i></summary>" + (M.length ? M.map(function(m) {
+  var L = MLOG[m.n] || {}, yes = st.filter(function(s) {
+   return L[s.phone];
+  }), no = st.filter(function(s) {
+   return !L[s.phone];
   });
-  return '<div style="margin:10px 0"><b style="color:#1b4535">' + t + "</b>" + (M.length ? M.map(function(m) {
-   var L = MLOG[m.n] || {}, yes = st.filter(function(s) {
-    return L[s.phone];
-   }), no = st.filter(function(s) {
-    return !L[s.phone];
-   });
-   return '<div class="qi"><b>' + esc(m.t) + '</b><div class="k">' + (m.ready ? "داونلود: " + yes.length + " من " + st.length + " طالب" : "لسه بتتجهز") + '</div><div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div><div class="dl">' + (yes.length ? '<b>الطلاب الذين عملوا داونلود:</b><ol>' + yes.map(function(s) {
-    var c = L[s.phone][0];
-    return "<li>" + esc(s.name) + "<small>" + (c === 1 ? "مرة واحدة" : c === 2 ? "مرتين" : c + (c < 11 ? " مرات" : " مرة")) + " · آخر مرة " + esc(L[s.phone][1]) + "</small></li>";
-   }).join("") + "</ol>" : "لا يوجد داونلود بعد") + '</div>' + (no.length ? '<button class="sm" onclick="this.nextElementSibling.classList.toggle(\'hide\')">لم يعملوا داونلود (' + no.length + ')</button><div class="hide miss">' + no.map(function(s) {
-    return esc(s.name);
-   }).join("، ") + "</div>" : "") + "</div>";
-  }).join("") : '<div style="color:#5a6b62;font-size:14px">لا يوجد ملازم</div>') + "</div>";
- }).join("");
+  return '<div class="qi"><b>' + esc(m.t) + "</b>" + (m.ready ? "" : '<div class="k">لسه بتتجهز</div>') + '<div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div>' + (yes.length ? bt("أخدوا الملزمة: " + cnt(yes.length)) + nm(yes.map(function(s) {
+   var c = L[s.phone][0];
+   return "<li>" + esc(s.name) + "<small>" + (c === 1 ? "مرة واحدة" : c === 2 ? "مرتين" : c + (c < 11 ? " مرات" : " مرة")) + " · آخر مرة " + esc(L[s.phone][1]) + "</small></li>";
+  })) : "") + (no.length ? bt("لسه ما أخدوهاش: " + cnt(no.length)) + nm(no.map(function(s) {
+   return "<li>" + esc(s.name) + "</li>";
+  })) : "") + "</div>";
+ }).join("") : '<div style="color:#5a6b62;font-size:14px">لا يوجد ملازم</div>') + "</details>";
 }
 
 function memoOpen(b, i) {
@@ -1491,7 +1497,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "63" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "64" + (m[2] || ""));
 }, true);
 </script>
 </body>
