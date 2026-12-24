@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "55";
+ var V = "56";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -118,7 +118,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div style="color:#5a6b62;font-size:14px;line-height:1.7">هذه القائمة لك وحدك لتجربة المسائل والتجارب.</div>
       <h3 class="lg">12 متقدم بريدج</h3>
       <div class="lu"><b>الوحدة 4: المكثفات</b><a href="plates.html#teacher">المكثف متوازي اللوحين<small>مختبر أينشتاين الخليج</small></a><a href="graph4.html#teacher">شحنة المكثف وفرق الجهد<small>مسائل تفاعلية · رسم بياني</small></a><a href="capcd.html#teacher">المكثف متوازي اللوحين: المساحة المشتركة<small>مسائل تفاعلية</small></a><a href="capsw.html#teacher">مكثفان ومفتاح<small>مسائل تفاعلية · سؤال وزارة 2018-2019</small></a><a href="cap.html#teacher">توصيل المكثفات<small>مسائل تفاعلية · سؤال وزارة</small></a></div>
-      <div class="lu"><b>الوحدة 5: التيار الكهربائي والمقاومة</b><a href="clay.html#teacher">سحب السلك وإعادة تشكيله<small>مختبر أينشتاين الخليج</small></a><a href="tube.html#teacher">مقاومة الأسطوانة الجوفاء<small>مختبر أينشتاين الخليج</small></a><a href="area.html#teacher">الشحنة الكلية من منحنى التيار والزمن<small>مسائل تفاعلية</small></a><a href="lab.html#teacher">التمثيل البياني: المقاومة وقانون أوم<small>مسائل تفاعلية</small></a></div>
+      <div class="lu"><b>الوحدة 5: التيار الكهربائي والمقاومة</b><a href="clay.html#teacher">سحب السلك وإعادة تشكيله<small>مختبر أينشتاين الخليج</small></a><a href="tube.html#teacher">مقاومة الأسطوانة الجوفاء<small>مختبر أينشتاين الخليج</small></a><a href="area.html#teacher">الشحنة الكلية من منحنى التيار والزمن<small>مسائل تفاعلية</small></a><a href="lab.html#teacher">التمثيل البياني: المقاومة وقانون أوم<small>مسائل تفاعلية</small></a><a href="slope.html#teacher">المقارنة بين سلكين من الرسم البياني<small>مسائل تفاعلية</small></a></div>
       <h3 class="lg">12 متقدم إنسباير</h3>
       <div class="lu"><b>النواة</b><a href="half.html#teacher">عمر النصف<small>مختبر أينشتاين الخليج</small></a></div>
       <h3 class="lg">11 متقدم</h3>
@@ -1422,8 +1422,8 @@ if ("serviceWorker" in navigator) {
 <script>
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "55" + (m[2] || ""));
+  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|slope|tube)\.html(#.*)?$/);
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "56" + (m[2] || ""));
 }, true);
 </script>
 </body>

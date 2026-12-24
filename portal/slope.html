@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="author" content="الأستاذ رامي عبد الفتاح">
+<meta name="theme-color" content="#1b4535">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="lab.css?v=8">
+<title>مختبر أينشتاين الخليج · منصة أينشتاين الخليج في الفيزياء</title>
+<style>
+main section{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}main section>h3{margin:0 0 6px;font:700 19px "El Messiri","Plex Arabic",serif;color:var(--g)}
+main section.idea{background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:12px 14px;margin-top:6px}main section p{margin:0 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.two>div{border-top:3px solid #c8693c;padding-top:8px;text-align:center}.two>div+div{border-color:#2f7d9c}
+.up{color:#a9512a}.dn{color:#236680}.nar{max-width:560px}
+.mw{display:grid;grid-template-columns:104px 1fr 48px 54px;gap:8px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}
+.mw u{display:block;height:12px;background:#e6eae7;border-radius:3px;overflow:hidden;text-decoration:none}.mw u i{display:block;height:100%}.mw b{text-align:left}.mw em{font-style:normal;font-size:14px;white-space:nowrap}
+.as{font-family:"Plex Arabic",sans-serif;font-style:normal;font-size:.68em}.stp[hidden]{display:none}.res .fr{vertical-align:middle}.eq .res:has(.fr){border:2px solid var(--gold);border-radius:6px;padding:3px 6px;display:inline-flex;text-decoration:none}
+.sl{font:700 16px "Plex Arabic",sans-serif}.sq{margin:4px 0 2px!important;font-size:1.15em;display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}.sq svg{width:.62em;height:1.32em;flex:none;overflow:visible}.sq path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:miter;vector-effect:non-scaling-stroke}.sq>span{border-top:1.6px solid currentColor;height:1.32em;line-height:1.32em;padding:0 .14em 0 .06em;margin:0!important;box-sizing:border-box}
+.pk{display:flex;gap:8px;margin-top:8px}.pk button{flex:1;min-height:46px;border:1.5px solid #c8693c;border-radius:8px;background:#fff;color:#a9512a;font:700 16px "Plex Arabic",sans-serif}.pk button+button{border-color:#2f7d9c;color:#236680}.pk .on{background:#c8693c;color:#fff}.pk button+.on{background:#2f7d9c;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="bas">بسم الله الرحمن الرحيم</div>
+  <h1>مختبر أينشتاين الخليج</h1>
+  <p>إذا ما تقدر ترفع راس أهلك… لا تنزّله.</p>
+</header>
+<div id="gate" class="gate">لحظة…</div>
+<main id="lab" hidden>
+  <h2 class="tt">المقارنة بين سلكين من الرسم البياني</h2>
+  <section class="idea"><h3>الفكرة</h3>
+    <p><b>المقارنة بيانيًا بين موصلين تكون بالمقارنة بين ميل كل خط مستقيم.</b></p>
+    <div class="two">
+      <div><p>من الزاوية</p><div class="eq"><span><bdi class="sl">الميل</bdi></span><span>=</span><span>tan <i>θ</i></span></div><p><span class="m"><i>θ</i></span> هي الزاوية بين الخط البياني والمحور الأفقي.</p></div>
+      <div><p>من نقطتين على الخط</p><div class="eq"><span><bdi class="sl">الميل</bdi></span><span>=</span><span><span class="fr"><span><i>y</i><sub>2</sub> − <i>y</i><sub>1</sub></span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span></span></div></div>
+    </div>
+  </section>
+  <section id="prob"><h3>المسألة</h3>
+    <p class="src" style="margin:0 0 8px">نفس فكرة س8 في الملزمة · صفحة 15</p>
+    <p class="q">سلكان طويلان <span class="m">x</span> و<span class="m">y</span> من النحاس ومختلفان في السمك، ويمكن تغيير الطول المأخوذ من كل منهما. الشكل البياني المقابل يمثل العلاقة بين المقاومة <span class="m">(<i>R</i>)</span> والطول <span class="m">(<i>L</i>)</span> المأخوذ من كل سلك. احسب النسبة بين مساحتي مقطعي السلكين <span class="m"><span class="fr"><span><i>A</i><sub>x</sub></span><span><i>A</i><sub>y</sub></span></span></span>.</p>
+    <div class="grid"><div class="lft"><div class="paper"><svg id="v" viewBox="0 0 364 300" role="img" aria-label="خطان من نقطة الأصل: السلك y يصنع 30 درجة مع المحور الأفقي، وبين السلكين 15 درجة"></svg></div>
+      <div class="pk"><button type="button" id="kx">زاوية السلك <span class="m">x</span></button><button type="button" id="ky">زاوية السلك <span class="m">y</span></button></div></div>
+    <div><div class="box">
+      <p>السلكان من النحاس، إذن المقاومة النوعية <span class="m"><i>ρ</i></span> متساوية.</p>
+      <div class="stp st" hidden><p><b>الميل</b></p><div class="eq"><span><i>R</i></span><span>=</span><span><span class="fr"><span><i>ρ</i>&nbsp;<i>L</i></span><span><i>A</i></span></span></span></div><div class="eq"><span><bdi class="sl">الميل</bdi></span><span>=</span><span><span class="fr"><span><i>R</i></span><span><i>L</i></span></span></span><span>=</span><span><span class="fr"><span><i>ρ</i></span><span><i>A</i></span></span></span></div><div class="eq"><span>tan <i>θ</i></span><span>=</span><span><span class="fr"><span><i>ρ</i></span><span><i>A</i></span></span></span></div></div>
+      <div class="stp st" hidden><p>المساحة تتناسب عكسيًا مع الميل.</p><div class="eq"><span><span class="fr"><span><i>A</i><sub>x</sub></span><span><i>A</i><sub>y</sub></span></span></span><span>=</span><span><span class="fr"><span>tan <i>θ</i><sub>y</sub></span><span>tan <i>θ</i><sub>x</sub></span></span></span></div></div>
+      <div class="stp st" data-k="y" hidden><p><b>السلك <span class="m">y</span></b> مع المحور الأفقي</p><div class="eq"><span><i>θ</i><sub>y</sub></span><span>=</span><span>30°</span></div></div>
+      <div class="stp st" data-k="x" hidden><p><b>السلك <span class="m">x</span></b> مع المحور الأفقي. الزاوية <span class="m">15°</span> بين السلكين، فنجمعها مع <span class="m">30°</span>.</p><div class="eq"><span><i>θ</i><sub>x</sub></span><span>=</span><span>30° + 15°</span><span>=</span><span>45°</span></div></div>
+      <div class="stp st" hidden><div class="eq"><span><span class="fr"><span><i>A</i><sub>x</sub></span><span><i>A</i><sub>y</sub></span></span></span><span>=</span><span><span class="fr"><span>tan 30°</span><span>tan 45°</span></span></span><span>=</span><span><span class="res"><span class="fr"><span>1</span><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5L2.8 11L5.6 19L9.6 0.8H10"/></svg><span>3</span></span></span></span></span></span></div></div>
+      <button type="button" class="btn" id="nx">الخطوة التالية</button></div>
+      <a class="bk" id="bk" href="/portal/">العودة إلى صفحتي</a></div></div>
+  </section>
+</main>
+<footer>منصة أينشتاين الخليج في الفيزياء · الأستاذ رامي عبد الفتاح</footer>
+<script src="msg.js?v=6"></script>
+<script src="portal.js?v=15"></script>
+<script src="labgate.js?v=4" data-track="b12" data-label="12 متقدم بريدج" data-src="slope.js?v=1"></script>
+</body>
+</html>
