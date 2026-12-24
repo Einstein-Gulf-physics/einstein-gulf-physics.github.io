@@ -1,4 +1,4 @@
-/* تجربة المكثف: غلق المفتاح، ثم إزاحة B لأسفل، ثم تقريبها، والبطارية متصلة طوال الوقت */
+/* تجربة المكثف: يحرّك الطالب الصفيحة B مباشرة ويرى أثر ذلك، والحل مكتوب تحت التجربة. البطارية متصلة طوال الوقت */
 (function () {
   function $(i) { return document.getElementById(i); }
   function m(s) { return '<span class="m">' + s + "</span>"; }
@@ -48,63 +48,19 @@
     function r(n, v, x, k) { return '<div class="mr2 ' + (k || "") + '"><span>' + n + "</span><u><i style=\"width:" + (100 * v).toFixed(1) + '%"></i></u>' + m(x) + "</div>"; }
     $("mt").innerHTML = r("المساحة المشتركة", a / 100, a.toFixed(0) + " cm²") + r("المسافة " + m("<i>d</i>"), S.d / 4, S.d.toFixed(1) + " mm") + r("السعة " + m("<i>C</i>"), c / cm, (c * 1e12).toFixed(1) + " pF") + r("فرق الجهد " + m("Δ<i>V</i>"), S.on ? 1 : 0, S.on ? "12 V" : "0 V") + r("الشحنة " + m("<i>q</i>"), S.on ? c / cm : 0, S.on ? (c * VB * 1e12).toFixed(0) + " pC" : "0 pC", "q");
   }
-  function ctl(v, h) {
-    $("ctl").innerHTML = '<div class="sld' + (v ? "" : " off") + '"><b>إزاحة الصفيحة B إلى أعلى أو أسفل</b><input id="sv" type="range" min="0" max="8" step="0.5" value="' + S.s + '"' + (v ? "" : " disabled") + ' aria-label="إزاحة الصفيحة B إلى أعلى أو أسفل"><div><span>أعلى</span><span>أسفل</span></div></div>' +
-      '<div class="sld' + (h ? "" : " off") + '"><b>إزاحة الصفيحة B إلى اليسار أو اليمين</b><input id="sh" type="range" min="1" max="4" step="0.1" value="' + S.d + '"' + (h ? "" : " disabled") + ' aria-label="إزاحة الصفيحة B إلى اليسار أو اليمين"><div><span dir="rtl">يسار: تقترب من A</span><span>يمين: تبتعد</span></div></div>';
-    $("sv").oninput = function () { S.s = +this.value; draw(); if (S.f) S.f(); };
-    $("sh").oninput = function () { S.d = +this.value; draw(); if (S.f) S.f(); };
+  /* كل مؤشر يبدأ من الوضع الأصلي، وتحريك أحدهما يعيد الآخر إلى مكانه ليظهر أثر تغيير واحد فقط */
+  function ctl() {
+    function sl(id, t, a, b, mn, mx, st, v) { return '<div class="sld"><b>' + t + '</b><input id="' + id + '" type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + v + '" aria-label="' + t + '"><div><span dir="rtl">' + a + '</span><span dir="rtl">' + b + '</span></div></div><p class="efx" id="' + id + 'e"></p>'; }
+    $("ctl").innerHTML = sl("sv", "حرّك الصفيحة B إلى أسفل", "الوضع الأصلي", "أسفل", 0, 8, 0.5, 0) + sl("sh", "حرّك الصفيحة B إلى اليسار أو اليمين", "يسار: تقترب من A", "يمين: تبتعد", 1, 4, 0.1, 2.5);
+    $("sv").oninput = function () { S.s = +this.value; S.d = 2.5; $("sh").value = 2.5; draw(); tell(); };
+    $("sh").oninput = function () { S.d = +this.value; S.s = 0; $("sv").value = 0; draw(); tell(); };
   }
-  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function opts(o, f) {
-    [].forEach.call($("box").querySelectorAll(".op"), function (b) { b.onclick = function () { f(b); }; });
+  function tell() {
+    var U = '<b class="u">▲ ', N = '<b class="d">▼ ', near = S.d < 2.45, far = S.d > 2.55;
+    $("sve").innerHTML = S.s ? N + "المساحة المشتركة تقل</b> ← " + N + "السعة تقل</b> ← " + N + "الشحنة تقل</b>" : "";
+    $("she").innerHTML = near ? N + "المسافة تقل</b> ← " + U + "السعة تزداد</b> ← " + U + "الشحنة تزداد</b>" : far ? U + "المسافة تزداد</b> ← " + N + "السعة تقل</b> ← " + N + "الشحنة تقل</b>" : "";
   }
-  function ob(a) { return a.map(function (x, i) { return '<button type="button" class="op" data-k="' + i + '"><span>' + x + "</span></button>"; }); }
-
-  function start() {
-    S = { s: 3, d: 2.5, on: false, f: null }; ctl(false, false); draw();
-    $("box").innerHTML = "<p><b>صفيحتان فلزيتان غير مشحونتين ومتساويتان في المساحة، متصلتان بقطبي بطارية.</b></p><p>الجزء الملوّن بالأصفر هو <b>المساحة المشتركة</b>: الجزء من كل صفيحة الذي يقابل الصفيحة الأخرى.</p><button class=\"btn\" id=\"nx\">أغلق المفتاح</button>";
-    $("nx").onclick = function () { S.on = true; draw(); charge(); };
-  }
-  function charge() {
-    var b = $("box");
-    b.innerHTML = "<p><b>شُحنت الصفيحتان. لماذا أصبحت شحنة الصفيحة B موجبة؟</b></p>" + shuffle(ob(["لأنها متصلة بالقطب الموجب للبطارية", "لأنها متصلة بالقطب السالب للبطارية", "لأنها أكبر مساحة من الصفيحة A"])).join("") + '<p class="say" id="say"></p><div id="why"></div>';
-    var tr = 0;
-    opts(0, function (x) {
-      var ok = x.dataset.k === "0"; tr++;
-      $("say").className = "say " + (ok ? "ok" : "bad");
-      if (!ok) { x.classList.add("no"); x.disabled = true; if (tr < 2) { $("say").textContent = "خطأ، حاول مرة ثانية"; return; } }
-      [].forEach.call(b.querySelectorAll(".op"), function (z) { z.disabled = true; if (z.dataset.k === "0") z.classList.add("good"); });
-      $("say").textContent = ok ? "صح" : "الإجابة الصحيحة باللون الأخضر.";
-      $("why").innerHTML = "<p>A متصلة بالقطب السالب فشحنتها سالبة، والشحنتان متساويتان في المقدار. وتتركز الشحنات في الجزأين المتقابلين.</p><button class=\"btn\" id=\"nx\">التالي</button>";
-      $("nx").onclick = function () { predict(0); };
-    });
-  }
-  var T = [
-    { q: "إذا أُزيحت الصفيحة B نحو <u>الأسفل</u>، ماذا يحدث لشحنة كل من الصفيحتين؟", a: 1, go: "حرّك المؤشر الأول نحو <b>أسفل</b>، وراقب المساحة المشتركة والشحنة.", ok: function () { return S.s >= 6; },
-      w: "<p>المساحة المشتركة <b>تقل</b>، فتقل السعة، فتقل الشحنة. فرق الجهد ثابت لأن البطارية متصلة.</p>" + eq("<i>C</i>", fr("<i>ε</i><sub>0</sub>&nbsp;<i>A</i>", "<i>d</i>")) + eq("<i>q</i>", "<i>C</i>&nbsp;Δ<i>V</i>"), r: "تنقص" },
-    { q: "إذا أُزيحت الصفيحة B نحو <u>اليسار</u>، ماذا يحدث لشحنة كل من الصفيحتين؟", a: 0, go: "حرّك المؤشر الثاني نحو <b>اليسار</b>، وراقب المسافة والشحنة.", ok: function () { return S.d <= 1.5; },
-      w: "<p>المسافة " + m("<i>d</i>") + " بين الصفيحتين <b>تقل</b>، فتزداد السعة، فتزداد الشحنة. فرق الجهد ثابت لأن البطارية متصلة.</p>" + eq("<i>C</i>", fr("<i>ε</i><sub>0</sub>&nbsp;<i>A</i>", "<i>d</i>")) + eq("<i>q</i>", "<i>C</i>&nbsp;Δ<i>V</i>"), r: "تزداد" }
-  ];
-  function predict(i) {
-    var t = T[i], b = $("box");
-    S.s = 3; S.d = 2.5; S.f = null; ctl(false, false); draw();
-    b.innerHTML = "<p><b>" + t.q + "</b></p><p>اختر توقعك أولًا، ثم جرّب بنفسك.</p>" + ob(["تزداد", "تنقص", "لا تتغير"]).join("");
-    opts(0, function (x) {
-      var k = +x.dataset.k;
-      b.innerHTML = "<p><b>" + t.q + "</b></p><p>توقعك: <b>" + ["تزداد", "تنقص", "لا تتغير"][k] + '</b></p><p class="how">' + t.go + '</p><div id="why"></div>';
-      ctl(i === 0, i === 1);
-      S.f = function () {
-        if (!t.ok()) return; S.f = null;
-        $("why").innerHTML = '<p class="say ' + (k === t.a ? "ok" : "bad") + '">' + (k === t.a ? "توقعك صحيح: الشحنة " : "توقعك غير صحيح: الشحنة ") + t.r + ".</p>" + t.w + '<button class="btn" id="nx">التالي</button>';
-        $("nx").onclick = function () { if (i) end(); else predict(1); window.scrollTo(0, 0); };
-      };
-    });
-  }
-  function end() {
-    S.f = null; ctl(true, true);
-    $("box").innerHTML = '<p><b class="n">الخلاصة</b></p><div class="cmp"><table><tr><th>إزاحة B</th><th>ما يتغير</th><th>السعة</th><th>الشحنة</th></tr><tr><td>إلى أسفل</td><td>المساحة المشتركة تقل</td><td>تقل</td><td>تقل</td></tr><tr><td>إلى اليسار</td><td>المسافة تقل</td><td>تزداد</td><td>تزداد</td></tr></table></div><p>هذا والبطارية متصلة، ففرق الجهد ثابت.</p><p>حرّك المؤشرين الآن كما تريد، وابحث عن الوضع الذي يعطي <b>أكبر شحنة</b>.</p><p class="say" id="say"></p><button class="lnk" id="nx">أعد التجربة من البداية</button>';
-    $("nx").onclick = function () { start(); window.scrollTo(0, 0); };
-    S.f = function () { if (S.s === 0 && S.d === 1) { $("say").className = "say ok"; $("say").textContent = "صح. أكبر شحنة عند أكبر مساحة مشتركة وأصغر مسافة."; } };
-  }
-  start();
+  S = { s: 0, d: 2.5, on: true }; ctl(); draw();
+  $("box").innerHTML = '<p><b class="n">الحل</b></p><p>البطارية متصلة، ففرق الجهد ' + m("Δ<i>V</i>") + " ثابت.</p>" + eq("<i>C</i>", fr("<i>ε</i><sub>0</sub>&nbsp;<i>A</i>", "<i>d</i>")) + eq("<i>q</i>", "<i>C</i>&nbsp;Δ<i>V</i>") +
+    '<div class="st"><p><b>إزاحة الصفيحة B نحو الأسفل</b></p><p>المساحة المشتركة تقل، فتقل السعة، <b>فتقل الشحنة</b>.</p></div><div class="st"><p><b>إزاحة الصفيحة B نحو اليسار</b></p><p>المسافة ' + m("<i>d</i>") + " تقل، فتزداد السعة، <b>فتزداد الشحنة</b>.</p></div>";
 })();
