@@ -23,18 +23,18 @@
     el("path", { d: "M" + X(0) + " 14l-5 10h10zM358 " + Y(0) + "l-10-5v10z", fill: "#16241e" });
     [[X(0) + 10, 21, "i", " (A)", "start"], [352, Y(0) + 40, "t", " (s)", "end"]].forEach(function (a) { var e = txt(a[0], a[1], 15, "", null, a[4]), z = document.createElementNS(NS, "tspan"); z.setAttribute("font-style", "italic"); z.textContent = a[2]; e.appendChild(z); e.appendChild(document.createTextNode(a[3])); });
     el("polyline", { points: pts([[0, 2], [2, 2], [3, 4], [4, 4], [5, 2]]), fill: "none", stroke: "#1b4535", "stroke-width": 3, "stroke-linejoin": "round", "pointer-events": "none" });
-    P.forEach(function (q, i) { txt(X(q.at[0]), Y(q.at[1]) + 5, ON[i] ? 19 : 15, ON[i] ? q.v : "(" + (i + 1) + ")", q.c); });
+    P.forEach(function (q, i) { txt(X(q.at[0]), Y(q.at[1]) + 5, ON[i] ? (i ? 14.5 : 19) : 15, ON[i] ? q.v + " C" : "(" + (i + 1) + ")", q.c); });
   }
   function tap(i) { ON[i] = 1; show(); }
   function show() {
     draw();
     $("parts").innerHTML = P.map(function (q, i) {
       return '<button type="button" data-i="' + i + '" style="border-color:' + q.c + '"><i style="background:' + q.f + ";color:" + q.c + '">' + (i + 1) + "</i>" +
-        (ON[i] ? "<span>" + q.w + "</span><b>" + m(q.e + " = " + q.v) + "</b>" : "<span>مساحة " + q.n + "</span><b>اضغط هنا</b>") + "</button>";
+        (ON[i] ? "<span>" + q.w + "</span><b>" + m(q.e + " = " + q.v + " C") + "</b>" : "<span>مساحة " + q.n + "</span><b>اضغط هنا</b>") + "</button>";
     }).join("");
     [].forEach.call($("parts").children, function (b) { b.onclick = function () { tap(+b.dataset.i); }; });
     var all = P.every(function (q, i) { return ON[i]; });
-    $("end").innerHTML = all ? "<p><b>المساحة تحت المنحنى</b></p>" + '<div class="eq"><span>10 + 2 + 1 + 1</span><span>=</span><span>14</span></div><p class="st"><b>المساحة تحت المنحنى هي الشحنة الكلية:</b></p><div class="eq"><span><i>q</i></span><span>=</span><span class="res">14 C</span></div><button class="lnk" id="ag2">أعد المسألة من البداية</button>' : "";
+    $("end").innerHTML = all ? "<p><b>المساحة تحت المنحنى هي الشحنة الكلية:</b></p>" + '<div class="eq"><span><i>q</i></span><span>=</span><span>10 C + 2 C + 1 C + 1 C</span></div><div class="eq"><span><i>q</i></span><span>=</span><span class="res">14 C</span></div><button class="lnk" id="ag2">أعد المسألة من البداية</button>' : "";
     $("end").hidden = !all;
     if (all) $("ag2").onclick = function () { ON = []; show(); $("lab").scrollIntoView({ behavior: "smooth" }); };
   }
