@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "40";
+ var V = "41";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -34,7 +34,7 @@ header h1{margin:0;font-size:22px}header h1 span{color:var(--gold)}
 main{max-width:760px;margin:16px auto 40px;padding:0 12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
 input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.labs .lg{margin:16px 0 0;font-size:16px;color:#8a6414}.labs a,.labs .soonl{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;font-weight:800;color:var(--navy);text-decoration:none}.labs small{display:block;font-weight:700;font-size:14px;color:#5a6b62;margin-top:2px}.labs .soonl{opacity:.65}
+.lu{border:1.5px solid var(--navy);border-radius:8px;padding:0 12px 4px;margin-top:8px;overflow:hidden}.lu>b{display:block;background:var(--navy);color:#fff;margin:0 -12px;padding:9px 12px;font-size:16px}.labs .lu a{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:11px 0}.labs .lu a:last-child{border-bottom:0}.labs .lg{margin:16px 0 0;font-size:16px;color:#8a6414}.labs a,.labs .soonl{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;font-weight:800;color:var(--navy);text-decoration:none}.labs small{display:block;font-weight:700;font-size:14px;color:#5a6b62;margin-top:2px}.labs .soonl{opacity:.65}
 .btn{border:0;border-radius:8px;background:var(--gold);color:var(--navy);font:800 17px "Plex Arabic","Arimo";padding:11px;width:100%;margin-top:12px;cursor:pointer}
 .msg{color:var(--bad);font-weight:700;margin-top:10px}
 .hide{display:none}
@@ -115,15 +115,14 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div id="qbox" class="card qb"></div>
     <div id="lateBox" class="card lb"></div>
     <div class="card labs"><h2 style="margin:0 0 4px;font-size:18px;color:var(--navy)">التعلّم التفاعلي</h2>
-      <div style="color:#5a6b62;font-size:14px;line-height:1.7">المسائل والتجارب كما يراها الطالب.</div>
+      <div style="color:#5a6b62;font-size:14px;line-height:1.7">هذه القائمة لك وحدك لتجربة المسائل والتجارب.</div>
       <h3 class="lg">12 متقدم بريدج</h3>
-      <a href="cap.html#teacher">الوحدة 4: المكثفات<small>مسائل تفاعلية · توصيل المكثفات (سؤال وزارة 2019-2020)</small></a>
-      <a href="plates.html#teacher">الوحدة 4: المكثفات<small>مختبر أينشتاين الخليج · المكثف متوازي اللوحين</small></a>
-      <a href="lab.html#teacher">الوحدة 5: التيار الكهربائي والمقاومة<small>مسائل تفاعلية · التمثيل البياني: المقاومة وقانون أوم</small></a>
+      <div class="lu"><b>الوحدة 4: المكثفات</b><a href="plates.html#teacher">المكثف متوازي اللوحين<small>مختبر أينشتاين الخليج</small></a><a href="cap.html#teacher">توصيل المكثفات<small>مسائل تفاعلية · سؤال وزارة</small></a></div>
+      <div class="lu"><b>الوحدة 5: التيار الكهربائي والمقاومة</b><a href="lab.html#teacher">التمثيل البياني: المقاومة وقانون أوم<small>مسائل تفاعلية</small></a></div>
       <h3 class="lg">12 متقدم إنسباير</h3>
-      <a href="half.html#teacher">النواة<small>مختبر أينشتاين الخليج · عمر النصف</small></a>
+      <div class="lu"><b>النواة</b><a href="half.html#teacher">عمر النصف<small>مختبر أينشتاين الخليج</small></a></div>
       <h3 class="lg">11 متقدم</h3>
-      <a href="coh.html#teacher">الوحدة 12: حالات المادة<small>مختبر أينشتاين الخليج · التماسك والتلاصق</small></a></div>
+      <div class="lu"><b>الوحدة 12: حالات المادة</b><a href="coh.html#teacher">التماسك والتلاصق<small>مختبر أينشتاين الخليج</small></a></div></div>
     <div class="card att"><h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">حضور الحصة</h2>
       <div id="remind"></div>
       <div class="top2"><select id="aTrack" onchange="attLoad()"><option value="12 متقدم بريدج">12 متقدم بريدج</option><option value="12 متقدم إنسباير">12 متقدم إنسباير</option><option value="11 متقدم">11 متقدم</option></select>
@@ -403,7 +402,11 @@ function drawLate() {
  });
  var box = $("lateBox");
  if (!L.length) {
-  box.innerHTML = '<h2>الطلبة اللي ما سلّموش الواجب</h2><div class="k" style="color:#5a6b62">كل الطلبة سلّموا الواجبات.</div>';
+  box.innerHTML = '<h2>الطلبة اللي ما سلّموش الواجب</h2><div class="k" style="color:#5a6b62">' + (ALL.some(function(s) {
+   return (s.items || []).some(function(i) {
+    return i.type === "واجب";
+   });
+  }) ? "كل الطلبة سلّموا الواجبات." : "لسه مفيش واجبات مرفوعة.") + "</div>";
   return;
  }
  var tracks = order.concat(L.map(function(s) {
