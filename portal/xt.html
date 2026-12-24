@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="author" content="الأستاذ رامي عبد الفتاح">
+<meta name="theme-color" content="#1b4535">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="lab.css?v=8">
+<title>مسائل تفاعلية · منصة أينشتاين الخليج في الفيزياء</title>
+<style>
+.pt,.qe ol{margin:0;padding-inline-start:26px}.pt{font-weight:700;font-size:17px}.pt li,.qe li{margin-bottom:3px}
+.qe{color:var(--dim);font-family:"Arimo",Arial,sans-serif;font-size:15px;line-height:1.6;text-align:left;margin:10px 0 16px}.qe p{margin:0 0 4px}
+.hit{background:#fbeecb;border-radius:6px;padding:9px 12px;margin-top:8px;font-weight:600}.hit .e2{color:#46534c}
+.now.n3{grid-template-columns:1fr 1fr 1fr}.now.n3 .m{font-size:17px}.now.n3 small{display:block;font-weight:400;font-size:13px;color:var(--dim)}.now.n3 .sl .m{color:#a11616}
+.lg{display:grid;gap:4px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:700;text-align:center}.p1{color:#22688a}.p2{color:#b4500f}.tl{color:#a11616}
+.ts{width:100%;direction:ltr;accent-color:#a11616;height:36px;margin:6px 0 0}#pt{cursor:grab;touch-action:none}
+.src .en{display:block}
+.hw{margin:8px 0 0;text-align:center;font-weight:700}
+.now{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;text-align:center;font-weight:700}.now div+div{border-inline-start:1px solid var(--line)}.now .m{font-size:21px;color:var(--g)}
+.gp{color:#22688a}.ke{color:#b4500f}
+.rt{display:inline-flex;align-items:stretch}.rt svg{width:11px;height:auto;flex:none;overflow:visible}.rt>span{border-top:1.7px solid currentColor;padding:2px 3px 0 2px;margin-inline-start:-.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bas" style="opacity:1"><img src="/basmala.svg?v=2" alt="بسم الله الرحمن الرحيم" width="510" height="204" style="display:block;width:176px;height:auto;margin:0 auto 6px"></div>
+  <h1>مسائل تفاعلية <span class="en">Interactive Problems</span></h1>
+  <p>إذا ما تقدر ترفع راس أهلك… لا تنزّله.</p>
+</header>
+<div id="gate" class="gate">لحظة…</div>
+<main id="lab" hidden>
+  <h2 class="tt">الرسم البياني للموقع والزمن <span class="en">Position–Time Graph</span></h2>
+  <p class="src">سؤال وزارة <span class="m">2018-2019</span> (بتعديل الرسم) <span class="en">Ministry question 2018-2019 (modified graph)</span></p>
+  <p class="q">يُظهر الرسم البياني تغيُّرات الموقع والزمن لجسم بدأ حركته بسرعة متجهة ثابتة، ثم تحرَّك بعجلة (تسارع) ثابتة.</p>
+  <ol class="pt"><li>احسب السرعة المتجهة الثابتة التي بدأ بها الجسم حركته.</li><li>احسب السرعة المتجهة للجسم عندما <span class="m"><i>t</i> = 9.0 s</span>.</li><li>احسب العجلة (التسارع) الثابتة لحركة الجسم.</li></ol>
+  <div class="qe" lang="en" dir="ltr"><p>The position–time graph below is for an object that began its motion with constant velocity and then moved with constant acceleration.</p>
+  <ol><li>Calculate the constant velocity of the object when it started to move.</li><li>Calculate the velocity of the object at <span class="m"><i>t</i> = 9.0 s.</span></li><li>Calculate the constant acceleration of the object.</li></ol></div>
+  <div class="grid">
+    <div class="lft">
+      <div class="paper"><svg id="v" viewBox="0 0 360 412" role="group" aria-label="رسم بياني للموقع والزمن مع مماس يتحرك"></svg></div>
+      <div class="now n3" id="now"></div>
+      <div class="lg" id="lg" hidden></div>
+      <p class="hw">حرّك النقطة على المنحنى، ولاحظ أن ميل المماس هو السرعة المتجهة.<span class="e2 en" style="text-align:center">Move the point along the curve. The slope of the tangent is the velocity.</span></p>
+      <input id="ts" class="ts" type="range" min="0" max="10" step="0.1" value="0" aria-label="الزمن بالثانية">
+      <button type="button" class="btn" id="go"></button>
+    </div>
+    <div><div class="box" id="box" aria-live="polite"></div>
+      <a class="bk" id="bk" href="/portal/">العودة إلى صفحتي</a></div>
+  </div>
+</main>
+<footer>منصة أينشتاين الخليج في الفيزياء · الأستاذ رامي عبد الفتاح</footer>
+<script src="msg.js?v=7"></script>
+<script src="portal.js?v=18"></script>
+<script src="labgate.js?v=5" data-track="i12" data-label="12 متقدم إنسباير" data-src="xt.js?v=1"></script>
+</body>
+</html>

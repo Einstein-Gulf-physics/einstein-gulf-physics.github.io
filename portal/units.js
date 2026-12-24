@@ -6,7 +6,7 @@ var UN = {
  ],
  i12: [
   { no: /^$/, re: /نواة|نووي|عمر النصف|اضمحلال|إشعاع|nucle|half|decay/i, t: "النواة", e: "The Nucleus", l: [["عمر النصف", "Half-life", "half.html"]] },
-  { no: /^$/, re: /خط مستقيم|حركة|سرعة|تسارع|motion|veloc|accel/i, t: "الحركة في خط مستقيم", e: "Motion in a Straight Line" }
+  { no: /^$/, re: /خط مستقيم|حركة|سرعة|تسارع|motion|veloc|accel/i, t: "الحركة في خط مستقيم", e: "Motion in a Straight Line", p: [["الرسم البياني للموقع والزمن", "Position–Time Graph · سؤال وزارة", "xt.html"]] }
  ],
  b11: [
   { no: /الوحدة (10|العاشرة)/, re: /وحفظها|حفظ الطاقة|طاقة الوضع|الطاقة الحركية|تصادم|conservation|kinetic|potential/i, t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation", p: [["سقوط جسم من السكون", "A Falling Body", "fall.html"]] },

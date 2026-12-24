@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "92", BUSY = 0;
+ var V = "93", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -167,7 +167,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div class="lu"><b>الوحدة 4: المكثفات</b><a href="plates.html#teacher">المكثف متوازي اللوحين<small>مختبر أينشتاين الخليج</small></a><a href="graph4.html#teacher">شحنة المكثف وفرق الجهد<small>مسائل تفاعلية · رسم بياني</small></a><a href="capcd.html#teacher">المكثف متوازي اللوحين: المساحة المشتركة<small>مسائل تفاعلية</small></a><a href="capsw.html#teacher">مكثفان ومفتاح<small>مسائل تفاعلية · سؤال وزارة 2018-2019</small></a><a href="cap.html#teacher">توصيل المكثفات<small>مسائل تفاعلية · سؤال وزارة</small></a></div>
       <div class="lu"><b>الوحدة 5: التيار الكهربائي والمقاومة</b><a href="clay.html#teacher">سحب السلك وإعادة تشكيله<small>مختبر أينشتاين الخليج</small></a><a href="tube.html#teacher">مقاومة الأسطوانة الجوفاء<small>مختبر أينشتاين الخليج</small></a><a href="area.html#teacher">الشحنة الكلية من منحنى التيار والزمن<small>مسائل تفاعلية</small></a><a href="qt.html#teacher">شدة التيار من منحنى الشحنة والزمن<small>مسائل تفاعلية</small></a><a href="lab.html#teacher">التمثيل البياني: المقاومة وقانون أوم<small>مسائل تفاعلية</small></a><a href="slope.html#teacher">المقارنة بين سلكين من الرسم البياني<small>مسائل تفاعلية</small></a></div></div>
       <div class="labt" data-t="12 متقدم إنسباير" hidden>
-      <div class="lu"><b>النواة</b><a href="half.html#teacher">عمر النصف<small>مختبر أينشتاين الخليج</small></a></div></div>
+      <div class="lu"><b>النواة</b><a href="half.html#teacher">عمر النصف<small>مختبر أينشتاين الخليج</small></a></div>
+      <div class="lu"><b>الحركة في خط مستقيم</b><a href="xt.html#teacher">الرسم البياني للموقع والزمن<small>مسائل تفاعلية · سؤال وزارة 2018-2019</small></a></div></div>
       <div class="labt" data-t="11 متقدم" hidden>
       <div class="lu"><b>الوحدة 10: الطاقة وحفظها</b><a href="fall.html#teacher">سقوط جسم من السكون<small>مسائل تفاعلية</small></a></div>
       <div class="lu"><b>الوحدة 12: حالات المادة</b><a href="coh.html#teacher">التماسك والتلاصق<small>مختبر أينشتاين الخليج</small></a></div></div></div>
@@ -195,7 +196,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <script src="msg.js?v=7"></script>
 <script src="report.js?v=4"></script>
 <script src="chat.js?v=3"></script>
-<script src="units.js?v=2"></script>
+<script src="units.js?v=3"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
 
@@ -2100,8 +2101,8 @@ if ("serviceWorker" in navigator) {
 <script>
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|fall|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "92" + (m[2] || ""));
+  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|fall|graph4|half|lab|plates|qt|slope|tube|xt)\.html(#.*)?$/);
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "93" + (m[2] || ""));
 }, true);
 </script>
 </body>
