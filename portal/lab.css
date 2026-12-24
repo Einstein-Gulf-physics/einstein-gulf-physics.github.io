@@ -77,3 +77,11 @@ header h1 .en{color:#e2c07a;font-size:19px}
 
 .how{margin:12px 0 0;font-weight:700}
 #go .en{display:block;margin:0}
+
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pr p{margin:0 0 2px;font-weight:700;text-align:center}
+.pr .op{justify-content:center;text-align:center;margin-top:6px;padding:7px 4px;line-height:1.35}.pr .op.on{border-color:var(--g);background:#eef4f0;box-shadow:inset 0 0 0 1px var(--g)}
+.pr .op small{display:block;font-weight:400;font-size:13px}
+.co{color:#1b6b45}.ad{color:#a8401f}
+.cmp{font-size:15px;margin-top:10px}.cmp table{font-family:"Plex Arabic","Arimo";direction:rtl;font-size:14px}.cmp th{white-space:normal}.cmp .en{display:block;font-size:13px;font-weight:400}
+header h1 .en{display:block}
+.tt .en{white-space:nowrap}
