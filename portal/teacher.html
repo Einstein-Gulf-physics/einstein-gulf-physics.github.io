@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "86", BUSY = 0;
+ var V = "87", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -135,7 +135,6 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div id="tiles" class="tls"></div>
     </div>
     <div class="pane" data-p="students" id="stTop" hidden>
-      <p style="margin:2px 0 14px;text-align:center;font:700 21px/1.6 'El Messiri','Plex Arabic';color:var(--navy)">بسم الله ما شاء الله، اللهم بارك</p>
       <div class="bar">
         <select id="fShow" onchange="draw()">
           <option value="">كل الطلبة</option>
@@ -965,7 +964,7 @@ function draw() {
  var pc = ALL.filter(function(s) {
   return s.status === "بانتظار الموافقة";
  }).length;
- $("sum").innerHTML = "<span>الطلبة: " + ALL.length + "</span><span>عندهم إنذارات: " + wc + "</span><span>بانتظار الموافقة: " + pc + "</span>" + (LASTBK ? "<span>آخر نسخة احتياطية: " + esc(LASTBK) + "</span>" : "");
+ $("sum").innerHTML = "<span>الطلبة: " + ALL.length + (ALL.length ? " · بسم الله ما شاء الله، اللهم بارك" : "") + "</span><span>عندهم إنذارات: " + wc + "</span><span>بانتظار الموافقة: " + pc + "</span>" + (LASTBK ? "<span>آخر نسخة احتياطية: " + esc(LASTBK) + "</span>" : "");
  if (!t && !f && !q) {
   VIEW = [];
   $("list").innerHTML = "";
@@ -2101,7 +2100,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "86" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "87" + (m[2] || ""));
 }, true);
 </script>
 </body>
