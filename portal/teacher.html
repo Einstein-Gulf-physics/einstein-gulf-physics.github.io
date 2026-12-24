@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "64";
+ var V = "65";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -97,7 +97,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </style>
 </head>
 <body>
-<header><h1>صفحة الأستاذ <span>رامي عبد الفتاح</span></h1></header>
+<header><img src="/basmala.svg?v=2" alt="بسم الله الرحمن الرحيم" width="510" height="204" style="display:block;width:176px;height:auto;margin:0 auto 8px"><h1>صفحة الأستاذ <span>رامي عبد الفتاح</span></h1></header>
 <main>
   <section id="lock" class="card">
     <label for="pw" style="font-weight:800">باسورد الأستاذ</label>
@@ -1497,7 +1497,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "64" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "65" + (m[2] || ""));
 }, true);
 </script>
 </body>
