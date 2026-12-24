@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "66";
+ var V = "67";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -45,6 +45,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 .cls{background:#fff;border:1.5px solid var(--navy);border-radius:8px;margin-bottom:10px;overflow:hidden}.ch{display:flex;align-items:center;gap:8px;width:100%;min-height:64px;padding:10px 14px;border:0;background:none;text-align:start;color:var(--ink);cursor:pointer}.ch span{flex:1}.ch b{display:block;font-size:17px;color:var(--navy)}.ch small{color:var(--dim);font-size:14px;font-weight:600}.ch em{font-style:normal;font-size:12px;font-weight:700;background:#fff3cf;color:#7a5a00;border-radius:8px;padding:2px 8px}.ch i{font-style:normal;font-size:13px;color:var(--gold)}.cls.on .ch{background:var(--navy);color:#fff}.cls.on .ch b{color:#fff}.cls.on .ch small{color:#e2c07a}.cls.on .ch i{transform:rotate(180deg)}.cb{padding:10px 8px 2px;background:var(--paper)}.cb .st{margin-bottom:8px}.cb .st .k{direction:rtl}
 details.mm{padding:4px 14px;margin-bottom:8px;box-shadow:none}details.mm[open]{padding-bottom:12px}
 .qts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.qt svg{width:62px;height:50px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.qt .ln{stroke:#b98a35}.qt b{font-size:16px}.qt small{font-size:13px;color:var(--dim);font-weight:600}.qt em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}.qt[aria-expanded=true]{background:var(--navy);color:#fff}.qt[aria-expanded=true] svg{stroke:#fff}.qt[aria-expanded=true] .ln{stroke:#e2c07a}.qt[aria-expanded=true] small{color:#e2c07a}.qp[hidden]{display:none}.qp{margin-top:10px}
+.lb .cls{margin:10px 0 0}.cb.lt{padding:10px 14px 4px;background:#fff}.ch em.k2{background:#e4f3ea;color:#176b3b}
 details.labs>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:40px}details.labs>summary::-webkit-details-marker{display:none}details.labs>summary h2{margin:0!important}details.labs>summary i{font-style:normal;color:var(--gold);font-size:13px}details.labs[open]>summary i{transform:rotate(180deg)}
 .st .n{font-weight:800;font-size:17px}
 .st .k{font-size:13px;color:var(--dim)}
@@ -395,6 +396,14 @@ function markLate(a, k) {
   row.classList.add("sent");
   row.querySelector(".n").insertAdjacentHTML("beforeend", '<span class="ok">تم الإرسال</span>');
  }
+ setTimeout(drawLate, 600);
+}
+
+var LOPN = "";
+
+function lateTog(c) {
+ LOPN = LOPN === c ? "" : c;
+ drawLate();
 }
 
 function drawLate() {
@@ -410,7 +419,7 @@ function drawLate() {
    return (s.items || []).some(function(i) {
     return i.type === "واجب";
    });
-  }) ? "كل الطلبة سلّموا الواجبات." : "لسه مفيش واجبات مرفوعة.") + "</div>";
+  }) ? "مفيش واجبات متأخرة." : "لسه مفيش واجبات مرفوعة.") + "</div>";
   return;
  }
  var tracks = order.concat(L.map(function(s) {
@@ -423,8 +432,12 @@ function drawLate() {
   var T = L.filter(function(s) {
    return lbl(s.track) === t;
   });
-  if (!T.length) return;
-  html += "<h3>" + esc(t) + " (" + T.length + ")</h3>";
+  var none = ALL.some(function(s) {
+   return lbl(s.track) === t && (s.items || []).some(function(i) {
+    return i.type === "واجب";
+   });
+  }) ? "مفيش واجبات متأخرة" : "مفيش واجبات لسه";
+  var o = LOPN === t, before = left, rows = "";
   T.forEach(function(s) {
    var miss = s.warnings.filter(function(x) {
     return !x.done;
@@ -434,12 +447,14 @@ function drawLate() {
    var link = function(p, lab) {
     return p ? '<a href="https://wa.me/' + intl(p) + "?text=" + msg + '" target="_blank" rel="noopener" onclick="markLate(this,' + esc(JSON.stringify(k)) + ')">' + lab + "</a>" : "";
    };
-   html += '<div class="li' + (sent ? " sent" : "") + '"><div class="n">' + esc(s.name) + (sent ? '<span class="ok">تم الإرسال</span>' : "") + "</div>" + '<div class="h">' + miss.map(function(x) {
+   rows += '<div class="li' + (sent ? " sent" : "") + '"><div class="n">' + esc(s.name) + (sent ? '<span class="ok">تم الإرسال</span>' : "") + "</div>" + '<div class="h">' + miss.map(function(x) {
     return "لم يسلّم «" + esc(x.title) + "» · متأخر " + dayWord(x.days);
-   }).join("<br>") + "</div>" + '<div class="wa">' + (link(s.father, "واتساب ولي الأمر") || '<a class="off">لا يوجد رقم ولي الأمر</a>') + link(s.mother, "الرقم الثاني") + "</div></div>";
+   }).join("<br>") + "</div>" + '<div class="wa">' + (link(s.father, "واتساب ولي الأمر") || '<a class="off">لا يوجد رقم ولي الأمر</a>') + link(s.mother !== s.father ? s.mother : "", "الرقم الثاني") + "</div></div>";
   });
+  var w = left - before;
+  html += '<div class="cls' + (o ? " on" : "") + '"><button type="button" class="ch" aria-expanded="' + o + '" onclick="lateTog(\'' + esc(t) + '\')"><span><b>' + esc(t) + "</b><small>" + (T.length ? cnt(T.length) + (T.length > 2 ? " لم يسلّموا" : T.length === 2 ? " لم يسلّما" : " لم يسلّم") : none) + "</small></span>" + (w ? "<em>لسه ما بعتّش لهم: " + w + "</em>" : T.length ? '<em class="k2">تم الإرسال</em>' : "") + "<i>▼</i></button>" + (o ? '<div class="cb lt">' + (rows ? '<div class="k" style="color:#5a6b62;font-size:13px;line-height:1.7">اضغط على زر الواتساب، وبعدين «إرسال». الطالب اللي بعتّ له يتعلّم عليه «تم الإرسال».</div>' + rows : '<div style="text-align:center;color:#5a6b62;padding:12px">' + none + "</div>") + "</div>" : "") + "</div>";
  });
- box.innerHTML = "<h2>الطلبة اللي ما سلّموش الواجب" + (left ? '<span class="nw">' + left + "</span>" : "") + "</h2>" + '<div class="k" style="color:#5a6b62;font-size:13px">دوس على زرار الواتساب، وبعدين «إرسال» في الواتساب. الطالب اللي بعتّ له يتعلّم عليه «تم الإرسال».</div>' + html;
+ box.innerHTML = "<h2>الطلبة اللي ما سلّموش الواجب" + (left ? '<span class="nw">' + left + "</span>" : "") + "</h2>" + html;
 }
 
 var QST = {}, TODAY = {}, AMARK = {}, TERM_START = "2027-01-04", LASTBK = "";
@@ -1527,7 +1542,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "66" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "67" + (m[2] || ""));
 }, true);
 </script>
 </body>
