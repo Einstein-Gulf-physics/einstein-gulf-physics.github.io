@@ -21,11 +21,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#1b4535">
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
-<link rel="stylesheet" href="chat.css?v=1">
+<link rel="stylesheet" href="chat.css?v=2">
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "71";
+ var V = "72";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -247,7 +247,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <script src="msg.js?v=6"></script>
 <script src="portal.js?v=16"></script>
 <script src="q.js?v=3"></script>
-<script src="chat.js?v=1"></script>
+<script src="chat.js?v=2"></script>
+<script src="units.js?v=1"></script>
 <script src="stamp.js?v=2"></script>
 <script src="sound.js?v=2"></script>
 <script>
@@ -582,21 +583,7 @@ function renderT1(track) {
 
 /* الوحدات بترتيب التدريس. re: كلمات تحدد وحدة الملزمة أو الواجب أو الامتحان من عنوانه ودرسه.
    ما يخص وحدة واحدة يظهر داخلها، وما يخص أكثر من وحدة يظهر في «الشاملة». p المسائل، l التجارب */
-var MAPK = "", UN = {
- b12: [
-  { no: /الوحدة (4|الرابعة)/, re: /مكثف|سعة/, t: "الوحدة 4: المكثفات", p: [["شحنة المكثف وفرق الجهد", "رسم بياني", "graph4.html"], ["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين اللوحين", "capcd.html"], ["مكثفان ومفتاح", "سؤال وزارة 2018-2019", "capsw.html"], ["توصيل المكثفات", "سؤال وزارة 2019-2020", "cap.html"]], l: [["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين الصفيحتين", "plates.html"]] },
-  { no: /الوحدة (5|الخامسة)/, re: /تيار|مقاوم|أوم(?![\u0621-\u064a])/, t: "الوحدة 5: التيار الكهربائي والمقاومة", p: [["الشحنة الكلية من منحنى التيار والزمن", "المساحة تحت المنحنى", "area.html"], ["شدة التيار من منحنى الشحنة والزمن", "الميل", "qt.html"], ["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html", 4], ["المقارنة بين سلكين من الرسم البياني", "الميل والزاوية", "slope.html"]], l: [["سحب السلك وإعادة تشكيله", "تجربة الصلصال", "clay.html"], ["مقاومة الأسطوانة الجوفاء", "تجربة ومسألة", "tube.html"]] }
- ],
- i12: [
-  { no: /^$/, re: /نواة|نووي|عمر النصف|اضمحلال|إشعاع|nucle|half|decay/i, t: "النواة", e: "The Nucleus", l: [["عمر النصف", "Half-life", "half.html"]] },
-  { no: /^$/, re: /خط مستقيم|حركة|سرعة|تسارع|motion|veloc|accel/i, t: "الحركة في خط مستقيم", e: "Motion in a Straight Line" }
- ],
- b11: [
-  { no: /الوحدة (10|العاشرة)/, re: /وحفظها|حفظ الطاقة|طاقة الوضع|الطاقة الحركية|تصادم|conservation|kinetic|potential/i, t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation" },
-  { no: /الوحدة (11|الحادية)/, re: /حراري|حرارة|انصهار|thermal|heat/i, t: "الوحدة 11: الطاقة الحرارية", e: "Thermal Energy" },
-  { no: /الوحدة (12|الثانية عشرة)/, re: /موائع|حالات المادة|تماسك|تلاصق|ضغط|طفو|fluid|matter|cohes|pressure/i, t: "الوحدة 12: حالات المادة", e: "States of Matter", l: [["التماسك والتلاصق", "Cohesion and Adhesion", "coh.html"]] }
- ]
-}, PIC = {
+var MAPK = "", PIC = {
  m: '<path d="M42 14c-7-5-17-6-28-5v38c11-1 21 0 28 5 7-5 17-6 28-5V9c-11-1-21 0-28 5z"/><path class="ln" d="M42 14v38"/>',
  h: '<path d="M22 6h32l8 8v40H22z"/><path d="M30 22h24M30 31h24"/><path class="ln" d="M30 42h12"/>',
  x: '<path d="M22 6h40v48H22z"/><path class="ln" d="M29 18l3 3 6-7M29 34l3 3 6-7"/><path d="M44 19h11M44 35h11M29 47h26"/>',
@@ -617,17 +604,7 @@ try {
 
 /* رقم الوحدة، أو -1 إذا كان شاملًا لأكثر من وحدة */
 function unitOf(t) {
- var u = UN[MAPK] || [], a;
- t = String(t || "");
- if (/شامل/.test(t)) return -1;
- [ "no", "re" ].some(function(k) {
-  a = [];
-  u.forEach(function(x, i) {
-   if (x[k].test(t)) a.push(i);
-  });
-  return a.length;
- });
- return a && a.length === 1 ? a[0] : -1;
+ return egUnit(MAPK, t);
 }
 
 function uSet(k, v) {
@@ -836,7 +813,7 @@ function render(r) {
  askHead(askOn() ? 0 : r.chatNew);
  var nw = r.news || [];
  $("newsBox").innerHTML = "<h3>إعلانات منصة أينشتاين الخليج في الفيزياء</h3>" + nw.map(function(a) {
-  return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + "</div>";
+  return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + EGAnn.btn(a) + "</div>";
  }).join("");
  $("newsBox").classList.toggle("hide", !nw.length);
  $("absWarn").classList.toggle("hide", !r.absWarn);
@@ -864,6 +841,11 @@ function askOn() {
 function askHead(n) {
  $("askHd").innerHTML = "أستاذي، عندي سؤال" + (n ? ' <em style="font-style:normal;background:var(--gold);color:var(--navy);border-radius:8px;padding:1px 8px;font-size:13px">رد جديد</em>' : "");
 }
+
+EGAnn.on(function(q) {
+ if (VIEWDATA) q.ttoken = load("eg_ttok"); else q.token = load("eg_token");
+ return api(q);
+});
 
 function askGo() {
  if (!askOn()) return;
@@ -1096,7 +1078,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "71" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "72" + (m[2] || ""));
 }, true);
 </script>
 </body>

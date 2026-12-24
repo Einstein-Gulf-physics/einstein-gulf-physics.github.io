@@ -3,9 +3,9 @@ window.EGChat = (function () {
   var IC = {
     add: '<path d="M12 5v14M5 12h14"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     send: '<path d="M21 4L3 11.5l7 2.5z"/><path d="M21 4l-7 17-4-7"/>', del: '<path d="M6 6l12 12M18 6L6 18"/>',
-    play: '<path d="M8 5l11 7-11 7z"/>', pdf: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>'
+    ok: '<path d="M5 13l5 5L20 7"/>', play: '<path d="M8 5l11 7-11 7z"/>', pdf: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>'
   };
-  var FILES = {}, MAXS = 180, MB = 4;
+  var FILES = {}, AUD = {}, MAXS = 180, MB = 4;
   function ic(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
@@ -45,6 +45,56 @@ window.EGChat = (function () {
       return { blob: new Blob(out, { type: "audio/mpeg" }), sec: b.duration };
     });
   }
+
+  /* إعلان صوتي: زر في القائمة يتحول إلى مشغل صوت */
+  window.EGAnn = {
+    btn: function (a) { return a.a ? '<div class="an-v">' + (AUD[a.a] ? '<audio controls preload="metadata" src="' + AUD[a.a] + '"></audio>' : '<button type="button" class="fl" data-ann="' + esc(a.a) + '">' + ic("play") + "اسمع الإعلان " + (a.d ? mmss(a.d) : "") + "</button>") + "</div>" : ""; },
+    on: function (call) {
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-ann]"); if (!b || b.disabled) return;
+        var i = b.dataset.ann; b.disabled = true; b.textContent = "لحظة…";
+        call({ action: "annFile", id: i }).then(function (r) {
+          if (!r || !r.ok) throw 0;
+          AUD[i] = URL.createObjectURL(toBlob(r.data, r.mime));
+          var d = b.parentNode; d.innerHTML = '<audio controls preload="metadata" src="' + AUD[i] + '"></audio>';
+          var p = d.firstChild.play(); if (p) p.catch(function () {});
+        }).catch(function () { b.disabled = false; b.textContent = "لم يعمل الصوت · اضغط للمحاولة"; });
+      });
+    }
+  };
+  /* مسجل صوت: تسجيل، ثم سماع، ثم نشر أو إزالة */
+  window.EGVoice = function (box) {
+    var rec = null, out = null, wait = false;
+    function msg(t) { var m = box.querySelector(".ch-m"); if (m) { m.textContent = t; m.className = "ch-m w"; } }
+    function idle(t) {
+      out = null; wait = false; box.innerHTML = '<button type="button" class="fl vo">' + ic("mic") + 'سجّل الإعلان بصوتك</button><div class="ch-m"></div>';
+      box.querySelector(".vo").onclick = start; if (t) msg(t);
+    }
+    function stop(ok) { if (!rec) return; rec.ok = ok; clearInterval(rec.t); try { rec.m.state !== "inactive" && rec.m.stop(); } catch (e) {} rec.s.getTracks().forEach(function (t) { t.stop(); }); }
+    function start() {
+      if (!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return msg("المتصفح ده ما بيسجّلش صوت. جرّب من كروم");
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
+        var m = new MediaRecorder(s), c = [], t0 = Date.now(), me = rec = { m: m, s: s };
+        m.ondataavailable = function (e) { if (e.data && e.data.size) c.push(e.data); };
+        m.onstop = function () {
+          rec = null; if (!me.ok) return idle();
+          if (!c.length || Date.now() - t0 < 700) return idle("التسجيل قصير جدًا");
+          wait = true; box.innerHTML = '<div class="ch-m">جاري تجهيز الصوت…</div>';
+          toMp3(new Blob(c, { type: m.mimeType })).then(function (z) {
+            wait = false; out = { blob: z.blob, sec: Math.max(1, Math.round(z.sec)) };
+            box.innerHTML = '<audio controls src="' + URL.createObjectURL(z.blob) + '"></audio><button type="button" class="vx">إزالة التسجيل</button>';
+            box.querySelector(".vx").onclick = function () { idle(); };
+          }).catch(function () { idle("التسجيل ما اكتملش، حاول تاني"); });
+        };
+        m.start(1000);
+        box.innerHTML = '<div class="ch-r"><button type="button" class="x" aria-label="إلغاء التسجيل">' + ic("del") + '</button><span><i></i><b>0:00</b></span><button type="button" class="s" aria-label="خلّصت التسجيل">' + ic("ok") + "</button></div>";
+        box.querySelector(".x").onclick = function () { stop(false); }; box.querySelector(".s").onclick = function () { stop(true); };
+        me.t = setInterval(function () { var d = (Date.now() - t0) / 1000, b = box.querySelector("b"); if (b) b.textContent = mmss(d); if (d >= MAXS) stop(true); }, 300);
+      }).catch(function () { msg("اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، وحاول تاني"); });
+    }
+    idle();
+    return { busy: function () { return !!rec || wait; }, sec: function () { return out ? out.sec : 0; }, data: function () { return out ? b64(out.blob) : Promise.resolve(""); }, clear: function () { idle(); } };
+  };
 
   /* o: box, me ("s" الطالب أو "t" الأستاذ), other: اسم الطرف الآخر, call(action, extra), onList(list), every: ثواني التحديث */
   return function (o) {

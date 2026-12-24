@@ -12,10 +12,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
-<link rel="stylesheet" href="chat.css?v=1">
+<link rel="stylesheet" href="chat.css?v=2">
 <script>
 (function() {
- var V = "71";
+ var V = "72";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -47,7 +47,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 details.mm{padding:4px 14px;margin-bottom:8px;box-shadow:none}details.mm[open]{padding-bottom:12px}
 .qts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.qt svg{width:62px;height:50px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.qt .ln{stroke:#b98a35}.qt b{font-size:16px}.qt small{font-size:13px;color:var(--dim);font-weight:600}.qt em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}.qt[aria-expanded=true]{background:var(--navy);color:#fff}.qt[aria-expanded=true] svg{stroke:#fff}.qt[aria-expanded=true] .ln{stroke:#e2c07a}.qt[aria-expanded=true] small{color:#e2c07a}.qp[hidden]{display:none}.qp{margin-top:10px}
 .lb .cls{margin:10px 0 0}.cb.lt{padding:10px 14px 4px;background:#fff}.ch em.k2{background:#e4f3ea;color:#176b3b}
-.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tls.three{grid-template-columns:repeat(3,1fr)}.tls[hidden],.pane[hidden],.labt[hidden],#hub[hidden]{display:none}
+.stt .ug{background:#e9f2ec;color:var(--navy);font-weight:800;text-align:right}.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tls.three{grid-template-columns:repeat(3,1fr)}.tls[hidden],.pane[hidden],.labt[hidden],#hub[hidden]{display:none}
 .tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:122px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}.tl:active{background:#e9f2ec}.tl svg{width:64px;height:53px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.tl .ln{stroke:#b98a35}.tl .mt{fill:#fff}.tl b{font-size:16px;line-height:1.4;color:var(--navy)}.tl small{font-size:13px;color:var(--dim);font-weight:600;line-height:1.4}.tl .no{font:700 34px/1.1 "Arimo",sans-serif;color:#b98a35}
 .tl em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}
 #bar2{display:flex;align-items:center;gap:12px;margin-bottom:12px}#bar2.hide{display:none}#bar2 button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}#bar2 h2{margin:0;font-size:18px;line-height:1.4;color:var(--navy)}
@@ -166,7 +166,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div class="pane" data-p="news" hidden><div class="card ann"><h2 style="margin:0 0 4px;font-size:18px;color:var(--navy)">الإعلانات</h2>
       <select id="annTo"><option value="الكل">لكل الطلبة</option><option>12 متقدم بريدج</option><option>12 متقدم إنسباير</option><option>11 متقدم</option></select>
       <textarea id="annText" placeholder="اكتب الإعلان… بيظهر للطلبة وأولياء أمورهم"></textarea>
-      <button class="btn" style="margin-top:0" onclick="annSend()">انشر الإعلان</button>
+      <div id="annVo" class="voB" hidden></div>
+      <button class="btn" style="margin-top:0" id="annGo" onclick="annSend()">انشر الإعلان</button>
       <div id="annList"></div></div></div>
     <div class="pane" data-p="settings" hidden><div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل الصوت والإشعارات</button>
       <label class="see" style="display:block;text-align:center;margin:8px 0 0;cursor:pointer">اختار رنة من موبايلك<input id="tnFile" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav" style="display:none" onchange="tonePick(this)"></label>
@@ -183,7 +184,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
 <script src="msg.js?v=6"></script>
 <script src="report.js?v=4"></script>
-<script src="chat.js?v=1"></script>
+<script src="chat.js?v=2"></script>
+<script src="units.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwhVo4V_E6NBhc2G335Ws2s8gmcKJvrXoxuLQATYWtpo0-Q5g2zZzYXkyeP-E4KLM4/exec";
 
@@ -221,16 +223,16 @@ function intl(p) {
 
 /* صفحة الأستاذ: أيقونات، ثم الصفوف، ثم محتوى الصف. العنوان بعد # يحفظ المكان، فزر الرجوع في الموبايل يعمل */
 var PN = "", TK = "", TRS = [ "12 متقدم بريدج", "12 متقدم إنسباير", "11 متقدم" ], PANES = {
- att: [ "حضور الحصص", 1, '<path d="M14 10h32v32H14zM14 19h32M22 6v8M38 6v8"/><path class="ln" d="M22 31l6 5 10-11"/>' ],
- homework: [ "الواجبات", 1, '<path d="M14 6h24l8 8v28H14z"/><path d="M21 18h18M21 26h18"/><path class="ln" d="M21 34h10"/>' ],
- exams: [ "الامتحانات", 1, '<path d="M14 5h32v38H14z"/><path class="ln" d="M20 15l3 3 5-6M20 29l3 3 5-6"/><path d="M33 16h8M33 30h8"/>' ],
- memos: [ "الملازم", 1, '<path d="M30 12c-6-5-13-6-21-5v32c8-1 15 0 21 5 6-5 13-6 21-5V7c-8-1-15 0-21 5z"/><path class="ln" d="M30 12v32"/>' ],
- interactive: [ "التعلّم التفاعلي", 1, '<path d="M12 10v28M48 10v9M48 29v9M12 10h12M36 10h12M12 38h36"/><path class="ln" d="M24 10l2-4 3 8 3-8 2 4"/><path d="M41 19h14M44 29h8"/><circle cx="12" cy="24" r="6" class="mt"/>' ],
- students: [ "الطلاب", 1, '<circle cx="22" cy="15" r="8"/><path d="M7 42c0-20 30-20 30 0"/><path class="ln" d="M38 8a8 8 0 0 1 0 15M43 29c7 2 10 7 10 13"/>' ],
- secretary: [ "رسائل السكرتارية", 0, '<path d="M12 28v-4a18 18 0 0 1 36 0v4"/><rect x="8" y="26" width="9" height="13" rx="3"/><rect x="43" y="26" width="9" height="13" rx="3"/><path class="ln" d="M48 39c0 5-6 6-13 6"/><circle class="ln" cx="32" cy="45" r="2"/>' ],
- questions: [ "أسئلة الطلبة", 1, '<path d="M8 6h44v28H30l-10 9v-9H8z"/><path class="ln" d="M25 16c0-7 11-7 11 0 0 4-5.5 4-5.5 8M30.5 28.5v.5"/>' ],
- news: [ "الإعلانات", 0, '<path d="M8 19h10l24-12v34L18 29H8z"/><path d="M14 29l4 13h6l-3-12"/><path class="ln" d="M48 17c4 4 4 10 0 14"/>' ],
- settings: [ "الصوت والأرشيف", 0, '<path d="M30 6a12 12 0 0 1 12 12v10l5 7H13l5-7V18A12 12 0 0 1 30 6z"/><path class="ln" d="M25 40a5 5 0 0 0 10 0"/>' ]
+ att: [ "سجل الحضور والغياب", 1, '<path d="M14 10h32v32H14zM14 19h32M22 6v8M38 6v8"/><path class="ln" d="M22 31l6 5 10-11"/>', 'مين حضر ومين غاب' ],
+ homework: [ "الواجبات", 1, '<path d="M14 6h24l8 8v28H14z"/><path d="M21 18h18M21 26h18"/><path class="ln" d="M21 34h10"/>', 'الدرجات واللي ما سلّمش' ],
+ exams: [ "الامتحانات", 1, '<path d="M14 5h32v38H14z"/><path class="ln" d="M20 15l3 3 5-6M20 29l3 3 5-6"/><path d="M33 16h8M33 30h8"/>', 'الوحدات والشاملة' ],
+ memos: [ "الملازم", 1, '<path d="M30 12c-6-5-13-6-21-5v32c8-1 15 0 21 5 6-5 13-6 21-5V7c-8-1-15 0-21 5z"/><path class="ln" d="M30 12v32"/>', 'اللي ظاهر للطلاب' ],
+ interactive: [ "التعلّم التفاعلي", 1, '<path d="M12 10v28M48 10v9M48 29v9M12 10h12M36 10h12M12 38h36"/><path class="ln" d="M24 10l2-4 3 8 3-8 2 4"/><path d="M41 19h14M44 29h8"/><circle cx="12" cy="24" r="6" class="mt"/>', 'التجارب والمسائل' ],
+ students: [ "الطلاب", 1, '<circle cx="22" cy="15" r="8"/><path d="M7 42c0-20 30-20 30 0"/><path class="ln" d="M38 8a8 8 0 0 1 0 15M43 29c7 2 10 7 10 13"/>', 'البيانات والموافقة' ],
+ secretary: [ "رسائل السكرتارية", 0, '<path d="M12 28v-4a18 18 0 0 1 36 0v4"/><rect x="8" y="26" width="9" height="13" rx="3"/><rect x="43" y="26" width="9" height="13" rx="3"/><path class="ln" d="M48 39c0 5-6 6-13 6"/><circle class="ln" cx="32" cy="45" r="2"/>', 'مشاكل التسجيل والمنصة' ],
+ questions: [ "أسئلة الطلبة", 1, '<path d="M8 6h44v28H30l-10 9v-9H8z"/><path class="ln" d="M25 16c0-7 11-7 11 0 0 4-5.5 4-5.5 8M30.5 28.5v.5"/>', 'محادثة مع كل طالب' ],
+ news: [ "الإعلانات", 0, '<path d="M8 19h10l24-12v34L18 29H8z"/><path d="M14 29l4 13h6l-3-12"/><path class="ln" d="M48 17c4 4 4 10 0 14"/>', 'تظهر للطلبة وأولياء الأمور' ],
+ settings: [ "الصوت والأرشيف", 0, '<path d="M30 6a12 12 0 0 1 12 12v10l5 7H13l5-7V18A12 12 0 0 1 30 6z"/><path class="ln" d="M25 40a5 5 0 0 0 10 0"/>', 'رنة التنبيه وأرشيف الفصل' ]
 };
 
 function esb(n) {
@@ -292,7 +294,7 @@ function drawNav() {
  });
  $("tiles").innerHTML = Object.keys(PANES).map(function(k) {
   var P = PANES[k];
-  return tile(k, "goTo('" + k + "')", '<svg viewBox="0 0 60 50" aria-hidden="true">' + P[2] + "</svg>", P[0], "", N[k]);
+  return tile(k, "goTo('" + k + "')", '<svg viewBox="0 0 60 50" aria-hidden="true">' + P[2] + "</svg>", P[0], P[3], N[k]);
  }).join("");
  var c = PANES[PN] && PANES[PN][1] && !TK;
  $("tks").hidden = !c || PN === "students" && !!($("fShow").value || $("fName").value.trim());
@@ -1126,31 +1128,37 @@ function newPass(i, who) {
  });
 }
 
+var AVO = EGVoice($("annVo"));
+EGAnn.on(post);
+
 function drawAnn() {
  $("annList").innerHTML = NEWS.map(function(a, i) {
-  return '<div class="ai"><div class="k">' + esc(a.time) + " · " + (a.to === "الكل" ? "لكل الطلبة" : esc(lbl(a.to))) + ' <button class="sm" onclick="annDel(' + i + ')">امسح</button></div>' + esc(a.text) + "</div>";
+  return '<div class="ai"><div class="k">' + esc(a.time) + " · " + (a.to === "الكل" ? "لكل الطلبة" : esc(lbl(a.to))) + ' <button class="sm" onclick="annDel(' + i + ')">امسح</button></div>' + esc(a.text) + EGAnn.btn(a) + "</div>";
  }).join("");
 }
 
 function annSend() {
  var t = $("annText").value.trim();
- if (!t) return alert("اكتب الإعلان الأول");
- var to = $("annTo").value;
- post({
-  action: "announce",
-  to: to,
-  text: t
+ if (AVO.busy()) return alert("خلّص التسجيل الأول");
+ if (!t && !AVO.sec()) return alert("اكتب الإعلان الأول");
+ var to = $("annTo").value, B = $("annGo");
+ B.disabled = true;
+ B.textContent = "جاري النشر…";
+ AVO.data().then(function(d) {
+  return post({
+   action: "announce",
+   to: to,
+   text: t,
+   data: d,
+   sec: AVO.sec()
+  });
  }).then(function(r) {
+  B.disabled = false;
+  B.textContent = "انشر الإعلان";
   alert(r.msg);
   if (r.ok) {
-   NEWS.unshift({
-    time: "الآن",
-    to: $("annTo").value,
-    text: t,
-    row: 0
-   });
    $("annText").value = "";
-   drawAnn();
+   AVO.clear();
    go();
   }
  });
@@ -1161,6 +1169,7 @@ function annDel(i) {
  post({
   action: "delAnn",
   row: NEWS[i].row,
+  a: NEWS[i].a || "",
   text: NEWS[i].text
  }).then(function(r) {
   if (!r.ok) return alert(r.msg);
@@ -1174,6 +1183,19 @@ function drawStats() {
  if (PN === "exams") statsOf(TK, false, $("statsEx"));
 }
 
+/* نفس ترتيب صفحة الطالب: كل وحدة، ثم الشامل */
+function groupU(tr, hw, order, map) {
+ var k = CODE[tr], out = [], G = {};
+ order.forEach(function(id) {
+  var u = egUnit(k, map[id].u);
+  (G[u] = G[u] || []).push(id);
+ });
+ (UN[k] || []).forEach(function(x, i) {
+  if (G[i]) out = out.concat([ { h: x.t } ], G[i]);
+ });
+ return G[-1] ? out.concat([ { h: hw ? "واجبات شاملة" : "امتحانات شاملة" } ], G[-1]) : out;
+}
+
 function statsOf(tr, hw, box) {
  var st = ALL.filter(function(s) {
   return lbl(s.track) === tr && s.status === "موافق";
@@ -1184,6 +1206,7 @@ function statsOf(tr, hw, box) {
    if (!map[i.id]) {
     map[i.id] = {
      t: i.title,
+     u: i.title + " " + (i.lesson || ""),
      ex: i.exam,
      sc: [],
      tot: i.total,
@@ -1208,7 +1231,8 @@ function statsOf(tr, hw, box) {
   box.innerHTML = '<div style="color:#5a6b62;margin-top:8px">' + (hw ? "مفيش واجبات لسه" : "مفيش امتحانات لسه") + "</div>";
   return;
  }
- box.innerHTML = '<table class="stt"><colgroup><col style="width:34%"><col><col style="width:22%"><col><col></colgroup><tr class="h"><td>العنوان</td><td>سلّم</td><td>المتوسط</td><td>أعلى</td><td>أقل</td></tr>' + order.map(function(id) {
+ box.innerHTML = '<table class="stt"><colgroup><col style="width:34%"><col><col style="width:22%"><col><col></colgroup><tr class="h"><td>العنوان</td><td>سلّم</td><td>المتوسط</td><td>أعلى</td><td>أقل</td></tr>' + groupU(tr, hw, order, map).map(function(id) {
+  if (id.h) return '<tr><td colspan="5" class="ug">' + esc(id.h) + "</td></tr>";
   var m = map[id], n = m.sc.length, avg = n ? m.sc.reduce(function(a, b) {
    return a + b;
   }, 0) / n : null;
@@ -1771,7 +1795,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "71" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "72" + (m[2] || ""));
 }, true);
 </script>
 </body>
