@@ -69,11 +69,11 @@
   var Y0 = 128, BOT = 214;
   function beaker(x0, k, u) {
     var m = MT[k], g = k === "w" ? 1 : -1, xl = x0 + 12, xr = x0 + 148, cx = x0 + 80, ri = 8, w = 3;
-    var tb = 84 + 92 * ease(u / 0.55), inn = tb > Y0 + 2, s = ease((u - 0.4) / 0.6), H = (k === "w" ? 40 : 28) * s, d = "", x, y, i;
+    var tb = 84 + 92 * ease(u / 0.55), inn = tb > Y0 + 2, s = ease((u - 0.4) / 0.6), z = k === "w" ? 1 : 0.42, H = (k === "w" ? 42 : 16) * s, d = "", x, y, i;
     function wall(q) { return Math.exp(-q / 6); }
     for (x = xl; x <= xr + 0.01; x += 2) {
-      y = 8 * (wall(x - xl) + wall(xr - x));
-      if (inn) { var q = Math.abs(x - cx) - ri - w; y += 9 * s * wall(Math.max(0, q)); }
+      y = 9 * z * (wall(x - xl) + wall(xr - x));
+      if (inn) { var q = Math.abs(x - cx) - ri - w; y += 9 * z * s * wall(Math.max(0, q)); }
       d += (d ? "L" : "M") + x + " " + (Y0 - g * y).toFixed(2);
     }
     el("path", { d: d + "L" + xr + " " + BOT + "L" + xl + " " + BOT + "z", fill: m.f });
@@ -147,8 +147,8 @@
       dn = true; var t = this; t.disabled = true;
       run(1900, draw, function () {
         t.disabled = false; t.innerHTML = 'أعد التجربة <span class="en">Restart</span>';
-        b.innerHTML = '<div><p><b class="n">الماء <span class="en">Water</span></b></p>' + b2("تتسطح القطرة على السطح الأملس.", "The drop flattens out on the smooth surface.") + '</div><div class="st"><p><b class="n">الزئبق <span class="en">Mercury</span></b></p>' +
-          b2("تبقى القطرة كروية تقريبًا، لأن قوى التماسك في الزئبق أقوى بكثير منها في الماء.", "The drop stays nearly spherical, because the cohesive forces in mercury are much stronger than in water.") + "</div>" +
+        b.innerHTML = '<div><p><b class="n">الماء <span class="en">Water</span></b></p>' + b2("تتسطح القطرة على الزجاج، لأن قوى التماسك بين جزيئات الماء أضعف من قوى التلاصق بين الماء والزجاج.", "The drop flattens out on the glass, because the cohesive forces between water molecules are weaker than the adhesive forces between water and glass.") + '</div><div class="st"><p><b class="n">الزئبق <span class="en">Mercury</span></b></p>' +
+          b2("تبقى القطرة كروية تقريبًا، لأن قوى التماسك بين ذرات الزئبق قوية جدًا، وأكبر من قوى التلاصق بين الزئبق والزجاج.", "The drop stays nearly spherical, because the cohesive forces between mercury atoms are very strong, stronger than the adhesive forces between mercury and glass.") + "</div>" +
           '<div class="cmp st"><table><tr><th></th><th>التماسك<span class="en">Cohesive</span></th><th>التلاصق<span class="en">Adhesive</span></th></tr><tr><td>بين<span class="en">Between</span></td><td>جسيمات المادة نفسها<span class="en">Same substance</span></td><td>جسيمات مادتين مختلفتين<span class="en">Different substances</span></td></tr><tr><td>مثال<span class="en">Example</span></td><td>ماء مع ماء<span class="en">Water–water</span></td><td>ماء مع زجاج<span class="en">Water–glass</span></td></tr></table></div>';
         next(b, 3);
       });
