@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "39";
+ var V = "40";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -88,12 +88,16 @@ input[type=tel]{direction:ltr;text-align:right}
 .open{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:8px}
 .empty{color:var(--dim);text-align:center;padding:18px 0;font-weight:600}
 .viewbar{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;font-size:15px;padding:10px}.viewbar a{color:#1b4535}
+.now{border:2px solid var(--gold);background:#fffaf0;border-radius:8px;padding:14px 13px 12px;margin-top:14px}.now.hide{display:none}
+.now h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.now button{display:block;width:100%;text-align:start;border:0;border-top:1px solid #ecd9ae;background:none;color:var(--ink);font-family:"Plex Arabic","Arimo";padding:10px 0;cursor:pointer}
+.now b{display:block;font-size:16px;line-height:1.5}.now small{display:block;font-size:14px;font-weight:600;color:var(--dim)}.now small.l{color:var(--bad)}.now u{color:var(--navy);font-size:14px;font-weight:700}
 .unit{border:2px solid var(--navy);border-radius:8px;margin-bottom:12px;overflow:hidden}
 .uh{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:#fffaf0;color:var(--navy);font-family:"Plex Arabic","Arimo";padding:14px 13px;cursor:pointer;text-align:start}
 .uh b{display:block;font-size:18px;line-height:1.5}.uh small{display:block;font-size:14px;font-weight:600;direction:ltr;text-align:right}
 .uh i{font-style:normal;color:var(--gold);transition:transform .2s}.unit.on .uh{background:var(--navy);color:#fff}.unit.on .uh i{transform:rotate(180deg)}
 .ug{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;padding:14px 10px 12px;position:relative}
-.unit .ug::before{content:"";position:absolute;top:0;bottom:80px;left:50%;width:3px;margin-left:-1.5px;background:var(--gold)}
+.unit .ug::before{content:"";position:absolute;top:0;bottom:69px;left:50%;width:3px;margin-left:-1.5px;background:var(--gold)}
 .ut{position:relative;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:10px 5px 11px;font-family:"Plex Arabic","Arimo";cursor:pointer;text-align:center;text-decoration:none;display:block}
 .unit .ut::after{content:"";position:absolute;top:50%;width:15px;height:3px;margin-top:-1.5px;background:var(--gold)}.unit .ut.o1::after{left:-15px}.unit .ut.o2::after{right:-15px}
 .ut b{display:block;font-size:16px;line-height:1.45}.ut small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.ut small em{font-style:normal;color:var(--bad)}
@@ -206,6 +210,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div id="absWarn" class="warn hide"></div>
     <div id="parBox" class="warn hide"></div>
     <div id="warnBox" class="warn hide"><h3>إنذارات</h3><ul id="warnList"></ul></div>
+    <div id="nowBox" class="now hide"></div>
     <div class="term"><button class="th" onclick="tg(this)">اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
       <div id="askForm">
         <label class="upl pick">صوّر السؤال الذي لم تفهمه<input id="askFile" type="file" accept="image/*" onchange="askPick(this)"></label>
@@ -215,7 +220,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       </div>
       <div id="askList"></div>
     </div></div>
-    <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb hide" id="t2">
+    <div class="term"><button class="th on" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb" id="t2">
     <div id="uBox"></div></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div><button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
     <div id="supList"></div>
@@ -227,7 +232,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <div id="vidM" class="mod hide" onclick="if(event.target===this)closeVid()"><div class="bx">
   <button class="cl" onclick="closeVid()" aria-label="إغلاق">✕</button>
   <h3>طريقة التسجيل في المنصة</h3>
-  <video id="vid" src="reg-video.mp4?v=4" poster="reg-video.jpg?v=4" controls playsinline muted preload="none"></video>
+  <video id="vid" src="reg-video.mp4?v=5" poster="reg-video.jpg?v=4" controls playsinline muted preload="none"></video>
 </div></div>
 <div id="supM" class="mod hide" onclick="if(event.target===this)closeSup()"><div class="bx">
   <button class="cl" onclick="closeSup()" aria-label="إغلاق">✕</button>
@@ -643,6 +648,47 @@ function uSet(k, v) {
  });
 }
 
+/* «المطلوب منك الآن»: واجب لم يُسلَّم، وامتحان متاح أو يبدأ خلال 7 أيام */
+function renderNow() {
+ var l = (DATA && DATA.items || []).filter(function(i) {
+  if (i.done || i.state === "closed") return false;
+  if (i.type === "واجب") return true;
+  if (i.type !== "امتحان") return false;
+  return i.state !== "early" || new Date(String(i.open).slice(0, 16).replace(" ", "T") + ":00+04:00") - Date.now() < 6048e5;
+ }).sort(function(a, b) {
+  function k(i) {
+   return i.late ? "0" : String((i.state === "early" ? i.open : i.due) || "9");
+  }
+  return k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0;
+ });
+ $("nowBox").classList.toggle("hide", !l.length);
+ $("nowBox").innerHTML = "<h3>المطلوب منك الآن</h3>" + l.map(function(i) {
+  var t = i.state === "early" ? "يبدأ يوم " + dmy(i.open) + " الساعة " + i.open.slice(11) + " بتوقيت الإمارات" : i.late ? "متأخر " + dayWord(i.late) : i.due ? "آخر موعد للتسليم: " + dmy(i.due) : i.type === "امتحان" ? "الامتحان متاح الآن" : "لم يتم التسليم بعد";
+  return '<button type="button" onclick="uGo(' + DATA.items.indexOf(i) + ')"><b>' + esc(i.title) + "</b><small" + (i.late ? ' class="l"' : "") + ">" + esc(t) + "</small><u>انتقل إليه</u></button>";
+ }).join("");
+}
+
+function uGo(n) {
+ var i = DATA.items[n], k = i.type === "واجب" ? "h" : "x", t = $("t2");
+ US = i.un < 0 ? {
+  u: -1,
+  s: "",
+  g: "g" + k
+ } : {
+  u: i.un,
+  s: k,
+  g: ""
+ };
+ t.classList.remove("hide");
+ t.previousElementSibling.classList.add("on");
+ renderUnits();
+ var e = document.querySelector(i.un < 0 ? ".gen .up" : ".unit.on .up");
+ if (e) e.scrollIntoView({
+  behavior: "smooth",
+  block: "start"
+ });
+}
+
 function cnt(n, a, b, c) {
  return n === 0 ? "قريبًا إن شاء الله" : n === 1 ? a : n === 2 ? b : n + " " + c;
 }
@@ -711,7 +757,7 @@ function renderUnits() {
  }
  var h = un.map(function(u, i) {
   var o = US.u === i;
-  return '<div class="unit' + (o ? " on" : "") + '"><button type="button" class="uh" aria-expanded="' + o + '" onclick="uSet(\'u\',' + i + ')"><span><b>' + esc(u.t) + "</b>" + (u.e ? "<small>" + esc(u.e) + "</small>" : "") + "</span><i>▼</i></button>" + (o ? tiles([ me(i), it(i, "واجب", "h", "الواجبات", "h"), it(i, "امتحان", "x", "الامتحانات", "x"), it(i, "مراجعة", "r", "المراجعات", "r"), ex(u.p, "p", "مسائل تفاعلية", [ "مسألة واحدة", "مسألتان", "مسائل" ]), ex(u.l, "l", "مختبر أينشتاين الخليج", [ "تجربة واحدة", "تجربتان", "تجارب" ]) ], "s") : "") + "</div>";
+  return '<div class="unit' + (o ? " on" : "") + '"><button type="button" class="uh" aria-expanded="' + o + '" onclick="uSet(\'u\',' + i + ')"><span><b>' + esc(u.t) + "</b>" + (u.e ? "<small>" + esc(u.e) + "</small>" : "") + "</span><i>▼</i></button>" + (o ? tiles([ me(i), ex(u.l, "l", "مختبر أينشتاين الخليج", [ "تجربة واحدة", "تجربتان", "تجارب" ]), ex(u.p, "p", "مسائل تفاعلية", [ "مسألة واحدة", "مسألتان", "مسائل" ]), it(i, "واجب", "h", "الواجبات", "h"), it(i, "مراجعة", "r", "المراجعات", "r"), it(i, "امتحان", "x", "الامتحانات", "x") ], "s") : "") + "</div>";
  }).join("");
  var g = [ it(-1, "امتحان", "gx", "امتحانات شاملة", "x"), it(-1, "واجب", "gh", "واجبات شاملة", "h") ], dn = items.filter(function(i) {
   return i.done;
@@ -726,6 +772,7 @@ function renderUnits() {
  g.push([ "gg", "درجاتي", "g", dn.length ? cnt(dn.length, "درجة واحدة", "درجتان", "درجات") : "لا يوجد بعد", function() {
   return dn.length ? itemsHtml(dn, "درجاتي") : '<div class="empty">لا توجد درجات بعد</div>';
  } ], [ "gb", "بنك الأسئلة", "b", "أسئلتك التي أخطأت فيها، وأسئلة الصف", null, VIEWDATA ? "#" : "bank.html" ]);
+ renderNow();
  $("uBox").innerHTML = h + '<div class="gen">' + tiles(g, "g") + "</div>";
 }
 
