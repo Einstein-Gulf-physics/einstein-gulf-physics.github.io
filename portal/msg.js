@@ -7,3 +7,47 @@ window.egMsg = function(r) {
  r.msg = r.msg.replace(/كلّم الأستاذ رامي عبد الفتاح/g, T);
  return r;
 };
+
+/* بعد تحديث المنصة: تُستبدل الجلسة القديمة بجديدة من غير طلب كلمة المرور */
+(function() {
+ var W = {};
+ function send(api, b) {
+  return fetch(api, {
+   method: "POST",
+   headers: {
+    "Content-Type": "text/plain;charset=utf-8"
+   },
+   body: JSON.stringify(b)
+  }).then(function(r) {
+   return r.json();
+  });
+ }
+ function save(old, now) {
+  try {
+   [ "eg_token", "eg_ptoken", "eg_ttok" ].forEach(function(k) {
+    if (localStorage.getItem(k) === old) localStorage.setItem(k, now);
+   });
+  } catch (e) {}
+ }
+ window.egAuth = function(api, body, r) {
+  var k = body.token ? "token" : "ttoken", old = body[k];
+  if (!old || !r || r.ok || !(r.code === "auth" || k === "ttoken" && r.msg === "باسورد الأستاذ غلط")) return r;
+  W[old] = W[old] || send(api, {
+   action: "swap",
+   token: old
+  }).then(function(x) {
+   if (x && x.ok && x.token) save(old, x.token);
+   return x && x.ok ? x.token : "";
+  }).catch(function() {
+   W[old] = null;
+   return "";
+  });
+  return W[old].then(function(t) {
+   if (!t) return r;
+   var b = {}, i;
+   for (i in body) b[i] = body[i];
+   b[k] = t;
+   return send(api, b);
+  });
+ };
+})();

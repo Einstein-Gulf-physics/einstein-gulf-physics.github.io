@@ -15,14 +15,22 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "81";
+ var V = "82", BUSY = 0;
+ [ "pointerdown", "keydown" ].forEach(function(e) {
+  window.addEventListener(e, function() {
+   BUSY = 1;
+  }, {
+   capture: true,
+   once: true
+  });
+ });
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
   return r.ok ? r.text() : V;
  }).then(function(t) {
   t = t.trim();
-  if (/^\d+$/.test(t) && t !== V && location.search.indexOf("v=" + t) < 0) location.replace(location.pathname + "?v=" + t + location.search.replace(/^\?/, "&").replace(/&v=\d+/, "") + location.hash);
+  if (!BUSY && /^\d+$/.test(t) && t !== V && location.search.indexOf("v=" + t) < 0) location.replace(location.pathname + "?v=" + t + location.search.replace(/^\?/, "&").replace(/&v=\d+/, "") + location.hash);
  }).catch(function() {});
 })();
 </script>
@@ -47,7 +55,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 details.mm{padding:4px 14px;margin-bottom:8px;box-shadow:none}details.mm[open]{padding-bottom:12px}
 .qts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.qt svg{width:62px;height:50px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.qt .ln{stroke:#b98a35}.qt b{font-size:16px}.qt small{font-size:13px;color:var(--dim);font-weight:600}.qt em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}.qt[aria-expanded=true]{background:var(--navy);color:#fff}.qt[aria-expanded=true] svg{stroke:#fff}.qt[aria-expanded=true] .ln{stroke:#e2c07a}.qt[aria-expanded=true] small{color:#e2c07a}.qp[hidden]{display:none}.qp{margin-top:10px}
 .lb .cls{margin:10px 0 0}.cb.lt{padding:10px 14px 4px;background:#fff}.ch em.k2{background:#e4f3ea;color:#176b3b}
-.who{margin-top:12px}.who summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--navy);min-height:32px}.who ol{margin:2px 0 0;padding-inline-start:26px}.who li{font-size:15px;font-weight:600;line-height:2}.who li small{display:block;font-size:12.5px;font-weight:400;color:#5a6b62;line-height:1.5}.stt .ug{background:#e9f2ec;color:var(--navy);font-weight:800;text-align:right}.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tls.three{grid-template-columns:repeat(3,1fr)}.tls[hidden],.pane[hidden],.labt[hidden],#hub[hidden]{display:none}
+.lw{border-bottom:2px solid var(--line);padding:0 0 10px;margin-bottom:4px}.lw .who{margin-top:4px}.lw:last-child{border-bottom:0}.labs .lu .lw a{padding:0}.who{margin-top:12px}.who summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--navy);min-height:32px}.who ol{margin:2px 0 0;padding-inline-start:26px}.who li{font-size:15px;font-weight:600;line-height:2}.who li small{display:block;font-size:12.5px;font-weight:400;color:#5a6b62;line-height:1.5}.stt .ug{background:#e9f2ec;color:var(--navy);font-weight:800;text-align:right}.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tls.three{grid-template-columns:repeat(3,1fr)}.tls[hidden],.pane[hidden],.labt[hidden],#hub[hidden]{display:none}
 .tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:122px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}.tl:active{background:#e9f2ec}.tl svg{width:64px;height:53px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.tl .ln{stroke:#b98a35}.tl .mt{fill:#fff}.tl b{font-size:16px;line-height:1.4;color:var(--navy)}.tl small{font-size:13px;color:var(--dim);font-weight:600;line-height:1.4}.tl .no{font:700 34px/1.1 "Arimo",sans-serif;color:#b98a35}
 .tl em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}
 #bar2{display:flex;align-items:center;gap:12px;margin-bottom:12px}#bar2.hide{display:none}#bar2 button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}#bar2 h2{margin:0;font-size:18px;line-height:1.4;color:var(--navy)}
@@ -153,7 +161,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div class="pane card" data-p="exams" data-c hidden><div id="statsEx"></div></div>
     <div class="pane card" data-p="memos" data-c hidden id="memoBox"></div>
     <div class="pane card labs" data-p="interactive" data-c hidden>
-      <div style="color:#5a6b62;font-size:14px;line-height:1.7">هذه القائمة لك وحدك لتجربة المسائل والتجارب. الطالب يجدها داخل كل وحدة في صفحته.</div>
+      <div style="color:#5a6b62;font-size:14px;line-height:1.7">اضغط على اسم المسألة تجرّبها بنفسك. وتحتها تعرف مين اشتغل عليها وإزاي.</div>
       <div class="labt" data-t="12 متقدم بريدج" hidden>
       <div class="lu"><b>الوحدة 4: المكثفات</b><a href="plates.html#teacher">المكثف متوازي اللوحين<small>مختبر أينشتاين الخليج</small></a><a href="graph4.html#teacher">شحنة المكثف وفرق الجهد<small>مسائل تفاعلية · رسم بياني</small></a><a href="capcd.html#teacher">المكثف متوازي اللوحين: المساحة المشتركة<small>مسائل تفاعلية</small></a><a href="capsw.html#teacher">مكثفان ومفتاح<small>مسائل تفاعلية · سؤال وزارة 2018-2019</small></a><a href="cap.html#teacher">توصيل المكثفات<small>مسائل تفاعلية · سؤال وزارة</small></a></div>
       <div class="lu"><b>الوحدة 5: التيار الكهربائي والمقاومة</b><a href="clay.html#teacher">سحب السلك وإعادة تشكيله<small>مختبر أينشتاين الخليج</small></a><a href="tube.html#teacher">مقاومة الأسطوانة الجوفاء<small>مختبر أينشتاين الخليج</small></a><a href="area.html#teacher">الشحنة الكلية من منحنى التيار والزمن<small>مسائل تفاعلية</small></a><a href="qt.html#teacher">شدة التيار من منحنى الشحنة والزمن<small>مسائل تفاعلية</small></a><a href="lab.html#teacher">التمثيل البياني: المقاومة وقانون أوم<small>مسائل تفاعلية</small></a><a href="slope.html#teacher">المقارنة بين سلكين من الرسم البياني<small>مسائل تفاعلية</small></a></div></div>
@@ -182,12 +190,12 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 </main>
 
-<script src="msg.js?v=6"></script>
+<script src="msg.js?v=7"></script>
 <script src="report.js?v=4"></script>
 <script src="chat.js?v=3"></script>
 <script src="units.js?v=1"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
+var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
 
 var ALL = [], VIEW = [], SHOWN = 30;
 
@@ -338,6 +346,7 @@ function route() {
  [].forEach.call(document.querySelectorAll(".labt"), function(e) {
   e.hidden = e.dataset.t !== t;
  });
+ if (p === "interactive" && t) drawLabs(t);
  qShow();
  SHOWN = 30;
  drawNav();
@@ -362,16 +371,19 @@ try {
 
 function go() {
  $("msg").textContent = "لحظة…";
+ var Q0 = tAuth({
+  action: "teacher"
+ });
  fetch(API, {
   method: "POST",
   headers: {
    "Content-Type": "text/plain;charset=utf-8"
   },
-  body: JSON.stringify(tAuth({
-   action: "teacher"
-  }))
+  body: JSON.stringify(Q0)
  }).then(function(r) {
   return r.json();
+ }).then(function(r) {
+  return egAuth(API, Q0, r);
  }).then(function(r) {
   if (!r.ok) {
    if (r.code !== "busy") try {
@@ -392,6 +404,7 @@ function go() {
   LASTBK = r.lastBackup || "";
   MEMO = r.memos || [];
   MLOG = r.mlog || {};
+  LABS = r.labs || {};
   var D = IDEF = r.idef || {};
   ALL = (r.students || []).map(function(s) {
    s.items = (s.items || []).map(function(x) {
@@ -986,6 +999,8 @@ function post1(o) {
  }).then(function(r) {
   return r.json();
  }).then(function(r) {
+  return egAuth(API, o, r);
+ }).then(function(r) {
   return egMsg(r);
  }).catch(function() {
   return {
@@ -1001,16 +1016,58 @@ function cnt(n) {
  return n === 1 ? "طالب واحد" : n === 2 ? "طالبان" : n + (n < 11 ? " طلاب" : " طالبًا");
 }
 
+/* متابعة المسائل التفاعلية: الأسماء تحت كل مسألة */
+var LABS = {};
+
+function labMin(s) {
+ var m = Math.round(s / 60);
+ return s < 60 ? "أقل من دقيقة" : m === 1 ? "دقيقة واحدة" : m === 2 ? "دقيقتين" : m + (m < 11 ? " دقايق" : " دقيقة");
+}
+
+function labLine(x) {
+ var L = [ labMin(x.s) ], g = x.g.split("/");
+ if (+g[1] > 1) L.push("خلّص " + g[0] + " من " + g[1] + " مسائل");
+ if (x.h) L.push("جرّب بإيده " + (x.h === 1 ? "مرة" : x.h === 2 ? "مرتين" : x.h + (x.h < 11 ? " مرات" : " مرة")));
+ if (x.q) L.push("صح من أول مرة: " + x.r + " من " + x.q);
+ if (x.l === 2) L.push(x.st > 1 && x.f * 2 >= x.st ? "ضغط الخطوات ورا بعض" : "خلّصها بسرعة");
+ if (x.n > 1) L.push(x.n === 2 ? "رجع لها مرة تانية" : "شافها " + x.n + (x.n < 11 ? " مرات" : " مرة"));
+ L.push("آخر مرة " + x.t);
+ return L.map(esc).join(" · ");
+}
+
+function drawLabs(t) {
+ var st = ALL.filter(function(s) {
+  return lbl(s.track) === t && s.status === "موافق";
+ });
+ [].forEach.call(document.querySelectorAll('.labt[data-t="' + t + '"] a'), function(a) {
+  var M = LABS[a.getAttribute("href").split(".")[0]] || {}, b = a.nextElementSibling;
+  if (!b || b.className !== "lw") {
+   b = document.createElement("div");
+   b.className = "lw";
+   a.parentNode.insertBefore(b, a.nextSibling);
+  }
+  b.innerHTML = [ [ 3, "اشتغل بجد ✅" ], [ 1, "شافها وما كملش" ], [ 2, "جري عليها" ], [ 0, "لسه ما شافهاش ❌" ] ].map(function(k) {
+   return whoHtml(k[1], st.filter(function(s) {
+    return (M[s.phone] ? M[s.phone].l : 0) === k[0];
+   }).map(function(s) {
+    return "<li>" + esc(s.name) + (k[0] ? "<small>" + labLine(M[s.phone]) + "</small>" : "") + "</li>";
+   }));
+  }).join("");
+ });
+}
+
+/* الأسماء ظاهرة على طول، ولو الصف كبير تظهر بضغطة على العنوان */
+function whoHtml(h, L) {
+ return L.length ? '<details class="who"' + (L.length < 11 ? " open" : "") + "><summary>" + h + " (" + L.length + ")</summary><ol>" + L.join("") + "</ol></details>" : "";
+}
+
 function memoHtml(t) {
  var M = MEMO.filter(function(m) {
   return m.track === t && m.visible;
  }), st = ALL.filter(function(s) {
   return lbl(s.track) === t && s.status === "موافق";
  });
- /* الأسماء ظاهرة على طول، ولو الصف كبير تظهر بضغطة على العنوان */
- var who = function(h, L) {
-  return L.length ? '<details class="who"' + (L.length < 11 ? " open" : "") + "><summary>" + h + " (" + L.length + ")</summary><ol>" + L.join("") + "</ol></details>" : "";
- };
+ var who = whoHtml;
  return (M.length ? M.map(function(m) {
   var L = MLOG[m.n] || {}, yes = st.filter(function(s) {
    return L[s.phone];
@@ -2003,7 +2060,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "81" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "82" + (m[2] || ""));
 }, true);
 </script>
 </body>

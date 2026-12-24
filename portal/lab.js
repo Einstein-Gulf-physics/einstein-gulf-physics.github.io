@@ -167,6 +167,7 @@
     HOLD = Date.now();
     var s = Q[cur].series[S.s], p = s.p[S.i];
     dot(p, s.c, S.pts); cross(p[0], p[1], s.c);
+    if (window.EGT) EGT.ans(!help && !S.miss);
     S.i++; S.miss = 0;
     if (S.i >= s.p.length) { S.step = 1; S.crs.innerHTML = ""; $("read").innerHTML = ""; show(); } else { show(); say(help ? "هذا مكان النقطة. ضع النقطة التالية." : "صح. ضع النقطة التالية.", 1); }
   }

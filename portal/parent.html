@@ -86,11 +86,11 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <h3>طريقة تسجيل ولي الأمر</h3>
   <video id="vid" src="parent-video.mp4?v=3" poster="parent-video.jpg?v=3" controls playsinline muted preload="none"></video>
 </div></div>
-<script src="msg.js?v=6"></script>
+<script src="msg.js?v=7"></script>
 <script src="report.js?v=4"></script>
 <script src="chat.js?v=3"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
+var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
 
 var MODE = 1, TK = "eg_ptoken";
 
@@ -153,6 +153,8 @@ function api1(o) {
   body: JSON.stringify(o)
  }).then(function(r) {
   return r.json();
+ }).then(function(r) {
+  return egAuth(API, o, r);
  }).then(egMsg).catch(function() {
   return {
    ok: false,

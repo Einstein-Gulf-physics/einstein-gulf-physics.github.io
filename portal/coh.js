@@ -176,6 +176,7 @@
     ops.forEach(function (z) {
       z.onclick = function () {
         var ok = z.dataset.k === "0", s = $("say"); tries++;
+        if (tries === 1 && window.EGT) EGT.ans(ok);
         if (!ok) { z.classList.add("no"); z.disabled = true; }
         s.className = "say " + (ok ? "ok" : "bad");
         if (!ok && tries < 2) { s.innerHTML = 'خطأ، حاول مرة ثانية <span class="en">Try again</span>'; return; }

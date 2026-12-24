@@ -7,7 +7,14 @@
  function open() {
   gate.hidden = true;
   document.getElementById("lab").hidden = false;
+  if (!T && !view) {
+   var k = document.createElement("script");
+   k.async = false;
+   k.src = "track.js?v=1";
+   document.body.appendChild(k);
+  }
   var s = document.createElement("script");
+  s.async = false;
   s.src = me.src;
   document.body.appendChild(s);
  }

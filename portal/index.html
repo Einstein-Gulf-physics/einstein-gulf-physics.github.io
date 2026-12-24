@@ -25,14 +25,22 @@
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "81";
+ var V = "82", BUSY = 0;
+ [ "pointerdown", "keydown" ].forEach(function(e) {
+  window.addEventListener(e, function() {
+   BUSY = 1;
+  }, {
+   capture: true,
+   once: true
+  });
+ });
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
   return r.ok ? r.text() : V;
  }).then(function(t) {
   t = t.trim();
-  if (/^\d+$/.test(t) && t !== V && location.search.indexOf("v=" + t) < 0) location.replace(location.pathname + "?v=" + t + location.search.replace(/^\?/, "&").replace(/&v=\d+/, "") + location.hash);
+  if (!BUSY && /^\d+$/.test(t) && t !== V && location.search.indexOf("v=" + t) < 0) location.replace(location.pathname + "?v=" + t + location.search.replace(/^\?/, "&").replace(/&v=\d+/, "") + location.hash);
  }).catch(function() {});
 })();
 </script>
@@ -245,15 +253,15 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="supOut2"></div>
 </div></div>
 <script src="weekly.js?v=1"></script>
-<script src="msg.js?v=6"></script>
-<script src="portal.js?v=17"></script>
+<script src="msg.js?v=7"></script>
+<script src="portal.js?v=18"></script>
 <script src="q.js?v=3"></script>
 <script src="chat.js?v=3"></script>
 <script src="units.js?v=1"></script>
 <script src="stamp.js?v=2"></script>
 <script src="sound.js?v=2"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
+var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
 
 var DEMO = !API;
 
@@ -428,6 +436,8 @@ function api1(body) {
   body: JSON.stringify(body)
  }).then(function(r) {
   return r.json();
+ }).then(function(r) {
+  return egAuth(API, body, r);
  }).then(function(r) {
   return egMsg(r);
  }).catch(function() {
@@ -1088,7 +1098,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "81" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "82" + (m[2] || ""));
 }, true);
 </script>
 </body>

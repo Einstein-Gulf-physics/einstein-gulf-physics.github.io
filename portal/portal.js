@@ -1,5 +1,5 @@
 (function() {
- var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
+ var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
  var LOGIN = "/portal/";
  function load(k) {
   try {
@@ -27,6 +27,8 @@
    body: JSON.stringify(body)
   }).then(function(r) {
    return r.json();
+  }).then(function(r) {
+   return window.egAuth ? egAuth(API, body, r) : r;
   }).then(function(r) {
    return window.egMsg ? egMsg(r) : r;
   }).catch(function() {
@@ -180,6 +182,42 @@
    send(id, p[id], null, 0);
   });
  }
+ function beat(b) {
+  return fetch(API, {
+   method: "POST",
+   keepalive: true,
+   headers: {
+    "Content-Type": "text/plain;charset=utf-8"
+   },
+   body: JSON.stringify(b)
+  }).then(function(r) {
+   return r.json();
+  }).then(function(r) {
+   if (r && !r.ok && (r.code === "busy" || r.code === "auth")) return false;
+   var L = ld("eg_beat") || {}, c = L[b.id];
+   if (c && c.vid === b.vid && c.sec === b.sec) {
+    delete L[b.id];
+    sv("eg_beat", L);
+   }
+   return true;
+  }).catch(function() {
+   return false;
+  });
+ }
+ /* ما لم يصل من متابعة المسائل يُرسل في الزيارة التالية */
+ setTimeout(function() {
+  var L = ld("eg_beat") || {}, t = load("eg_token");
+  if (t) Object.keys(L).forEach(function(k) {
+   /* جهاز مشترك: لا تُحسب زيارة طالب لطالب آخر */
+   if (String(L[k].token).split("~")[0] !== t.split("~")[0]) {
+    delete L[k];
+    sv("eg_beat", L);
+    return;
+   }
+   L[k].token = t;
+   beat(L[k]);
+  });
+ }, 4000);
  setTimeout(flush, 1500);
  window.EGPortal = {
   saveDraft: function(id, data) {
@@ -196,6 +234,13 @@
   },
   flush: flush,
   post: post,
+  /* إرسال صامت يكتمل حتى لو أُغلقت الصفحة */
+  beat: function(b) {
+   var k = b.id, L = ld("eg_beat") || {};
+   L[k] = b;
+   sv("eg_beat", L);
+   return beat(b);
+  },
   device: dev,
   clearDraft: function(id) {
    sv("eg_d_" + id, null);
