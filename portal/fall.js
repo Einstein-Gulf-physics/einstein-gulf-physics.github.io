@@ -71,13 +71,6 @@
     set(B[k + "k"], { transform: "translate(0," + (TOP + (HT - a) / 2 - 3) + ")", opacity: HT - a > 38 ? 1 : 0 });
   }
 
-  /* نوع التصادم يحدد الطاقة الميكانيكية بعد الاصطدام مباشرة */
-  var COL = '<p class="ch">الطاقة الميكانيكية للجسم ' + m("<i>GPE</i> + <i>KE</i>") + ' بعد الاصطدام مباشرة تعتمد على نوع التصادم:<span class="e2 en">The body’s ME (GPE + KE) just after the impact depends on the type of collision:</span></p><table class="ct"><tr><th>نوع التصادم<span class="en">Collision</span></th><th>الجسم<span class="en">The body</span></th><th>' + m("<i>ME</i><sub>f</sub>") + "</th></tr>" + [
-    ["مرن", "Elastic", "يرتد بسرعة الاصطدام نفسها", "bounces at the same speed it hit with", "= 1470 J"],
-    ["غير مرن", "Inelastic", "يرتد بسرعة أقل", "bounces more slowly", "&lt; 1470 J<br>&gt; 0"],
-    ["عديم المرونة", "Perfectly inelastic", "لا يرتد ويتوقف", "stops, no bounce", "= 0"],
-    ["فوق مرن (انفجاري)", "Superelastic (explosive)", "يرتد بسرعة أكبر، لأن طاقة مختزنة تحررت، كطاقة نابض مضغوط", "bounces faster, because stored energy is released, such as in a compressed spring", "&gt; 1470 J"]
-  ].map(function (c, i) { return "<tr" + (i === 2 ? ' class="now2"' : "") + "><td><b>" + c[0] + '</b><span class="en">' + c[1] + "</span></td><td>" + c[2] + '<span class="en">' + c[3] + "</span></td><td>" + m(c[4]) + "</td></tr>"; }).join("") + "</table>";
   function row(a) { return '<b class="gp">' + a[0] + "</b><s>+</s><b class=\"ke\">" + a[1] + '</b><u>=</u><b class="gp">' + a[2] + "</b><s>+</s><b class=\"ke\">" + a[3] + "</b>"; }
   function draw() {
     var g = Math.round(M * G * h), k = rest ? 0 : E - g, v = rest ? 0 : spd(h), y = Y(h) - R, a = HT * h / H, L = v / 24.25 * 46, up = h > 29.99;
@@ -97,7 +90,7 @@
     var hit = !raf && h === 0, a2 = rest ? "إذا اصطدم الجسم بالأرض <b>ولم يرتد</b> وتوقف: " + m("<i>v</i> = 0") + "، فتكون " + m("<i>KE</i> = 0") + ". وعند سطح الأرض " + m("<i>h</i> = 0") + "، فتكون " + m("<i>GPE</i> = 0") + ". إذن " + m("<i>ME</i> = 0") + ".<br>الطاقة الميكانيكية ليست محفوظة في هذا التصادم، أما الطاقة الكلية فمحفوظة. الطاقة لم تختفِ، بل تحولت إلى طاقة حرارية وصوت." : "لحظة ملامسة الأرض، وقبل أن يتوقف الجسم: السرعة والطاقة الحركية عند <b>القيمة العظمى</b> أثناء السقوط.",
       e2 = rest ? "If the body hits the ground and stops without bouncing, v = 0, so KE = 0. At the ground h = 0, so GPE = 0. Therefore ME = 0. Mechanical energy is not conserved in this collision, but total energy is conserved. The energy did not disappear; it was transformed into thermal energy and sound." : "At the instant of touching the ground, before the body stops, the speed and KE are at their maximum for the fall.";
     $("vn").hidden = rest;
-    $("say2").hidden = !hit; $("say2").className = "hit" + (rest ? " r" : ""); $("say2").innerHTML = hit ? a2 + '<span class="e2 en">' + e2 + "</span>" + (rest ? COL : "") : "";
+    $("say2").hidden = !hit; $("say2").className = "hit" + (rest ? " r" : ""); $("say2").innerHTML = hit ? a2 + '<span class="e2 en">' + e2 + "</span>" : "";
     ghosts.forEach(function (z) { z.e.setAttribute("opacity", trail && z.h > h + 1 ? 0.2 : 0); });
     $("now").innerHTML = "<div>الارتفاع " + m("Height") + "<br>" + m("<i>h</i> = " + (raf ? h.toFixed(1) : Math.round(h)) + " m") + "</div><div>السرعة " + m("Speed") + "<br>" + m("<i>v</i> = " + (v ? v.toFixed(2) : "0") + " m/s") + "</div>";
     [].forEach.call($("pts").children, function (b) { b.classList.toggle("on", !raf && +b.dataset.h === h && !!b.dataset.r === rest); });
