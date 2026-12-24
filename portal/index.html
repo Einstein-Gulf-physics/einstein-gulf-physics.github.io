@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "73";
+ var V = "74";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -229,7 +229,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <div id="vidM" class="mod hide" onclick="if(event.target===this)closeVid()"><div class="bx">
   <button class="cl" onclick="closeVid()" aria-label="إغلاق">✕</button>
   <h3>طريقة التسجيل في المنصة</h3>
-  <video id="vid" src="reg-video.mp4?v=7" poster="reg-video.jpg?v=6" controls playsinline muted preload="none"></video>
+  <video id="vid" src="reg-video.mp4?v=8" poster="reg-video.jpg?v=6" controls playsinline muted preload="none"></video>
 </div></div>
 <div id="supM" class="mod hide" onclick="if(event.target===this)closeSup()"><div class="bx">
   <button class="cl" onclick="closeSup()" aria-label="إغلاق">✕</button>
@@ -1079,7 +1079,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "73" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "74" + (m[2] || ""));
 }, true);
 </script>
 </body>
