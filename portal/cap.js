@@ -31,6 +31,7 @@
   ];
   var cur = 0, st = 0, D = {};
   function tabs() {
+    if (Q.length < 2) return;
     $("tabs").innerHTML = Q.map(function (q, i) { return '<button type="button" class="' + (i === cur ? "on " : "") + (D[i] ? "done" : "") + '" data-i="' + i + '">' + (q.tab || (X ? "المطلوب " : "س") + q.no) + "</button>"; }).join("");
     [].forEach.call($("tabs").children, function (b) { b.onclick = function () { go(+b.dataset.i); }; });
   }
