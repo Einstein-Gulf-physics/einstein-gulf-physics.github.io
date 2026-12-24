@@ -31,14 +31,14 @@
   ];
   var cur = 0, st = 0, D = {};
   function tabs() {
-    $("tabs").innerHTML = Q.map(function (q, i) { return '<button type="button" class="' + (i === cur ? "on " : "") + (D[i] ? "done" : "") + '" data-i="' + i + '">' + (X ? "المطلوب " : "س") + q.no + "</button>"; }).join("");
+    $("tabs").innerHTML = Q.map(function (q, i) { return '<button type="button" class="' + (i === cur ? "on " : "") + (D[i] ? "done" : "") + '" data-i="' + i + '">' + (q.tab || (X ? "المطلوب " : "س") + q.no) + "</button>"; }).join("");
     [].forEach.call($("tabs").children, function (b) { b.onclick = function () { go(+b.dataset.i); }; });
   }
-  function go(i) { cur = i; st = 0; tabs(); ask(""); }
+  function go(i) { cur = i; st = 0; tabs(); if (X && X.on) X.on(i, 0); ask(""); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function ask(done) {
     var q = Q[cur], s = q.s[st], b = $("box"), tries = 0;
-    b.innerHTML = '<p class="q">' + q.no + "- " + q.t + (q.mk ? ' <span class="e2" style="display:inline">(' + q.mk + " درجات)</span>" : "") + "</p>" + done + '<div class="st"><p><b class="n">' + s.q + "</b></p>" +
+    b.innerHTML = '<p class="q">' + (q.tab ? "" : q.no + "- ") + q.t + (q.mk ? ' <span class="e2" style="display:inline">(' + q.mk + " درجات)</span>" : "") + "</p>" + done + '<div class="st"><p><b class="n">' + s.q + "</b></p>" +
       shuffle(s.o.map(function (o, i) { return '<button type="button" class="op" data-k="' + i + '"><span>' + o + "</span></button>"; })).join("") + '<p class="say" id="say"></p><div id="why"></div></div>';
     var ops = [].slice.call(b.querySelectorAll(".op"));
     ops.forEach(function (o) {
@@ -50,8 +50,9 @@
         ops.forEach(function (z) { z.disabled = true; if (z.dataset.k === "0") z.classList.add("good"); });
         e.textContent = ok ? "صح" : "الإجابة الصحيحة باللون الأخضر.";
         var last = st === q.s.length - 1;
+        if (X && X.on) X.on(cur, st + 1);
         if (last) { D[cur] = 1; tabs(); }
-        $("why").innerHTML = s.w + (last ? '<p class="say ok">' + (X ? "انتهى المطلوب " : "انتهى السؤال ") + '' + q.no + ".</p>" + (cur < Q.length - 1 ? '<button class="btn" id="nx">' + (X ? "المطلوب التالي" : "السؤال التالي") + '</button>' : '<button class="lnk" id="nx">أعد المسألة من البداية</button>') : '<button class="btn" id="nx">الخطوة التالية</button>');
+        $("why").innerHTML = s.w + (last ? '<p class="say ok">' + (q.end || (X ? "انتهى المطلوب " : "انتهى السؤال ") + q.no + ".") + "</p>" + (cur < Q.length - 1 ? '<button class="btn" id="nx">' + (q.nx || (X ? "المطلوب التالي" : "السؤال التالي")) + '</button>' : '<button class="lnk" id="nx">أعد المسألة من البداية</button>') : '<button class="btn" id="nx">الخطوة التالية</button>');
         $("nx").onclick = function () {
           if (!last) { st++; ask(done + '<div class="st">' + s.w + "</div>"); $("say").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
           else { go(cur < Q.length - 1 ? cur + 1 : 0); window.scrollTo(0, 0); }
