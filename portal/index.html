@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "56";
+ var V = "57";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -587,7 +587,7 @@ function renderT1(track) {
 var MAPK = "", UN = {
  b12: [
   { no: /الوحدة (4|الرابعة)/, re: /مكثف|سعة/, t: "الوحدة 4: المكثفات", p: [["شحنة المكثف وفرق الجهد", "رسم بياني", "graph4.html"], ["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين اللوحين", "capcd.html"], ["مكثفان ومفتاح", "سؤال وزارة 2018-2019", "capsw.html"], ["توصيل المكثفات", "سؤال وزارة 2019-2020", "cap.html"]], l: [["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين الصفيحتين", "plates.html"]] },
-  { no: /الوحدة (5|الخامسة)/, re: /تيار|مقاوم|أوم(?![\u0621-\u064a])/, t: "الوحدة 5: التيار الكهربائي والمقاومة", p: [["الشحنة الكلية من منحنى التيار والزمن", "المساحة تحت المنحنى", "area.html"], ["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html", 4], ["المقارنة بين سلكين من الرسم البياني", "الميل والزاوية", "slope.html"]], l: [["سحب السلك وإعادة تشكيله", "تجربة الصلصال", "clay.html"], ["مقاومة الأسطوانة الجوفاء", "تجربة ومسألة", "tube.html"]] }
+  { no: /الوحدة (5|الخامسة)/, re: /تيار|مقاوم|أوم(?![\u0621-\u064a])/, t: "الوحدة 5: التيار الكهربائي والمقاومة", p: [["الشحنة الكلية من منحنى التيار والزمن", "المساحة تحت المنحنى", "area.html"], ["شدة التيار من منحنى الشحنة والزمن", "الميل", "qt.html"], ["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html", 4], ["المقارنة بين سلكين من الرسم البياني", "الميل والزاوية", "slope.html"]], l: [["سحب السلك وإعادة تشكيله", "تجربة الصلصال", "clay.html"], ["مقاومة الأسطوانة الجوفاء", "تجربة ومسألة", "tube.html"]] }
  ],
  i12: [
   { no: /^$/, re: /نواة|نووي|عمر النصف|اضمحلال|إشعاع|nucle|half|decay/i, t: "النواة", e: "The Nucleus", l: [["عمر النصف", "Half-life", "half.html"]] },
@@ -1110,8 +1110,8 @@ function demoApi(b) {
 <script>
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "56" + (m[2] || ""));
+  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "57" + (m[2] || ""));
 }, true);
 </script>
 </body>
