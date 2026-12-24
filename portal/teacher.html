@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "67";
+ var V = "68";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -414,14 +414,6 @@ function drawLate() {
   });
  });
  var box = $("lateBox");
- if (!L.length) {
-  box.innerHTML = '<h2>الطلبة اللي ما سلّموش الواجب</h2><div class="k" style="color:#5a6b62">' + (ALL.some(function(s) {
-   return (s.items || []).some(function(i) {
-    return i.type === "واجب";
-   });
-  }) ? "مفيش واجبات متأخرة." : "لسه مفيش واجبات مرفوعة.") + "</div>";
-  return;
- }
  var tracks = order.concat(L.map(function(s) {
   return lbl(s.track);
  }).filter(function(t, i, a) {
@@ -1542,7 +1534,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "67" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "68" + (m[2] || ""));
 }, true);
 </script>
 </body>
