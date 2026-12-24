@@ -13,12 +13,10 @@
 <title>مسائل تفاعلية · منصة أينشتاين الخليج في الفيزياء</title>
 <style>
 .sws{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.sw{background:#fff;border:1.5px solid #dce5df;border-radius:8px;padding:8px 6px;min-width:0}.sw.on{border-color:#1b4535}
+.sw{background:#fff;border:1.5px solid #dce5df;border-radius:8px;padding:8px 6px;min-width:0}
 .sw h3{margin:0 0 4px;text-align:center;font-size:16px;color:#1b4535}.sw img{display:block;width:100%;height:auto}
-.sw ul{list-style:none;margin:6px 0 0;padding:0;direction:ltr}
-.sw li{display:grid;grid-template-columns:44px 14px 1fr;align-items:baseline;padding:5px 2px;border-top:1px solid #eef2ef;font:700 15px Arimo,sans-serif;white-space:nowrap}
-.sw li b{color:#b9862c}.sw li .gv1{color:#14261f}.sw li .ok{color:#1f8a4c}
-.sw sub,.sw sup{font-size:.7em;line-height:0}
+.sw .eq{font-size:15px;margin:7px 0;gap:4px}.sw .stp{border-top:1px solid #dce5df;padding-top:4px;margin-top:8px}.box.stp{margin-top:10px}.stp[hidden]{display:none}
+#nx{max-width:560px}
 </style>
 </head>
 <body>
@@ -33,19 +31,23 @@
   <p class="src">امتحان الفصل الدراسي الأول 2018-2019 · السؤال الرابع · س20 · 10 درجات</p>
   <p class="q">في الدائرة الكهربائية المجاورة المكثف <span class="m">(<i>C</i><sub>1</sub>)</span> مشحون وفرق الجهد بين لوحيه <span class="m">(6.0 V)</span> والمكثف <span class="m">(<i>C</i><sub>2</sub>)</span> غير مشحون. عند غلق المفتاح في الدائرة يصبح فرق الجهد بين لوحي المكثف <span class="m">(<i>C</i><sub>1</sub>)</span> <span class="m">(4.0 V)</span>. احسب السعة الكهربائية للمكثف <span class="m">(<i>C</i><sub>2</sub>)</span>.</p>
   <div class="sws">
-    <section class="sw" id="d1"><h3>المفتاح مفتوح</h3><img src="cap-sw1.webp" alt="المفتاح مفتوح بين المكثفين" width="1240" height="860"><ul><li><span><i>C</i><sub>1</sub></span><span>=</span><b class="gv1">12 × 10<sup>−6</sup> F</b></li><li><span>Δ<i>V</i><sub>1</sub></span><span>=</span><b class="gv1">6.0 V</b></li><li><span><i>q</i><sub>1</sub></span><span>=</span><b id="q1">؟</b></li><li><span><i>q</i><sub>2</sub></span><span>=</span><b id="q2">؟</b></li></ul></section>
-    <section class="sw" id="d2"><h3>المفتاح مغلق</h3><img src="cap-sw2.webp" alt="المفتاح مغلق بين المكثفين" width="1240" height="860"><ul><li><span>Δ<i>V</i><sub>1</sub>′</span><span>=</span><b class="gv1">4.0 V</b></li><li><span>Δ<i>V</i><sub>2</sub>′</span><span>=</span><b id="v2d">؟</b></li><li><span><i>q</i><sub>1</sub>′</span><span>=</span><b id="q1d">؟</b></li><li><span><i>q</i><sub>2</sub>′</span><span>=</span><b id="q2d">؟</b></li><li><span><i>C</i><sub>2</sub></span><span>=</span><b id="c2">؟</b></li></ul></section>
+    <section class="sw"><h3>المفتاح مفتوح</h3><img src="cap-sw1.webp" alt="المفتاح مفتوح بين المكثفين" width="1240" height="860">
+      <div class="eq"><span><i>C</i><sub>1</sub></span><span>=</span><span>12 × 10<sup>−6</sup> F</span></div><div class="eq"><span>Δ<i>V</i><sub>1</sub></span><span>=</span><span>6.0 V</span></div>
+      <div class="stp" hidden><div class="eq"><span><i>q</i><sub>1</sub></span><span>=</span><span><i>C</i><sub>1</sub>&nbsp;Δ<i>V</i><sub>1</sub></span></div><div class="eq"><span><i>q</i><sub>1</sub></span><span>=</span><span>12 × 10<sup>−6</sup> × 6.0</span></div><div class="eq"><span><i>q</i><sub>1</sub></span><span>=</span><span><span class="res">7.2 × 10<sup>−5</sup> C</span></span></div><div class="eq"><span><i>q</i><sub>2</sub></span><span>=</span><span><span class="res">0</span></span></div></div>
+    </section>
+    <section class="sw"><h3>المفتاح مغلق</h3><img src="cap-sw2.webp" alt="المفتاح مغلق بين المكثفين" width="1240" height="860">
+      <div class="eq"><span>Δ<i>V</i><sub>1</sub>′</span><span>=</span><span>Δ<i>V</i><sub>2</sub>′</span></div><div class="eq"><span>Δ<i>V</i><sub>1</sub>′</span><span>=</span><span>4.0 V</span></div>
+      <div class="stp" hidden><div class="eq"><span><i>q</i><sub>1</sub>′</span><span>=</span><span><i>C</i><sub>1</sub>&nbsp;Δ<i>V</i><sub>1</sub>′</span></div><div class="eq"><span><i>q</i><sub>1</sub>′</span><span>=</span><span>12 × 10<sup>−6</sup> × 4.0</span></div><div class="eq"><span><i>q</i><sub>1</sub>′</span><span>=</span><span><span class="res">4.8 × 10<sup>−5</sup> C</span></span></div></div>
+    </section>
   </div>
-  <div class="tabs" id="tabs"></div>
-  <div>
-    <div><div class="box" id="box" aria-live="polite"></div>
-      <a class="bk" id="bk" href="/portal/">العودة إلى صفحتي</a></div>
-  </div>
+  <div class="box stp" hidden><p><b>حفظ الشحنة</b></p><div class="eq"><span><i>q</i><sub>1</sub> + <i>q</i><sub>2</sub></span><span>=</span><span><i>q</i><sub>1</sub>′ + <i>q</i><sub>2</sub>′</span></div><div class="eq"><span>7.2 × 10<sup>−5</sup> + 0</span><span>=</span><span>4.8 × 10<sup>−5</sup> + <i>q</i><sub>2</sub>′</span></div><div class="eq"><span><i>q</i><sub>2</sub>′</span><span>=</span><span>(7.2 − 4.8) × 10<sup>−5</sup></span></div><div class="eq"><span><i>q</i><sub>2</sub>′</span><span>=</span><span><span class="res">2.4 × 10<sup>−5</sup> C</span></span></div></div>
+  <div class="box stp" hidden><p><b>السعة الكهربائية للمكثف <span class="m"><i>C</i><sub>2</sub></span></b></p><div class="eq"><span><i>C</i><sub>2</sub></span><span>=</span><span><span class="fr"><span><i>q</i><sub>2</sub>′</span><span>Δ<i>V</i><sub>2</sub>′</span></span></span></div><div class="eq"><span><i>C</i><sub>2</sub></span><span>=</span><span><span class="fr"><span>2.4 × 10<sup>−5</sup></span><span>4.0</span></span></span></div><div class="eq"><span><i>C</i><sub>2</sub></span><span>=</span><span><span class="res">6.0 × 10<sup>−6</sup> F</span></span></div></div>
+  <button type="button" class="btn" id="nx">الخطوة التالية</button>
+  <a class="bk" id="bk" href="/portal/">العودة إلى صفحتي</a>
 </main>
 <footer>منصة أينشتاين الخليج في الفيزياء · الأستاذ رامي عبد الفتاح</footer>
 <script src="msg.js?v=6"></script>
 <script src="portal.js?v=15"></script>
-<script src="capswq.js?v=1"></script>
-<script src="labgate.js?v=4" data-track="b12" data-label="12 متقدم بريدج" data-src="cap.js?v=6"></script>
+<script src="labgate.js?v=4" data-track="b12" data-label="12 متقدم بريدج" data-src="capsw.js?v=1"></script>
 </body>
 </html>
