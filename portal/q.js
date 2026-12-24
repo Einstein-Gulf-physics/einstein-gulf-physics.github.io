@@ -44,9 +44,9 @@ var Q = {
   };
   for (var k in auth) b[k] = auth[k];
   return EGPortal.post(b).then(function(r) {
-   box.innerHTML = r.ok ? '<div class="part">' + r.imgs.map(function(i) {
-    return '<img alt="' + Q.esc(r.t) + '" src="data:' + i.mime + ";base64," + i.data + '">';
-   }).join("") + "<b>" + Q.esc(r.t) + "</b><br><small>" + Q.esc(r.m) + (r.p ? " · صفحة " + Q.esc(r.p) : "") + "</small></div>" : '<div class="note n-bad">' + Q.esc(r.msg) + "</div>";
+   box.innerHTML = r.ok ? '<div class="part"><div class="tnw">' + r.imgs.map(function(i) {
+    return '<div class="tn"><span><img alt="' + Q.esc(r.t) + '" src="data:' + i.mime + ";base64," + i.data + '"></span></div>';
+   }).join("") + "</div><b>" + Q.esc(r.t) + "</b><br><small>" + Q.esc(r.m) + (r.p ? " · صفحة " + Q.esc(r.p) : "") + "</small></div>" : '<div class="note n-bad">' + Q.esc(r.msg) + "</div>";
   });
  }
 };
