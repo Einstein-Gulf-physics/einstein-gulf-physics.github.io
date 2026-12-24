@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "82", BUSY = 0;
+ var V = "83", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -164,6 +164,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
 <main>
   
+  <section id="boot" class="card hide" style="text-align:center;font-size:18px;line-height:1.9"></section>
   <section id="authBox" class="card">
     <button class="vbtn" type="button" onclick="openVid()">▶ أول مرة؟ شاهد فيديو طريقة التسجيل</button>
     <div class="tabs">
@@ -540,7 +541,29 @@ function dueOf(t) {
  return x ? dmy(x.due) : "";
 }
 
+/* آخر نسخة من صفحة الطالب نفسه محفوظة على جهازه، فتظهر فورًا ثم تتحدّث */
+function keep(k, v) {
+ try {
+  var t = (load("eg_token") || "").split(".")[0], c = JSON.parse(load("eg_last") || "null") || {};
+  if (v === undefined) return c.t === t && t ? c[k] : null;
+  if (c.t !== t) c = {
+   t: t
+  };
+  c[k] = v;
+  store("eg_last", JSON.stringify(c));
+ } catch (e) {}
+ return null;
+}
+
+function boot(t, again) {
+ $("boot").classList.toggle("hide", !t);
+ $("boot").innerHTML = t ? esc(t) + (again ? '<br><button type="button" class="btn">حاول مرة أخرى</button>' : "") : "";
+ if (again) $("boot").querySelector("button").onclick = start;
+}
+
 function home(s) {
+ boot("");
+ keep("s", s);
  $("authBox").classList.add("hide");
  $("homeBox").classList.remove("hide");
  $("hName").textContent = s.name;
@@ -560,7 +583,10 @@ function home(s) {
   action: "home",
   token: load("eg_token")
  }).then(function(r) {
-  if (r.ok) render(r); else if (r.code === "auth") /^تم إيقاف/.test(r.msg) ? stopped(r.msg) : logout();
+  if (r.ok) {
+   render(r);
+   keep("h", r);
+  } else if (r.code === "auth") /^تم إيقاف/.test(r.msg) ? stopped(r.msg) : logout();
  });
 }
 
@@ -993,6 +1019,8 @@ function itemsHtml(list, k) {
 
 function stopped(m) {
  store("eg_token", null);
+ store("eg_last", null);
+ boot("");
  $("homeBox").classList.add("hide");
  $("authBox").classList.remove("hide");
  show(m, false);
@@ -1000,6 +1028,7 @@ function stopped(m) {
 
 function logout() {
  store("eg_token", null);
+ store("eg_last", null);
  location.reload();
 }
 
@@ -1037,12 +1066,36 @@ if (VIEWDATA) {
  setTimeout(openVid, 600);
 }
 
-if (!VIEWDATA && tok) api({
- action: "me",
- token: tok
-}).then(function(r) {
- if (r.ok) home(r.student); else if (r.code === "auth") /^تم إيقاف/.test(r.msg) ? stopped(r.msg) : store("eg_token", null);
-});
+/* المسجّل لا تظهر له خانة الباسورد أثناء تجهيز صفحته */
+function start() {
+ var s = keep("s"), h = keep("h"), w;
+ $("authBox").classList.add("hide");
+ if (s) {
+  home(s);
+  if (h) try {
+   render(h);
+  } catch (e) {}
+  return;
+ }
+ boot("جارٍ تجهيز صفحتك…");
+ w = setTimeout(function() {
+  boot("جارٍ تجهيز صفحتك… لحظات من فضلك");
+ }, 8000);
+ api({
+  action: "me",
+  token: load("eg_token")
+ }).then(function(r) {
+  clearTimeout(w);
+  if (r.ok) return home(r.student);
+  if (r.code !== "auth") return boot(r.msg || "حدث خطأ", true);
+  boot("");
+  if (/^تم إيقاف/.test(r.msg)) return stopped(r.msg);
+  store("eg_token", null);
+  $("authBox").classList.remove("hide");
+ });
+}
+
+if (!VIEWDATA && tok && !SUPOUT) start();
 
 function demoApi(b) {
  var T = {
@@ -1098,7 +1151,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "82" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "83" + (m[2] || ""));
 }, true);
 </script>
 </body>

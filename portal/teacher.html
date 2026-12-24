@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "82", BUSY = 0;
+ var V = "83", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -117,6 +117,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <body>
 <header><img src="/basmala.svg?v=2" alt="بسم الله الرحمن الرحيم" width="510" height="204" style="display:block;width:176px;height:auto;margin:0 auto 8px"><h1>صفحة الأستاذ <span>رامي عبد الفتاح</span></h1></header>
 <main>
+  <section id="wait" class="card hide" style="text-align:center;font-size:18px;line-height:1.9"></section>
   <section id="lock" class="card">
     <label for="pw" style="font-weight:800">باسورد الأستاذ</label>
     <input id="pw" type="password" autocomplete="current-password">
@@ -369,8 +370,26 @@ try {
  if (!location.hash && /\/portal\//.test(document.referrer) && !/teacher/.test(document.referrer) && sessionStorage.getItem("eg_pane")) history.replaceState(null, "", location.pathname + location.search + sessionStorage.getItem("eg_pane"));
 } catch (e) {}
 
+/* لا تبقى الصفحة فارغة: تظهر حالة العرض، وإذا تعثّر يظهر السبب وزر للمحاولة */
+var WT = 0;
+
+function waitUi(t, again) {
+ var w = $("wait");
+ clearTimeout(WT);
+ w.classList.toggle("hide", !t);
+ if (!t) return;
+ w.innerHTML = esc(t) + (again ? '<br><button type="button" class="btn" style="margin-top:10px">حاول تاني</button>' : "");
+ if (again) w.querySelector("button").onclick = go;
+}
+
 function go() {
  $("msg").textContent = "لحظة…";
+ if ($("lock").classList.contains("hide") && $("box").classList.contains("hide")) {
+  waitUi("بيجهّز صفحتك… لحظة");
+  WT = setTimeout(function() {
+   waitUi("أول مرة بعد التحديث بتاخد وقت أطول شوية… استنى");
+  }, 8000);
+ }
  var Q0 = tAuth({
   action: "teacher"
  });
@@ -390,6 +409,7 @@ function go() {
     localStorage.removeItem("eg_ttok");
     localStorage.removeItem("eg_tpw");
    } catch (e) {}
+   waitUi("");
    $("lock").classList.remove("hide");
    $("msg").textContent = r.msg;
    return;
@@ -445,6 +465,7 @@ function go() {
   drawPend();
   drawAbs();
   drawAnn();
+  waitUi("");
   $("lock").classList.add("hide");
   $("box").classList.remove("hide");
   route();
@@ -452,7 +473,8 @@ function go() {
    GOPEND = false;
    if (!$("pendBox").classList.contains("hide")) $("pendBox").onclick();
   }
- }).catch(function() {
+ }).catch(function(e) {
+  if ($("lock").classList.contains("hide")) waitUi("الصفحة ما اكتملتش. " + (e && e.message ? "السبب: " + e.message : ""), true);
   $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
  });
 }
@@ -2060,7 +2082,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "82" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "83" + (m[2] || ""));
 }, true);
 </script>
 </body>
