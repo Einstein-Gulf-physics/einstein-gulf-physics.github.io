@@ -43,6 +43,13 @@ label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inhe
 .quote{font-size:14px;color:#fbe3a6;margin-top:6px}
 .news{background:#ebf4ee;border:1.5px solid #bcd6c8}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.n1{border-top:1px dashed #bcd6c8;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.n1:first-of-type{border-top:0}.n1 small{display:block;color:var(--dim);font-weight:600}
 .hide{display:none}
+.vbtn{display:block;width:100%;margin:0 0 14px;border:2px solid var(--gold);background:#fffaf0;color:var(--navy);font:inherit;font-weight:800;font-size:16px;border-radius:8px;padding:11px;cursor:pointer}
+.mod{position:fixed;inset:0;z-index:80;background:rgba(12,32,25,.82);display:flex;align-items:center;justify-content:center;padding:14px}
+.mod.hide{display:none}
+.mod .bx{background:#fff;border-radius:8px;max-width:420px;width:100%;max-height:94vh;overflow:auto;padding:14px;position:relative}
+.mod .bx h3{margin:0 0 10px;color:var(--navy);font-size:18px;padding-left:40px}
+.mod .cl{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;border:0;background:#eef4f0;font-size:18px;cursor:pointer}
+.mod video{width:100%;max-height:72vh;border-radius:8px;background:#1b4535;display:block}
 
 
 body,button,input,select,textarea{font-family:"Plex Arabic","Arimo",Tahoma,sans-serif!important}
@@ -57,6 +64,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </header>
 <main>
   <div id="auth" class="card">
+    <button class="vbtn" type="button" onclick="openVid()">▶ شاهد فيديو طريقة تسجيل ولي الأمر</button>
     <div class="tabs"><button id="t1" class="on" onclick="tab(1)">تسجيل الدخول</button><button id="t2" onclick="tab(2)">حساب جديد</button></div>
     <label>رقم موبايل ولي الأمر</label>
     <input id="ph" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" autocomplete="username">
@@ -72,6 +80,11 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="msg" class="card msg hide">لحظة…</div>
   <div id="box" class="hide"></div>
 </main>
+<div id="vidM" class="mod hide" onclick="if(event.target===this)closeVid()"><div class="bx">
+  <button class="cl" type="button" onclick="closeVid()" aria-label="إغلاق">✕</button>
+  <h3>طريقة تسجيل ولي الأمر</h3>
+  <video id="vid" src="parent-video.mp4?v=1" poster="parent-video.jpg?v=1" controls playsinline muted preload="none"></video>
+</div></div>
 <script src="msg.js?v=6"></script>
 <script src="report.js?v=4"></script>
 <script>
@@ -145,6 +158,20 @@ function api1(o) {
    msg: "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى"
   };
  });
+}
+
+function openVid() {
+ var v = $("vid");
+ $("vidM").classList.remove("hide");
+ try {
+  v.currentTime = 0;
+  v.play().catch(function() {});
+ } catch (e) {}
+}
+
+function closeVid() {
+ $("vid").pause();
+ $("vidM").classList.add("hide");
 }
 
 function tab(n) {
