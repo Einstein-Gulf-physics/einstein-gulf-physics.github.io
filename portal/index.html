@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "37";
+ var V = "38";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -98,6 +98,11 @@ input[type=tel]{direction:ltr;text-align:right}
 .mn .pic{display:block;width:84px;height:60px;margin:0 auto 6px;fill:var(--navy)}
 .pic path{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pic .ln{stroke:#b98a2e;stroke-width:3}.pic .ds{stroke-width:1.3;stroke-dasharray:3 4;stroke:var(--dim)}.pic .mt{fill:#fff;stroke:var(--navy);stroke-width:2.4}
 .mn.on{background:#eef4f0;box-shadow:inset 0 0 0 2px var(--gold)}
+.un{border:2px solid var(--gold);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.ub{display:block;width:100%;border:0;background:#fffaf0;color:var(--navy);font-family:"Plex Arabic","Arimo";padding:12px;cursor:pointer;text-align:center}
+.ub b{display:block;font-size:17px}.ub span{display:block;font-size:14px;font-weight:600}.ub small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}
+.ub.on{background:var(--navy);color:#fff}.ub.on small{color:#d9e4dd}
+.uc{padding:10px 10px 2px}.uc.hide{display:none}.uc .lf{background:#fff;border-color:var(--navy)}.uc .lf.no{border-color:var(--line)}
 .lf{display:block;border:2px solid var(--gold);border-radius:8px;padding:13px 12px;text-align:center;font-weight:800;font-size:16px;color:var(--navy);text-decoration:none;background:#fffaf0;margin-bottom:8px}
 .lf small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.lf.no{border:2px dashed var(--line);background:none;color:var(--dim)}
 @media (prefers-reduced-motion:no-preference){.wr path{stroke-dasharray:1;animation:mdr .55s ease-out both}@keyframes mdr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
@@ -594,11 +599,21 @@ function renderT1(track) {
  $("labA").classList.toggle("hide", !track);
 }
 
-/* خريطة التعلّم التفاعلي: p المسائل، l تجارب المختبر */
+/* خريطة التعلّم التفاعلي: الوحدات بترتيب التدريس، p المسائل، l تجارب المختبر */
 var MAPK = "", LMAP = {
- b12: { p: [["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html"]] },
- i12: { l: [["عمر النصف", "Half-life", "half.html"]] },
- b11: { l: [["التماسك والتلاصق", "Cohesion and Adhesion", "coh.html"]] }
+ b12: [
+  { t: "الوحدة 4: المكثفات", p: [["توصيل المكثفات", "سؤال وزارة 2019-2020", "cap.html"]], l: [["المكثف متوازي اللوحين", "المساحة المشتركة والمسافة بين الصفيحتين", "plates.html"]] },
+  { t: "الوحدة 5: التيار الكهربائي والمقاومة", p: [["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html", 4]] }
+ ],
+ i12: [
+  { t: "النواة", e: "The Nucleus", l: [["عمر النصف", "Half-life", "half.html"]] },
+  { t: "الحركة في خط مستقيم", e: "Motion in a Straight Line" }
+ ],
+ b11: [
+  { t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation" },
+  { t: "الوحدة 11: الطاقة الحرارية", e: "Thermal Energy" },
+  { t: "الوحدة 12: حالات المادة", e: "States of Matter", l: [["التماسك والتلاصق", "Cohesion and Adhesion", "coh.html"]] }
+ ]
 };
 
 function mapT() {
@@ -616,16 +631,31 @@ function mapT() {
 }
 
 function mapN(b) {
- var k = b.getAttribute("data-m"), a = (LMAP[MAPK] || {})[k] || [];
- [].forEach.call(document.querySelectorAll(".mn"), function(x) {
-  x.classList.toggle("on", x === b);
+ var k = b.getAttribute("data-m"), x = k === "p" ? 225 : 75, w = { p: ["مسألة واحدة", "مسائل"], l: ["تجربة واحدة", "تجارب"] }[k];
+ [].forEach.call(document.querySelectorAll(".mn"), function(z) {
+  z.classList.toggle("on", z === b);
  });
- $("mlf").innerHTML = '<svg class="wr" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M' + (k === "p" ? 225 : 75) + ' 0C' + (k === "p" ? 225 : 75) + ' 30 150 16 150 48"/></svg>' + (a.length ? a.map(function(x) {
-  return '<a class="lf" href="' + x[2] + '">' + esc(x[0]) + "<small>" + esc(x[1]) + "</small></a>";
- }).join("") : '<div class="lf no">قريبًا إن شاء الله</div>');
+ $("mlf").innerHTML = '<svg class="wr" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M' + x + ' 0C' + x + ' 30 150 16 150 48"/></svg>' + (LMAP[MAPK] || []).map(function(u) {
+  var a = u[k] || [], n = a.reduce(function(c, y) {
+   return c + (y[3] || 1);
+  }, 0);
+  return '<div class="un"><button type="button" class="ub" aria-expanded="false" onclick="mapU(this)"><b>' + esc(u.t) + "</b>" + (u.e ? '<span dir="ltr">' + esc(u.e) + "</span>" : "") + "<small>" + (n ? n === 1 ? w[0] : n + " " + w[1] : "قريبًا إن شاء الله") + '</small></button><div class="uc hide">' + (a.length ? a.map(function(y) {
+   return '<a class="lf" href="' + y[2] + '">' + esc(y[0]) + "<small>" + esc(y[1]) + "</small></a>";
+  }).join("") : '<div class="lf no">قريبًا إن شاء الله</div>') + "</div></div>";
+ }).join("");
  $("mlf").scrollIntoView({
   behavior: "smooth",
   block: "nearest"
+ });
+}
+
+function mapU(b) {
+ var o = !b.classList.contains("on");
+ [].forEach.call(document.querySelectorAll(".ub"), function(z) {
+  var h = z === b && o;
+  z.classList.toggle("on", h);
+  z.setAttribute("aria-expanded", String(h));
+  z.nextElementSibling.classList.toggle("hide", !h);
  });
 }
 

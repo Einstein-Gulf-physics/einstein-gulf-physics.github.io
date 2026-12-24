@@ -85,3 +85,12 @@ header h1 .en{color:#e2c07a;font-size:19px}
 .cmp{font-size:15px;margin-top:10px}.cmp table{font-family:"Plex Arabic","Arimo";direction:rtl;font-size:14px}.cmp th{white-space:normal}.cmp .en{display:block;font-size:13px;font-weight:400}
 header h1 .en{display:block}
 .tt .en{white-space:nowrap}
+
+.wz{display:inline-block;background:var(--gold);color:var(--g);font:700 15px/1.5 "Plex Arabic","Arimo";border-radius:5px;padding:1px 9px;margin-inline-start:6px;vertical-align:3px}
+.src{margin:-6px 0 12px;color:var(--dim);font-size:15px;font-weight:600}
+.fig{position:relative}.fig img{display:block;width:100%;height:auto;border-radius:3px}
+#hl i{position:absolute;border:3px solid var(--g);border-radius:8px;background:rgba(27,69,53,.09)}
+.gv{display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px 10px;margin:9px 0 0;font-weight:700}
+.sld{margin-top:10px}.sld b{display:block}.sld input{width:100%;direction:ltr;accent-color:var(--g);height:34px;margin:0}.sld div{display:flex;justify-content:space-between;direction:ltr;font-size:14px;color:var(--dim)}.sld.off{opacity:.4}
+.mt{margin-top:12px;border-top:1px solid var(--line)}.mr2{display:grid;grid-template-columns:118px 1fr 82px;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px;font-weight:600}
+.mr2 u{display:block;height:11px;background:#e6ebe7;border-radius:3px;overflow:hidden;text-decoration:none}.mr2 u i{display:block;height:100%;background:var(--g)}.mr2.q u i{background:var(--b)}.mr2 .m{text-align:left}
