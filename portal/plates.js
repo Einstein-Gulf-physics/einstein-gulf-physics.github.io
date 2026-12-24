@@ -1,4 +1,4 @@
-/* تجربة المكثف: يحرّك الطالب الصفيحة B مباشرة ويرى أثر ذلك، والحل مكتوب تحت التجربة. البطارية متصلة طوال الوقت */
+/* تجربة المكثف: يحرّك الطالب الصفيحة B مباشرة ويرى أثر ذلك، والحل مكتوب تحت التجربة. المفتاح غير مغلق في البداية، وبعد أن يغلقه الطالب تبقى البطارية متصلة */
 (function () {
   function $(i) { return document.getElementById(i); }
   function m(s) { return '<span class="m">' + s + "</span>"; }
@@ -44,6 +44,7 @@
     [[xa + 1, 1], [xb - 1, -1]].forEach(function (a) { el("path", { d: "M" + a[0] + " " + ya + "l" + 10 * a[1] + " -5.5v11z", fill: "#b83a2b" }); });
     t((xa + xb) / 2, ya - 9, "d", { "font-style": "italic", "font-size": 22, fill: "#b83a2b", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
     el("rect", { x: 172, y: 254, width: 20, height: 16, fill: "#f3d27e", stroke: "#8a6414" }); t(164, 268, "المساحة المشتركة", { "text-anchor": "start", direction: "rtl", "font-size": 15 });
+    if (!S.on) el("rect", { x: 80, y: 272, width: 84, height: 66, fill: "transparent", style: "cursor:pointer" }).onclick = shut;
     meter();
   }
   function meter() {
@@ -52,7 +53,9 @@
     $("mt").innerHTML = r("المساحة المشتركة", a / 100, a.toFixed(0) + " cm²") + r("المسافة " + m("<i>d</i>"), S.d / 4, S.d.toFixed(1) + " mm") + r("السعة " + m("<i>C</i>"), c / cm, (c * 1e12).toFixed(1) + " pF") + r("فرق الجهد " + m("Δ<i>V</i>"), S.on ? 1 : 0, S.on ? "12 V" : "0 V") + r("الشحنة " + m("<i>q</i>"), S.on ? c / cm : 0, S.on ? (c * VB * 1e12).toFixed(0) + " pC" : "0 pC", "q");
   }
   /* كل مؤشر يبدأ من الوضع الأصلي، وتحريك أحدهما يعيد الآخر إلى مكانه ليظهر أثر تغيير واحد فقط */
+  function shut() { if (S.on) return; S.on = true; draw(); ctl(); }
   function ctl() {
+    if (!S.on) { $("ctl").innerHTML = '<p style="margin:10px 0 0;font-weight:700">المكثف غير مشحون. أغلق المفتاح أولًا.</p><button type="button" class="btn" id="sw">أغلق المفتاح</button>'; $("sw").onclick = shut; return; }
     function sl(id, t, a, b, mn, mx, st, v) { return '<div class="sld"><b>' + t + '</b><input id="' + id + '" type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + v + '" aria-label="' + t + '"><div><span dir="rtl">' + a + '</span><span dir="rtl">' + b + '</span></div></div><p class="efx" id="' + id + 'e"></p>'; }
     $("ctl").innerHTML = sl("sv", "حرّك الصفيحة B إلى أسفل", "الوضع الأصلي", "أسفل", 0, 8, 0.5, 0) + sl("sh", "حرّك الصفيحة B إلى اليسار أو اليمين", "يسار: تقترب من A", "يمين: تبتعد", 1, 4, 0.1, 2.5);
     $("sv").oninput = function () { S.s = +this.value; S.d = 2.5; $("sh").value = 2.5; draw(); tell(); };
@@ -63,7 +66,7 @@
     $("sve").innerHTML = S.s ? N + "المساحة المشتركة تقل</b> ← " + N + "السعة تقل</b> ← " + N + "الشحنة تقل</b>" : "";
     $("she").innerHTML = near ? N + "المسافة تقل</b> ← " + U + "السعة تزداد</b> ← " + U + "الشحنة تزداد</b>" : far ? U + "المسافة تزداد</b> ← " + N + "السعة تقل</b> ← " + N + "الشحنة تقل</b>" : "";
   }
-  S = { s: 0, d: 2.5, on: true }; ctl(); draw();
+  S = { s: 0, d: 2.5, on: false }; ctl(); draw();
   $("box").innerHTML = '<p><b class="n">الحل</b></p><p>البطارية متصلة، ففرق الجهد ' + m("Δ<i>V</i>") + " ثابت.</p>" + eq("<i>C</i>", fr("<i>ε</i><sub>0</sub>&nbsp;<i>A</i>", "<i>d</i>")) + eq("<i>q</i>", "<i>C</i>&nbsp;Δ<i>V</i>") +
     '<div class="st"><p><b>إزاحة الصفيحة B نحو الأسفل</b></p><p>المساحة المشتركة تقل، فتقل السعة، <b>فتقل الشحنة</b>.</p></div><div class="st"><p><b>إزاحة الصفيحة B نحو اليسار</b></p><p>المسافة ' + m("<i>d</i>") + " تقل، فتزداد السعة، <b>فتزداد الشحنة</b>.</p></div>";
 })();
