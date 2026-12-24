@@ -58,7 +58,7 @@
       '<p class="rl"><b>الالتزام بحضور الحصص:</b> ' + attText(r.att) + '</p>' +
       (rows ? '<table class="rt"><tr class="h"><td>الواجب / الامتحان</td><td class="c">الدرجة</td><td class="l">الحالة</td></tr>' + rows + '</table>' : '') +
       (weak ? '<div class="rw"><small>ملاحظة الأستاذ رامي عبد الفتاح</small>' + weak + '</div>' : '') +
-      '<p class="rl">دخل المنصة ' + (r.logins || 0) + ' مرة هذا الشهر</p>' +
+      '<p class="rl">زيارات المنصة هذا الشهر: ' + (r.logins || 0) + '</p>' +
       '<p class="rq">إذا ما تقدر ترفع راس أهلك… لا تنزّله.</p>' +
       '</div>';
   }

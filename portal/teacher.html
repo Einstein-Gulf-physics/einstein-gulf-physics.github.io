@@ -14,7 +14,7 @@
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
 <script>
 (function() {
- var V = "30";
+ var V = "31";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -161,8 +161,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   </section>
 </main>
 
-<script src="msg.js?v=4"></script>
-<script src="report.js?v=3"></script>
+<script src="msg.js?v=5"></script>
+<script src="report.js?v=4"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwCfMyJD597L2zrF6EGo1h8XXwmeFvHcI8btgpRaAZzm0GqwPC9NC_mzj-iLsh-tN05Ag/exec";
 
@@ -739,7 +739,7 @@ function draw() {
    return !x.done;
   });
   var rows = s.items.map(function(i) {
-   var v = i.done ? i.pending || i.score === "" ? '<span style="color:#7a5a00">بانتظار التصحيح</span>' : esc(i.score) + " / " + esc(i.total) : i.state === "closed" ? '<span style="color:#c0392b">ما دخلش الامتحان</span>' : i.late ? '<span style="color:#c0392b">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : "—";
+   var v = i.done ? i.pending || i.score === "" ? '<span style="color:#7a5a00">بانتظار التصحيح</span>' : esc(i.score) + " / " + esc(i.total) : i.state === "closed" ? '<span style="color:#c0392b">لم يبدأ الامتحان</span>' : i.late ? '<span style="color:#c0392b">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : "—";
    var extra = "";
    if (i.mode === "صور" && i.questions) extra = '<tr><td colspan="2">' + i.questions.filter(function(q) {
     return q.up;
@@ -749,7 +749,7 @@ function draw() {
    return "<tr><td>" + esc(i.title) + "</td><td>" + v + "</td></tr>" + extra + monHtml(s, i, ix);
   }).join("");
   var fa = waLink(s.father, s), mo = waLink(s.mother, s);
-  return '<div class="card st"><div class="top"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(lbl(s.track)) + " · " + esc(s.phone) + "</div></div>" + '<span class="pill ' + cls + '">' + esc(s.status) + "</span></div>" + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">" + (s.status === "موقوف" ? "رجّع الحساب" : "وافق على الطالب") + "</button>" : "") + '<div class="vis">' + (s.bank && (s.bank[0] || s.bank[1]) ? "<span>بنك الأسئلة: فاضل " + s.bank[0] + " · خلّص " + s.bank[1] + "</span>" : "") + '<span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + parLbl(s) + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>وافقت عليه: " + esc(s.approved || "—") + "</span><span>أول حصة حضرها: " + esc(s.firstClass || "—") + "</span><span>الحضور: " + (s.att && s.att.n ? s.att.n - s.att.absent + " من " + s.att.n + " · المحسوب غياب: " + absN(s) + " من 3" : "—") + "</span><span>دخل المنصة: " + (s.visits || 0) + " مرة</span><span>آخر دخول: " + esc(s.lastSeen || "لسه مادخلش") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
+  return '<div class="card st"><div class="top"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(lbl(s.track)) + " · " + esc(s.phone) + "</div></div>" + '<span class="pill ' + cls + '">' + esc(s.status) + "</span></div>" + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">" + (s.status === "موقوف" ? "رجّع الحساب" : "وافق على الطالب") + "</button>" : "") + '<div class="vis">' + (s.bank && (s.bank[0] || s.bank[1]) ? "<span>بنك الأسئلة: فاضل " + s.bank[0] + " · خلّص " + s.bank[1] + "</span>" : "") + '<span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + parLbl(s) + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>وافقت عليه: " + esc(s.approved || "—") + "</span><span>أول حصة حضرها: " + esc(s.firstClass || "—") + "</span><span>الحضور: " + (s.att && s.att.n ? s.att.n - s.att.absent + " من " + s.att.n + " · المحسوب غياب: " + absN(s) + " من 3" : "—") + "</span><span>زيارات المنصة: " + (s.visits || 0) + "</span><span>آخر زيارة: " + esc(s.lastSeen || "لم يزر المنصة بعد") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
    return esc(x.title) + " (" + dayWord(x.days) + ")";
   }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + parBtn(s, ix) + repUi(s, ix) + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div>';
  }).join("") + more;
@@ -840,7 +840,7 @@ function monHtml(s, i, ix) {
  var m = i.mon, h = "";
  if (m) {
   var A = [ m.x ? '<span class="' + (m.x > 2 ? "q-hi" : "q-md") + '">خرج من الصفحة ' + (m.x === 1 ? "مرة" : m.x === 2 ? "مرتين" : m.x + " مرات") + "</span>" : '<span class="q-lo">ما خرجش من الصفحة</span>' ];
-  if (m.n > 1) A.push('<span class="q-md">دخل الامتحان ' + (m.n === 2 ? "مرتين" : m.n + " مرات") + "</span>");
+  if (m.n > 1) A.push('<span class="q-md">بدأ الامتحان ' + (m.n === 2 ? "مرتين" : m.n + " مرات") + "</span>");
   if (m.ov) A.push('<span class="q-hi">سلّم بعد الوقت بـ ' + m.ov + " دقيقة</span>");
   A.push('<span class="q-lo">مدة الحل ' + m.m + " دقيقة</span>");
   var K = Object.keys(m.t || {});
@@ -884,7 +884,7 @@ var QS = [], SHOWDONE = false, NEWS = [];
 
 function setSt(i, st) {
  var s = VIEW[i];
- if (st !== "موافق" && !confirm("إيقاف حساب «" + s.name + "»؟ مش هيقدر يدخل لحد ما توافق تاني.")) return;
+ if (st !== "موافق" && !confirm("إيقاف حساب «" + s.name + "»؟ لن يستطيع استخدام المنصة حتى توافق مرة أخرى.")) return;
  post({
   action: "setStatus",
   phone: s.phone,
@@ -1294,7 +1294,7 @@ function qdone(b, i) {
 
 function resetDev(i) {
  var s = VIEW[i];
- if (!confirm("تسمح لـ «" + s.name + "» يدخل من جهاز جديد؟")) return;
+ if (!confirm("تسمح لـ «" + s.name + "» يستخدم المنصة من جهاز جديد؟")) return;
  post({
   action: "resetDevices",
   phone: s.phone
@@ -1343,7 +1343,7 @@ function saveG(b, phone, id, q) {
 
 function del(i) {
  var s = VIEW[i];
- if (!confirm("هتمسح «" + s.name + "» من المنصة نهائيًا؟\nمش هيقدر يدخل تاني غير لو سجّل من الأول.")) return;
+ if (!confirm("هتمسح «" + s.name + "» من المنصة نهائيًا؟\nلن يستطيع استخدام المنصة إلا إذا سجّل من جديد.")) return;
  post({
   action: "remove",
   phone: s.phone

@@ -72,8 +72,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="msg" class="card msg hide">لحظة…</div>
   <div id="box" class="hide"></div>
 </main>
-<script src="msg.js?v=4"></script>
-<script src="report.js?v=3"></script>
+<script src="msg.js?v=5"></script>
+<script src="report.js?v=4"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwCfMyJD597L2zrF6EGo1h8XXwmeFvHcI8btgpRaAZzm0GqwPC9NC_mzj-iLsh-tN05Ag/exec";
 
@@ -249,7 +249,7 @@ function kidHtml(k) {
   var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · قيد التصحيح</span>' : '<span class="badge b-ok">' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
   return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + "</div>";
  }).join("") : '<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
- return '<div class="kid"><div class="card"><p class="n">' + esc(k.student.name) + '</p><span class="trk">' + esc(/^11 متقدم/.test(k.student.trackLabel) ? "11 متقدم" : k.student.trackLabel) + "</span>" + '<div class="vis"><span>دخل المنصة: ' + k.visits + " مرة</span><span>آخر دخول: " + esc(k.lastSeen || "لم يدخل بعد") + "</span></div></div>" + (k.stopped ? '<div class="card warn"><h3>الحساب موقوف</h3><p style="margin:0;font-weight:700;line-height:1.8">تم إيقاف حساب الطالب/ة بسبب الوصول إلى 3 غيابات أو أكثر بدون عذر مقبول. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا. يرجى التواصل مع سكرتارية المنصة لإعادة تشغيل الحساب.</p><a class="go" style="display:block;text-align:center;text-decoration:none" href="./?sup=1&amp;who=p">راسل سكرتارية المنصة</a></div>' : k.absWarn ? '<div class="card warn"><h3>إنذار غياب</h3><p style="margin:0;font-weight:700;line-height:1.8">عدد الغيابات المحسوبة بدون عذر مقبول: ' + esc(k.absWarn) + ". غياب واحد آخر بدون عذر يؤدي إلى إيقاف الحساب حتى يتم التواصل معكم. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا.</p></div>" : "") + ((k.news || []).length ? '<div class="card news"><h3>إعلانات الأستاذ رامي عبد الفتاح</h3>' + k.news.map(function(a) {
+ return '<div class="kid"><div class="card"><p class="n">' + esc(k.student.name) + '</p><span class="trk">' + esc(/^11 متقدم/.test(k.student.trackLabel) ? "11 متقدم" : k.student.trackLabel) + "</span>" + '<div class="vis"><span>زيارات المنصة: ' + k.visits + "</span><span>آخر زيارة: " + esc(k.lastSeen || "لم يزر المنصة بعد") + "</span></div></div>" + (k.stopped ? '<div class="card warn"><h3>الحساب موقوف</h3><p style="margin:0;font-weight:700;line-height:1.8">تم إيقاف حساب الطالب/ة بسبب الوصول إلى 3 غيابات أو أكثر بدون عذر مقبول. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا. يرجى التواصل مع سكرتارية المنصة لإعادة تشغيل الحساب.</p><a class="go" style="display:block;text-align:center;text-decoration:none" href="./?sup=1&amp;who=p">راسل سكرتارية المنصة</a></div>' : k.absWarn ? '<div class="card warn"><h3>إنذار غياب</h3><p style="margin:0;font-weight:700;line-height:1.8">عدد الغيابات المحسوبة بدون عذر مقبول: ' + esc(k.absWarn) + ". غياب واحد آخر بدون عذر يؤدي إلى إيقاف الحساب حتى يتم التواصل معكم. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا.</p></div>" : "") + ((k.news || []).length ? '<div class="card news"><h3>إعلانات الأستاذ رامي عبد الفتاح</h3>' + k.news.map(function(a) {
   return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + "</div>";
  }).join("") + "</div>" : "") + (w ? '<div class="card warn"><h3>إنذارات</h3><ul>' + w + "</ul></div>" : "") + repCard(k) + '<div class="card"><h2>الدرجات والواجبات</h2>' + list + "</div></div>";
 }
