@@ -21,10 +21,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#1b4535">
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
+<link rel="stylesheet" href="chat.css?v=1">
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "69";
+ var V = "70";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -121,9 +122,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:15px}
 .upl{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px;padding:6px 12px;border-radius:8px;cursor:pointer}
 .upl input{display:none}
-.ask textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;min-height:80px;resize:vertical}
 .ask .pick{display:block;text-align:center;margin:10px 0;padding:12px}
-#askPrev{max-width:100%;max-height:260px;border-radius:8px;display:block;margin:8px auto}
 .qa{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
 .qa .m{font-size:13px;color:var(--dim)}.qa .rep{background:#e6f5ec;border-radius:8px;padding:8px 10px;margin-top:6px;font-weight:700;line-height:1.7;white-space:pre-wrap}
 .news{background:#ebf4ee;border:1.5px solid #bcd6c8;border-radius:8px;padding:10px 14px;margin-top:12px}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.news .n1{border-top:1px dashed #bcd6c8;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.news .n1:first-of-type{border-top:0}.news small{display:block;color:var(--dim);font-weight:600}
@@ -212,14 +211,9 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div id="parBox" class="warn hide"></div>
     <div id="warnBox" class="warn hide"><h3>إنذارات</h3><ul id="warnList"></ul></div>
     <div id="nowBox" class="now hide"></div>
-    <div class="term"><button class="th" onclick="tg(this)">اسأل الأستاذ رامي عبد الفتاح<span>▾</span></button><div class="tb hide ask">
-      <div id="askForm">
-        <label class="upl pick">صوّر السؤال الذي لم تفهمه<input id="askFile" type="file" accept="image/*" onchange="askPick(this)"></label>
-        <img id="askPrev" class="hide" alt="">
-        <textarea id="askNote" maxlength="500" placeholder="اكتب رقم السؤال، وما الذي لم تفهمه بالتحديد"></textarea>
-        <button class="btn" id="askBtn" onclick="askSend()">أرسل السؤال إلى الأستاذ</button>
-      </div>
-      <div id="askList"></div>
+    <div class="term"><button class="th" id="askTh" onclick="tg(this);askGo()"><b id="askHd" style="font:inherit">اسأل الأستاذ رامي عبد الفتاح</b><span>▾</span></button><div class="tb hide ask">
+      <p style="margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--dim)">أرسل صورة السؤال، أو ملف PDF، أو رسالة صوتية، أو اكتب رسالتك. وسيرد عليك الأستاذ هنا.</p>
+      <div id="askBox"></div>
     </div></div>
     <div class="term"><button class="th on" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb" id="t2">
     <div id="uBox"></div></div></div>
@@ -249,12 +243,13 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </div></div>
 <script src="weekly.js?v=1"></script>
 <script src="msg.js?v=6"></script>
-<script src="portal.js?v=15"></script>
+<script src="portal.js?v=16"></script>
 <script src="q.js?v=3"></script>
+<script src="chat.js?v=1"></script>
 <script src="stamp.js?v=2"></script>
 <script src="sound.js?v=2"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbwCfMyJD597L2zrF6EGo1h8XXwmeFvHcI8btgpRaAZzm0GqwPC9NC_mzj-iLsh-tN05Ag/exec";
+var API = "https://script.google.com/macros/s/AKfycbwhVo4V_E6NBhc2G335Ws2s8gmcKJvrXoxuLQATYWtpo0-Q5g2zZzYXkyeP-E4KLM4/exec";
 
 var DEMO = !API;
 
@@ -836,6 +831,7 @@ function openPart(b, id, k) {
 function render(r) {
  DATA = r;
  renderAsk(r.questions);
+ askHead(askOn() ? 0 : r.chatNew);
  var nw = r.news || [];
  $("newsBox").innerHTML = "<h3>إعلانات منصة أينشتاين الخليج في الفيزياء</h3>" + nw.map(function(a) {
   return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + "</div>";
@@ -856,14 +852,36 @@ function render(r) {
  renderUnits();
 }
 
-var ASKDATA = "";
+/* محادثة الأستاذ: تبدأ أول مرة يضغط فيها الطالب على العنوان */
+var ACH = null;
 
-function askPick(inp) {
- shrink(inp, function(d) {
-  ASKDATA = d.split(",")[1];
-  $("askPrev").src = d;
-  $("askPrev").classList.remove("hide");
+function askOn() {
+ return $("askTh").classList.contains("on");
+}
+
+function askHead(n) {
+ $("askHd").innerHTML = "اسأل الأستاذ رامي عبد الفتاح" + (n ? ' <em style="font-style:normal;background:var(--gold);color:var(--navy);border-radius:8px;padding:1px 8px;font-size:13px">رد جديد</em>' : "");
+}
+
+function askGo() {
+ if (!askOn()) return;
+ if (VIEWDATA) return $("askBox").innerHTML = '<div class="soon">تظهر المحادثة هنا للطالب.</div>';
+ if (!ACH) ACH = EGChat({
+  box: $("askBox"),
+  me: "s",
+  other: "الأستاذ رامي عبد الفتاح",
+  every: 25,
+  live: askOn,
+  call: function(a, x) {
+   x.action = a === "list" ? "chat" : a === "send" ? "chatSend" : a;
+   x.token = load("eg_token");
+   return api(x);
+  },
+  onList: function() {
+   askHead(0);
+  }
  });
+ ACH.refresh();
 }
 
 function shrink(inp, cb) {
@@ -885,46 +903,11 @@ function shrink(inp, cb) {
  img.src = url;
 }
 
-function askSend() {
- if (!ASKDATA) return alert("صوّر السؤال أولًا");
- var n = $("askNote").value.trim();
- if (n.length < 3) return alert("اكتب رقم السؤال، وما الذي لم تفهمه");
- var b = $("askBtn");
- b.disabled = true;
- b.textContent = "جاري الإرسال…";
- api({
-  action: "ask",
-  token: load("eg_token"),
-  data: ASKDATA,
-  note: n
- }).then(function(r) {
-  b.disabled = false;
-  b.textContent = "أرسل السؤال إلى الأستاذ";
-  alert(r.msg || "حدث خطأ");
-  if (r.ok) {
-   ASKDATA = "";
-   $("askNote").value = "";
-   $("askFile").value = "";
-   $("askPrev").classList.add("hide");
-   home({
-    name: $("hName").textContent,
-    trackLabel: $("hTrack").textContent
-   });
-  }
- });
-}
-
 function renderAsk(qs) {
  var all = (qs || []).slice().reverse(), sp = all.filter(function(q) {
   return String(q.note).indexOf(SUPTAG.trim()) === 0;
  }).slice(0, 3);
- qs = all.filter(function(q) {
-  return String(q.note).indexOf(SUPTAG.trim()) !== 0;
- });
  $("supList").innerHTML = supCards(sp);
- $("askList").innerHTML = qs.length ? '<h4 style="margin:14px 0 4px;color:var(--navy)">أسئلتك</h4>' + qs.map(function(q) {
-  return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(q.note) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">تم الرد</span>' + (q.reply ? '<div class="rep">' + esc(q.reply) + "</div>" : "") : '<span class="badge b-wait">بانتظار رد الأستاذ</span>') + "</div>";
- }).join("") : "";
 }
 
 function bankT(b) {
@@ -1038,7 +1021,6 @@ if (VIEWDATA) {
  vb.innerHTML = 'هذه صفحة الطالب كما يراها · <a href="teacher.html">رجوع لصفحة الأستاذ</a>';
  document.body.insertBefore(vb, document.body.firstChild);
  document.querySelector(".out").classList.add("hide");
- $("askForm").classList.add("hide");
  renderT1({
   "12 متقدم بريدج": "b12",
   "12 متقدم إنسباير": "i12",
@@ -1112,7 +1094,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "69" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "70" + (m[2] || ""));
 }, true);
 </script>
 </body>

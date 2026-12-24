@@ -12,9 +12,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>صفحة الأستاذ رامي عبد الفتاح</title>
+<link rel="stylesheet" href="chat.css?v=1">
 <script>
 (function() {
- var V = "69";
+ var V = "70";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -52,6 +53,7 @@ details.mm{padding:4px 14px;margin-bottom:8px;box-shadow:none}details.mm[open]{p
 #bar2{display:flex;align-items:center;gap:12px;margin-bottom:12px}#bar2.hide{display:none}#bar2 button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}#bar2 h2{margin:0;font-size:18px;line-height:1.4;color:var(--navy)}
 button.remind{display:block;width:100%;border:0;text-align:start;margin:0 0 12px;font-size:15px;cursor:pointer;line-height:1.6}
 @media(min-width:700px){.tls{grid-template-columns:repeat(5,1fr)}.tls.three{grid-template-columns:repeat(3,1fr)}}
+.cr{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-align:start;cursor:pointer}.cr span{flex:1;min-width:0}.cr b{display:block;font-size:16px;color:var(--navy)}.cr small{display:block;font-size:14px;color:var(--dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr i{flex:none;font-style:normal;font-size:12px;color:var(--dim);display:flex;flex-direction:column;align-items:flex-end;gap:4px}.cr em{font-style:normal;min-width:24px;height:24px;border-radius:12px;background:var(--bad);color:#fff;font:700 13px/24px "Arimo",sans-serif;text-align:center;padding:0 6px}
 details.labs>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:40px}details.labs>summary::-webkit-details-marker{display:none}details.labs>summary h2{margin:0!important}details.labs>summary i{font-style:normal;color:var(--gold);font-size:13px}details.labs[open]>summary i{transform:rotate(180deg)}
 .st .n{font-weight:800;font-size:17px}
 .st .k{font-size:13px;color:var(--dim)}
@@ -159,7 +161,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div class="lu"><b>النواة</b><a href="half.html#teacher">عمر النصف<small>مختبر أينشتاين الخليج</small></a></div></div>
       <div class="labt" data-t="11 متقدم" hidden>
       <div class="lu"><b>الوحدة 12: حالات المادة</b><a href="coh.html#teacher">التماسك والتلاصق<small>مختبر أينشتاين الخليج</small></a></div></div></div>
-    <div id="qbox" class="pane card qb" data-p="secretary questions" hidden></div>
+    <div id="qbox" class="pane card qb" data-p="secretary" hidden></div>
+    <div class="pane" data-p="questions" data-c hidden><div id="chats"></div><div id="chOne" hidden></div></div>
     <div class="pane" data-p="news" hidden><div class="card ann"><h2 style="margin:0 0 4px;font-size:18px;color:var(--navy)">الإعلانات</h2>
       <select id="annTo"><option value="الكل">لكل الطلبة</option><option>12 متقدم بريدج</option><option>12 متقدم إنسباير</option><option>11 متقدم</option></select>
       <textarea id="annText" placeholder="اكتب الإعلان… بيظهر للطلبة وأولياء أمورهم"></textarea>
@@ -180,8 +183,9 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 
 <script src="msg.js?v=6"></script>
 <script src="report.js?v=4"></script>
+<script src="chat.js?v=1"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbwCfMyJD597L2zrF6EGo1h8XXwmeFvHcI8btgpRaAZzm0GqwPC9NC_mzj-iLsh-tN05Ag/exec";
+var API = "https://script.google.com/macros/s/AKfycbwhVo4V_E6NBhc2G335Ws2s8gmcKJvrXoxuLQATYWtpo0-Q5g2zZzYXkyeP-E4KLM4/exec";
 
 var ALL = [], VIEW = [], SHOWN = 30;
 
@@ -224,7 +228,7 @@ var PN = "", TK = "", TRS = [ "12 متقدم بريدج", "12 متقدم إنس�
  interactive: [ "التعلّم التفاعلي", 1, '<path d="M12 10v28M48 10v9M48 29v9M12 10h12M36 10h12M12 38h36"/><path class="ln" d="M24 10l2-4 3 8 3-8 2 4"/><path d="M41 19h14M44 29h8"/><circle cx="12" cy="24" r="6" class="mt"/>' ],
  students: [ "الطلاب", 1, '<circle cx="22" cy="15" r="8"/><path d="M7 42c0-20 30-20 30 0"/><path class="ln" d="M38 8a8 8 0 0 1 0 15M43 29c7 2 10 7 10 13"/>' ],
  secretary: [ "رسائل السكرتارية", 0, '<path d="M12 28v-4a18 18 0 0 1 36 0v4"/><rect x="8" y="26" width="9" height="13" rx="3"/><rect x="43" y="26" width="9" height="13" rx="3"/><path class="ln" d="M48 39c0 5-6 6-13 6"/><circle class="ln" cx="32" cy="45" r="2"/>' ],
- questions: [ "أسئلة الطلبة", 0, '<path d="M8 6h44v28H30l-10 9v-9H8z"/><path class="ln" d="M25 16c0-7 11-7 11 0 0 4-5.5 4-5.5 8M30.5 28.5v.5"/>' ],
+ questions: [ "أسئلة الطلبة", 1, '<path d="M8 6h44v28H30l-10 9v-9H8z"/><path class="ln" d="M25 16c0-7 11-7 11 0 0 4-5.5 4-5.5 8M30.5 28.5v.5"/>' ],
  news: [ "الإعلانات", 0, '<path d="M8 19h10l24-12v34L18 29H8z"/><path d="M14 29l4 13h6l-3-12"/><path class="ln" d="M48 17c4 4 4 10 0 14"/>' ],
  settings: [ "الصوت والأرشيف", 0, '<path d="M30 6a12 12 0 0 1 12 12v10l5 7H13l5-7V18A12 12 0 0 1 30 6z"/><path class="ln" d="M25 40a5 5 0 0 0 10 0"/>' ]
 };
@@ -259,6 +263,7 @@ function clsInfo(p, t) {
  var M = ALL.filter(function(s) {
   return lbl(s.track) === t;
  }), n = M.length, c;
+ if (p === "questions") return [ (c = chatsOf(t).length) ? c === 1 ? "محادثة واحدة" : c === 2 ? "محادثتان" : c + (c < 11 ? " محادثات" : " محادثة") : "لا يوجد أسئلة بعد", chatN(t) ];
  if (p === "att") return [ TODAY[CODE[t]] ? "اتسجّل النهارده" : n ? cnt(n) : "لا يوجد طلاب بعد", 0 ];
  if (p === "homework") return [ (c = lateOf(t).length) ? "لم يسلّم: " + cnt(c) : hasType(t, true) ? "مفيش متأخر" : "مفيش واجبات لسه", lateLeft(t) ];
  if (p === "exams") return [ hasType(t, false) ? "الدرجات والتحليل" : "مفيش امتحانات لسه", 0 ];
@@ -280,7 +285,7 @@ function drawNav() {
   homework: sumT(lateLeft),
   students: pendN(),
   secretary: newQ(true),
-  questions: newQ(false)
+  questions: sumT(chatN)
  };
  ALL.forEach(function(s) {
   if (TRS.indexOf(lbl(s.track)) < 0) TRS.push(lbl(s.track));
@@ -303,7 +308,7 @@ function goTo(p, t) {
 }
 
 function up() {
- if (TK) goTo(PN); else location.hash = "";
+ if (CHT) goTo(PN, TK); else if (TK) goTo(PN); else location.hash = "";
 }
 
 function route() {
@@ -313,6 +318,11 @@ function route() {
  if (p !== PN && p !== "students") $("fShow").value = "";
  PN = p;
  TK = t;
+ if (p !== "questions" || !t || !m[2]) CHT = ""; else if (CHT.slice(-4) !== m[2]) CHT = (ALL.filter(function(s) {
+  return lbl(s.track) === t && s.phone.slice(-4) === m[2];
+ })[0] || {
+  phone: ""
+ }).phone;
  try {
   sessionStorage.setItem("eg_pane", location.hash);
  } catch (e) {}
@@ -329,6 +339,7 @@ function route() {
  qShow();
  SHOWN = 30;
  drawNav();
+ drawChats();
  if (p === "students") draw();
  if (p === "homework") drawLate();
  if (p === "homework" || p === "exams") drawStats();
@@ -401,6 +412,8 @@ function go() {
   SHOWN = 30;
   QS = r.questions || [];
   SEEN = newest(QS);
+  CHATS = r.chats || [];
+  CSEEN = chatT(CHATS);
   NEWQ = null;
   $("newMsg").classList.add("hide");
   sndLabel();
@@ -944,7 +957,7 @@ function draw() {
   });
   return '<div class="card st' + (op ? " on" : "") + '"><button type="button" class="top" aria-expanded="' + op + '" onclick="stTog(this,\'' + esc(s.phone) + '\')"><div><div class="n">' + esc(s.name) + '</div><div class="k">' + esc(lbl(s.track)) + " · " + esc(s.phone) + "</div>" + (miss.length || pg ? '<div class="stH">' + (miss.length ? "واجبات لم يتم تسليمها: " + miss.length : "") + (miss.length && pg ? " · " : "") + (pg ? "بانتظار التصحيح" : "") + "</div>" : "") + "</div>" + '<span class="stR"><span class="pill ' + cls + '">' + esc(s.status) + '</span><i>▼</i></span></button>' + (s.status !== "موافق" ? '<button class="ok2" onclick="setSt(' + ix + ",'موافق')\">" + (s.status === "موقوف" ? "رجّع الحساب" : "وافق على الطالب") + "</button>" : "") + parBtn(s, ix) + '<div class="stB"' + (op ? "" : " hidden") + '><div class="vis">' + (s.bank && (s.bank[0] || s.bank[1]) ? "<span>بنك الأسئلة: فاضل " + s.bank[0] + " · خلّص " + s.bank[1] + "</span>" : "") + '<span>الأجهزة: ' + (s.devices || 0) + " من 2</span><span>حساب ولي الأمر: " + parLbl(s) + "</span></div>" + '<div class="vis"><span>سجّل: ' + esc(s.created || "—") + "</span><span>وافقت عليه: " + esc(s.approved || "—") + "</span><span>أول حصة حضرها: " + esc(s.firstClass || "—") + "</span><span>الحضور: " + (s.att && s.att.n ? s.att.n - s.att.absent + " من " + s.att.n + " · المحسوب غياب: " + absN(s) + " من 3" : "—") + "</span><span>زيارات المنصة: " + (s.visits || 0) + "</span><span>آخر زيارة: " + esc(s.lastSeen || "لم يزر المنصة بعد") + "</span></div>" + (miss.length ? '<div class="w">' + miss.length + " واجب لم يتم تسليمه: " + miss.map(function(x) {
    return esc(x.title) + " (" + dayWord(x.days) + ")";
-  }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + repUi(s, ix) + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div></div>';
+  }).join("، ") + "</div>" : "") + (rows ? "<table>" + rows + "</table>" : "") + '<button class="see" onclick="see(' + ix + ')">شوف صفحته زي ما هو شايفها</button>' + (s.status === "موافق" ? '<button class="see" onclick="chatGo(\'' + esc(s.phone) + "')\">ابعت له رسالة</button>" : "") + repUi(s, ix) + '<div class="wa"><a href="' + esc(fa) + '" target="_blank" rel="noopener" class="' + (fa ? "" : "off") + '">واتساب ولي الأمر</a>' + (mo && s.mother !== s.father ? '<a href="' + esc(mo) + '" target="_blank" rel="noopener">واتساب الرقم التاني</a>' : "") + "</div>" + '<div class="row2b"><button class="sm2" onclick="resetDev(' + ix + ')">اسمح بجهاز جديد</button><button class="sm2" onclick="newPass(' + ix + ",'student')\">باسورد جديد للطالب</button></div>" + (s.fatherAcc || s.motherAcc ? '<div class="row2b">' + (s.fatherAcc ? '<button class="sm2" onclick="newPass(' + ix + ",'father')\">باسورد جديد لولي الأمر</button>" : "") + (s.motherAcc && s.mother !== s.father ? '<button class="sm2" onclick="newPass(' + ix + ",'mother')\">باسورد جديد للرقم التاني</button>" : "") + "</div>" : "") + (s.status === "موافق" ? '<button class="lnk" style="color:#c0392b" onclick="setSt(' + ix + ",'موقوف')\">إيقاف الحساب مؤقتًا</button>" : "") + "" + '<button class="del" onclick="del(' + ix + ')">امسح الطالب من المنصة</button></div></div>';
  }).join("") + more;
  $("list").innerHTML = html;
 }
@@ -1222,7 +1235,7 @@ function drawQ() {
   }, a = nw.filter(f), d = dn.filter(f);
   return '<div class="qp" data-k="' + k + '"' + (QT === k ? "" : " hidden") + ">" + (a.length ? a.map(one).join("") : '<div class="k" style="color:#5a6b62;padding:10px 0">مفيش رسائل جديدة</div>') + (d.length ? '<button class="lnk" onclick="SHOWDONE=!SHOWDONE;drawQ()">' + (SHOWDONE ? "إخفاء" : "عرض") + " اللي اترد عليه (" + d.length + ")</button>" + (SHOWDONE ? d.map(one).join("") : "") : "") + "</div>";
  };
- $("qbox").innerHTML = pan("s", true) + pan("q", false);
+ $("qbox").innerHTML = pan("s", true);
  drawNav();
 }
 
@@ -1232,8 +1245,102 @@ function isSup(q) {
  return /^\[دعم\]/.test(q.note);
 }
 
+/* محادثات الطلاب: CHATS ملخص لكل طالب، وCHT رقم المحادثة الظاهرة */
+var CHATS = [], CHT = "", TCH = null, DRAFT = {}, CSEEN = 0;
+
+function stu(p) {
+ return ALL.filter(function(s) {
+  return s.phone === p;
+ })[0];
+}
+
+function chatsOf(t) {
+ return CHATS.filter(function(c) {
+  var s = stu(c.p);
+  return s && lbl(s.track) === t;
+ }).sort(function(a, b) {
+  return !!b.n - !!a.n || b.t - a.t;
+ });
+}
+
+function chatN(t) {
+ return chatsOf(t).reduce(function(a, c) {
+  return a + c.n;
+ }, 0);
+}
+
+function chatGo(p) {
+ var s = stu(p);
+ if (!s) return goTo("questions");
+ CHT = p;
+ var h = "#questions/" + TRS.indexOf(lbl(s.track)) + "/" + p.slice(-4);
+ if (location.hash === h) route(); else location.hash = h;
+}
+
+function drawChats() {
+ var on = PN === "questions" && TK && CHT;
+ if (TCH && TCH.p !== (on ? CHT : "")) {
+  TCH.stop();
+  TCH = null;
+  $("chOne").innerHTML = "";
+ }
+ $("chOne").hidden = !on;
+ $("chats").hidden = !!on;
+ if (PN !== "questions" || !TK) return;
+ if (!on) {
+  var L = chatsOf(TK), K = {
+   i: "صورة",
+   a: "رسالة صوتية",
+   f: "ملف PDF"
+  };
+  $("chats").innerHTML = (L.length ? L.map(function(c) {
+   return '<button type="button" class="cr" onclick="chatGo(\'' + esc(c.p) + '\')"><span><b>' + esc(stu(c.p).name) + "</b><small>" + (c.s ? "" : "أنت: ") + esc((K[c.k] || "") + (c.k !== "a" && c.x ? (K[c.k] ? " · " : "") + c.x : "")) + "</small></span><i>" + esc(c.time) + (c.n ? "<em>" + c.n + "</em>" : "") + "</i></button>";
+  }).join("") : '<div class="card" style="text-align:center;color:#5a6b62">لا يوجد أسئلة بعد</div>');
+  return;
+ }
+ $("ttl").textContent = stu(CHT).name;
+ if (TCH) return;
+ var p = CHT;
+ TCH = EGChat({
+  box: $("chOne"),
+  me: "t",
+  other: stu(p).name,
+  every: 15,
+  draft: DRAFT[p],
+  onDraft: function(v) {
+   DRAFT[p] = v;
+  },
+  call: function(a, x) {
+   x.action = a === "list" ? "tChat" : a === "send" ? "tChatSend" : a;
+   x.phone = p;
+   return post(x);
+  },
+  onList: function(M) {
+   var z = M[M.length - 1], c = CHATS.filter(function(y) {
+    return y.p === p;
+   })[0];
+   if (!z) return;
+   if (!c) CHATS.push(c = {
+    p: p
+   });
+   c.n = 0;
+   c.t = z.t;
+   c.time = z.time;
+   c.k = z.k;
+   c.x = z.x;
+   c.s = z.s;
+   M.forEach(function(m) {
+    if (m.s) CSEEN = Math.max(CSEEN, m.t);
+   });
+   drawNav();
+  }
+ });
+ TCH.p = p;
+ TCH.refresh();
+}
+
 function qShow() {
- QT = PN === "secretary" ? "s" : PN === "questions" ? "q" : "";
+ QT = PN === "secretary" ? "s" : "";
  [].forEach.call(document.querySelectorAll("#qbox .qp"), function(p) {
   p.hidden = p.dataset.k !== QT;
  });
@@ -1400,25 +1507,46 @@ function sndOn() {
  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(sndLabel); else sndLabel();
 }
 
+function chatT(C) {
+ return C.reduce(function(a, c) {
+  return Math.max(a, c.ls || 0);
+ }, 0);
+}
+
 function poll() {
  if ($("box").classList.contains("hide")) return;
  post1({
   action: "tNew"
  }).then(function(r) {
   if (!r.ok) return;
-  var L = r.questions || [], t = newest(L);
+  var L = r.questions || [], t = newest(L), C = r.chats || [], ct = chatT(C), was = CSEEN;
+  CHATS = C;
+  drawNav();
+  if (PN === "questions" && !CHT) drawChats();
+  if (ct > was) {
+   CSEEN = ct;
+   var c = C.filter(function(x) {
+    return x.ls > was && x.p !== CHT && x.n;
+   })[0];
+   if (c && stu(c.p)) {
+    NEWT = "q";
+    NEWP = c.p;
+    alertBar("رسالة جديدة من الطالب " + stu(c.p).name, "msg");
+   }
+  }
   if (t <= SEEN) return;
   var n = L.filter(function(q) {
-   return q.t > SEEN;
+   return q.t > SEEN && isSup(q);
   });
   SEEN = t;
+  if (!n.length) return;
   NEWQ = L;
-  NEWT = isSup(n[0]) ? "s" : "q";
-  alertBar((isSup(n[0]) ? "رسالة على السكرتارية من " : "سؤال جديد من الطالب ") + n[0].name, "msg");
+  NEWT = "s";
+  alertBar("رسالة على السكرتارية من " + n[0].name, "msg");
  });
 }
 
-var NEWT = "", PKEY = {}, BAR = "", GOPEND = false;
+var NEWT = "", NEWP = "", PKEY = {}, BAR = "", GOPEND = false;
 
 /* اللي مستني موافقة: طالب أو ولي أمر */
 function pendKeys(L) {
@@ -1478,7 +1606,7 @@ function showNew() {
  NEWQ = null;
  $("newMsg").classList.add("hide");
  drawQ();
- goTo(NEWT === "s" ? "secretary" : "questions");
+ if (NEWT === "s") goTo("secretary"); else chatGo(NEWP);
 }
 
 function qpic(b, i) {
@@ -1643,7 +1771,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "69" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "70" + (m[2] || ""));
 }, true);
 </script>
 </body>
