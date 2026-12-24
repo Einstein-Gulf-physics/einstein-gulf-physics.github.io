@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "78";
+ var V = "79";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -1018,10 +1018,10 @@ function memoHtml(t) {
   }), no = st.filter(function(s) {
    return !L[s.phone];
   });
-  return '<div class="qi"><b>' + esc(m.t) + "</b>" + (m.ready ? "" : '<div class="k">لسه بتتجهز</div>') + '<div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div>' + (yes.length ? bt("أخدوا الملزمة: " + cnt(yes.length)) + nm(yes.map(function(s) {
+  return '<div class="qi"><b>' + esc(m.t) + "</b>" + (m.ready ? "" : '<div class="k">لسه بتتجهز</div>') + '<div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div>' + (st.length ? '<div class="k" style="margin-top:8px">عدد الطلاب اللي عملوا داونلود: <b>' + yes.length + " من " + st.length + "</b></div>" : "") + (yes.length ? bt("أسماء اللي عملوا داونلود") + nm(yes.map(function(s) {
    var c = L[s.phone][0];
    return "<li>" + esc(s.name) + "<small>" + (c === 1 ? "مرة واحدة" : c === 2 ? "مرتين" : c + (c < 11 ? " مرات" : " مرة")) + " · آخر مرة " + esc(L[s.phone][1]) + "</small></li>";
-  })) : "") + (no.length ? bt("لسه ما أخدوهاش: " + cnt(no.length)) + nm(no.map(function(s) {
+  })) : "") + (no.length ? bt("أسماء اللي ما عملوش داونلود") + nm(no.map(function(s) {
    return "<li>" + esc(s.name) + "</li>";
   })) : "") + "</div>";
  }).join("") : '<div style="color:#5a6b62;font-size:14px">لا يوجد ملازم</div>');
@@ -2005,7 +2005,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "78" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "79" + (m[2] || ""));
 }, true);
 </script>
 </body>
