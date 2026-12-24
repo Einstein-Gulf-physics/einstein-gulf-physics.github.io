@@ -21,11 +21,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#1b4535">
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
-<link rel="stylesheet" href="chat.css?v=2">
+<link rel="stylesheet" href="chat.css?v=3">
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "72";
+ var V = "73";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -245,14 +245,14 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </div></div>
 <script src="weekly.js?v=1"></script>
 <script src="msg.js?v=6"></script>
-<script src="portal.js?v=16"></script>
+<script src="portal.js?v=17"></script>
 <script src="q.js?v=3"></script>
-<script src="chat.js?v=2"></script>
+<script src="chat.js?v=3"></script>
 <script src="units.js?v=1"></script>
 <script src="stamp.js?v=2"></script>
 <script src="sound.js?v=2"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbwhVo4V_E6NBhc2G335Ws2s8gmcKJvrXoxuLQATYWtpo0-Q5g2zZzYXkyeP-E4KLM4/exec";
+var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
 
 var DEMO = !API;
 
@@ -911,7 +911,7 @@ function picHtml(i) {
  return '<div class="qs">' + i.questions.map(function(q) {
   var st = q.grade !== "" ? '<span class="badge b-ok">' + esc(q.grade) + " من 10</span>" : q.up ? '<span class="badge b-wait">تم الرفع · قيد التصحيح</span>' : '<span class="badge b-late">لم ترفع الحل بعد</span>';
   var up = q.grade === "" && !VIEWDATA ? '<label class="upl">' + (q.up ? "غيّر الصورة" : "ارفع صورة الحل") + '<input type="file" accept="image/*" onchange="upPic(this,\'' + esc(i.id) + "'," + q.q + ')"></label>' : "";
-  return '<div class="qrow"><b>السؤال ' + q.q + "</b> " + st + up + "</div>";
+  return '<div class="qrow"><b>السؤال ' + q.q + "</b> " + st + up + EGAnn.btn(q, "اسمع تعليق الأستاذ على حلك", "voFile") + "</div>";
  }).join("") + "</div>";
 }
 
@@ -954,6 +954,7 @@ function solHtml(i) {
  var L = i.solutions || [];
  if (!L.length) return "";
  return '<div class="sols">' + L.map(function(x) {
+  if (x.a || x.b) return '<div class="sol"><b>' + (x.q ? "شرح السؤال " + esc(x.q) : "شرح الأستاذ رامي عبد الفتاح") + "</b>" + EGAnn.img(x, "voFile") + EGAnn.btn(x, "اسمع الشرح", "voFile") + "</div>";
   var u = /^https?:/.test(x.url) ? x.url : "../" + x.url.replace(/^\/+/, "");
   if (x.type === "صوت") return '<div class="sol"><b>اسمع شرح السؤال ' + esc(x.q) + '</b><audio controls preload="none" src="' + esc(u) + '"></audio></div>';
   return '<div class="sol"><a class="open" href="' + esc(u) + '" target="_blank" rel="noopener">حل الأستاذ رامي عبد الفتاح' + (x.q ? " · السؤال " + esc(x.q) : "") + "</a></div>";
@@ -1078,7 +1079,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "72" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "73" + (m[2] || ""));
 }, true);
 </script>
 </body>

@@ -1,5 +1,5 @@
 (function() {
- var API = "https://script.google.com/macros/s/AKfycbwhVo4V_E6NBhc2G335Ws2s8gmcKJvrXoxuLQATYWtpo0-Q5g2zZzYXkyeP-E4KLM4/exec";
+ var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
  var LOGIN = "/portal/?back=" + encodeURIComponent(location.pathname);
  var tok = null;
  try {

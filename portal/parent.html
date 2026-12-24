@@ -55,7 +55,7 @@ label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inhe
 body,button,input,select,textarea{font-family:"Plex Arabic","Arimo",Tahoma,sans-serif!important}
 h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messiri","Plex Arabic",serif!important;letter-spacing:0!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=2">
+<link rel="stylesheet" href="chat.css?v=3">
 </head>
 <body>
 <header>
@@ -88,9 +88,9 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 </div></div>
 <script src="msg.js?v=6"></script>
 <script src="report.js?v=4"></script>
-<script src="chat.js?v=2"></script>
+<script src="chat.js?v=3"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbwhVo4V_E6NBhc2G335Ws2s8gmcKJvrXoxuLQATYWtpo0-Q5g2zZzYXkyeP-E4KLM4/exec";
+var API = "https://script.google.com/macros/s/AKfycbzdkyyZiIu0rbGknmAvrfUWQXHdc3Tr4cYn0730-9501l2P5sy5LY9sGmG_tBWe99A9/exec";
 
 var MODE = 1, TK = "eg_ptoken";
 
@@ -283,7 +283,9 @@ function kidHtml(k) {
   var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · قيد التصحيح</span>' : '<span class="badge b-ok">' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
   return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + "</div>";
  }).join("") : '<div class="msg">لا يوجد واجبات أو امتحانات بعد</div>';
- return '<div class="kid"><div class="card"><p class="n">' + esc(k.student.name) + '</p><span class="trk">' + esc(/^11 متقدم/.test(k.student.trackLabel) ? "11 متقدم" : k.student.trackLabel) + "</span>" + '<div class="vis"><span>زيارات المنصة: ' + k.visits + "</span><span>آخر زيارة: " + esc(k.lastSeen || "لم يزر المنصة بعد") + "</span></div></div>" + (k.stopped ? '<div class="card warn"><h3>الحساب موقوف</h3><p style="margin:0;font-weight:700;line-height:1.8">تم إيقاف حساب الطالب/ة بسبب الوصول إلى 3 غيابات أو أكثر بدون عذر مقبول. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا. يرجى التواصل مع سكرتارية المنصة لإعادة تشغيل الحساب.</p><a class="go" style="display:block;text-align:center;text-decoration:none" href="./?sup=1&amp;who=p">راسل سكرتارية المنصة</a></div>' : k.absWarn ? '<div class="card warn"><h3>إنذار غياب</h3><p style="margin:0;font-weight:700;line-height:1.8">عدد الغيابات المحسوبة بدون عذر مقبول: ' + esc(k.absWarn) + ". غياب واحد آخر بدون عذر يؤدي إلى إيقاف الحساب حتى يتم التواصل معكم. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا.</p></div>" : "") + ((k.news || []).length ? '<div class="card news"><h3>إعلانات منصة أينشتاين الخليج في الفيزياء</h3>' + k.news.map(function(a) {
+ return '<div class="kid"><div class="card"><p class="n">' + esc(k.student.name) + '</p><span class="trk">' + esc(/^11 متقدم/.test(k.student.trackLabel) ? "11 متقدم" : k.student.trackLabel) + "</span>" + '<div class="vis"><span>زيارات المنصة: ' + k.visits + "</span><span>آخر زيارة: " + esc(k.lastSeen || "لم يزر المنصة بعد") + "</span></div></div>" + (k.stopped ? '<div class="card warn"><h3>الحساب موقوف</h3><p style="margin:0;font-weight:700;line-height:1.8">تم إيقاف حساب الطالب/ة بسبب الوصول إلى 3 غيابات أو أكثر بدون عذر مقبول. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا. يرجى التواصل مع سكرتارية المنصة لإعادة تشغيل الحساب.</p><a class="go" style="display:block;text-align:center;text-decoration:none" href="./?sup=1&amp;who=p">راسل سكرتارية المنصة</a></div>' : k.absWarn ? '<div class="card warn"><h3>إنذار غياب</h3><p style="margin:0;font-weight:700;line-height:1.8">عدد الغيابات المحسوبة بدون عذر مقبول: ' + esc(k.absWarn) + ". غياب واحد آخر بدون عذر يؤدي إلى إيقاف الحساب حتى يتم التواصل معكم. كل مرتين تأخير بدون عذر تُحتسبان غيابًا واحدًا.</p></div>" : "") + ((k.notes || []).length ? '<div class="card news"><h3>رسائل من الأستاذ رامي عبد الفتاح</h3>' + k.notes.map(function(a) {
+  return '<div class="n1"><small>' + esc(a.time) + (a.r ? "" : ' · <b style="color:var(--navy)">جديدة</b>') + "</small>" + esc(a.text) + EGAnn.btn(a, "اسمع الرسالة", "voFile") + "</div>";
+ }).join("") + "</div>" : "") + ((k.news || []).length ? '<div class="card news"><h3>إعلانات منصة أينشتاين الخليج في الفيزياء</h3>' + k.news.map(function(a) {
   return '<div class="n1"><small>' + esc(a.time) + "</small>" + esc(a.text) + EGAnn.btn(a) + "</div>";
  }).join("") + "</div>" : "") + (w ? '<div class="card warn"><h3>إنذارات</h3><ul>' + w + "</ul></div>" : "") + repCard(k) + '<div class="card"><h2>الدرجات والواجبات</h2>' + list + "</div></div>";
 }

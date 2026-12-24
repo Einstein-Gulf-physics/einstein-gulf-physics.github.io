@@ -3,7 +3,7 @@ window.EGChat = (function () {
   var IC = {
     add: '<path d="M12 5v14M5 12h14"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     send: '<path d="M21 4L3 11.5l7 2.5z"/><path d="M21 4l-7 17-4-7"/>', del: '<path d="M6 6l12 12M18 6L6 18"/>',
-    ok: '<path d="M5 13l5 5L20 7"/>', play: '<path d="M8 5l11 7-11 7z"/>', pdf: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>'
+    ok: '<path d="M5 13l5 5L20 7"/>', pic: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>', play: '<path d="M8 5l11 7-11 7z"/>', pdf: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>'
   };
   var FILES = {}, AUD = {}, MAXS = 180, MB = 4;
   function ic(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; }
@@ -48,26 +48,29 @@ window.EGChat = (function () {
 
   /* إعلان صوتي: زر في القائمة يتحول إلى مشغل صوت */
   window.EGAnn = {
-    btn: function (a) { return a.a ? '<div class="an-v">' + (AUD[a.a] ? '<audio controls preload="metadata" src="' + AUD[a.a] + '"></audio>' : '<button type="button" class="fl" data-ann="' + esc(a.a) + '">' + ic("play") + "اسمع الإعلان " + (a.d ? mmss(a.d) : "") + "</button>") + "</div>" : ""; },
+    shrink: shrink, b64: b64,
+    img: function (a, act) { return a.b ? '<div class="an-v">' + (AUD[a.b] ? '<img alt="صورة الحل" src="' + AUD[a.b] + '">' : '<button type="button" class="fl" data-ann="' + esc(a.b) + '" data-act="' + act + '" data-pic>' + ic("pic") + "اعرض صورة الحل</button>") + "</div>" : ""; },
+    btn: function (a, label, act) { return a.a ? '<div class="an-v">' + (AUD[a.a] ? '<audio controls preload="metadata" src="' + AUD[a.a] + '"></audio>' : '<button type="button" class="fl" data-ann="' + esc(a.a) + '" data-act="' + (act || "annFile") + '">' + ic("play") + (label || "اسمع الإعلان") + " " + (a.d ? mmss(a.d) : "") + "</button>") + "</div>" : ""; },
     on: function (call) {
       document.addEventListener("click", function (e) {
         var b = e.target.closest && e.target.closest("[data-ann]"); if (!b || b.disabled) return;
-        var i = b.dataset.ann; b.disabled = true; b.textContent = "لحظة…";
-        call({ action: "annFile", id: i }).then(function (r) {
+        var i = b.dataset.ann, P = b.dataset.pic != null; b.disabled = true; b.textContent = "لحظة…";
+        call({ action: b.dataset.act, id: i }).then(function (r) {
           if (!r || !r.ok) throw 0;
           AUD[i] = URL.createObjectURL(toBlob(r.data, r.mime));
+          if (P) { b.parentNode.innerHTML = '<img alt="صورة الحل" src="' + AUD[i] + '">'; return; }
           var d = b.parentNode; d.innerHTML = '<audio controls preload="metadata" src="' + AUD[i] + '"></audio>';
           var p = d.firstChild.play(); if (p) p.catch(function () {});
-        }).catch(function () { b.disabled = false; b.textContent = "لم يعمل الصوت · اضغط للمحاولة"; });
+        }).catch(function () { b.disabled = false; b.textContent = (P ? "لم تظهر الصورة" : "لم يعمل الصوت") + " · اضغط للمحاولة"; });
       });
     }
   };
   /* مسجل صوت: تسجيل، ثم سماع، ثم نشر أو إزالة */
-  window.EGVoice = function (box) {
+  window.EGVoice = function (box, label) {
     var rec = null, out = null, wait = false;
     function msg(t) { var m = box.querySelector(".ch-m"); if (m) { m.textContent = t; m.className = "ch-m w"; } }
     function idle(t) {
-      out = null; wait = false; box.innerHTML = '<button type="button" class="fl vo">' + ic("mic") + 'سجّل الإعلان بصوتك</button><div class="ch-m"></div>';
+      out = null; wait = false; box.innerHTML = '<button type="button" class="fl vo">' + ic("mic") + (label || 'سجّل الإعلان بصوتك') + '</button><div class="ch-m"></div>';
       box.querySelector(".vo").onclick = start; if (t) msg(t);
     }
     function stop(ok) { if (!rec) return; rec.ok = ok; clearInterval(rec.t); try { rec.m.state !== "inactive" && rec.m.stop(); } catch (e) {} rec.s.getTracks().forEach(function (t) { t.stop(); }); }
@@ -93,7 +96,7 @@ window.EGChat = (function () {
       }).catch(function () { msg("اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، وحاول تاني"); });
     }
     idle();
-    return { busy: function () { return !!rec || wait; }, sec: function () { return out ? out.sec : 0; }, data: function () { return out ? b64(out.blob) : Promise.resolve(""); }, clear: function () { idle(); } };
+    return { busy: function () { return !!rec || wait; }, sec: function () { return out ? out.sec : 0; }, data: function () { return out ? b64(out.blob) : Promise.resolve(""); }, clear: function () { idle(); }, stop: function () { stop(false); } };
   };
 
   /* o: box, me ("s" الطالب أو "t" الأستاذ), other: اسم الطرف الآخر, call(action, extra), onList(list), every: ثواني التحديث */
