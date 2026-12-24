@@ -59,7 +59,8 @@
   }).then(function(r) {
    if (!r.ok) return stop(r);
    EXAM = r.type === "امتحان";
-   Q.card("<h2>" + Q.esc(r.title) + "</h2><p class=\"dim\">الطالب/ة: <b>" + Q.esc(r.name) + "</b></p>" + (EXAM ? '<ul class="ins"><li>استخدم متصفح كروم أو سفاري العادي، وليس الوضع الخفي.</li>' + (r.mins ? "<li>مدة الامتحان كاملًا: <b>" + r.mins + (r.mins > 2 && r.mins < 11 ? " دقائق" : " دقيقة") + "</b>، والوقت يُحسب على المنصة.</li>" : "") + "<li>لكل سؤال وقت محدد، وعند انتهائه ينتقل الامتحان تلقائيًا إلى السؤال التالي.</li><li>لا يمكنك الرجوع إلى السؤال السابق.</li><li>الخروج من صفحة الامتحان يُسجَّل ويظهر للأستاذ رامي عبد الفتاح.</li><li>محاولة واحدة فقط، ومن الجهاز نفسه.</li><li>إذا انقطع الإنترنت، فعُد إلى صفحة الامتحان من الجهاز نفسه وأكمل.</li></ul>" : '<ul class="ins"><li>يمكنك الرجوع إلى أي سؤال قبل التسليم.</li><li>التسليم مرة واحدة فقط.</li></ul>') + '<div class="note n-hint">لا تحاول الإجابة بالحظ أو بطريقة عشوائية، ولا تحاول الغش. إذا أخطأت في سؤال، فسينتقل إلى بنك أسئلتك بعد انتهاء موعد ' + (EXAM ? "الامتحان" : "التسليم") + '، وتستفيد منه مرة أخرى بمراجعته حتى تتقنه. أما إذا أصبت بالحظ أو بالغش، فلن يظهر لك السؤال مرة أخرى، ولن تستفيد منه.</div><button class="btn" id="go">' + (r.resume ? "متابعة الامتحان" : "بدء الامتحان") + "</button>" + BACK);
+   if (!EXAM) document.title = document.title.replace("الامتحان", "الواجب");
+   Q.card("<h2>" + Q.esc(r.title) + "</h2><p class=\"dim\">الطالب/ة: <b>" + Q.esc(r.name) + "</b></p>" + (EXAM ? '<ul class="ins"><li>استخدم متصفح كروم أو سفاري العادي، وليس الوضع الخفي.</li>' + (r.mins ? "<li>مدة الامتحان كاملًا: <b>" + r.mins + (r.mins > 2 && r.mins < 11 ? " دقائق" : " دقيقة") + "</b>، والوقت يُحسب على المنصة.</li>" : "") + "<li>لكل سؤال وقت محدد، وعند انتهائه ينتقل الامتحان تلقائيًا إلى السؤال التالي.</li><li>لا يمكنك الرجوع إلى السؤال السابق.</li><li>الخروج من صفحة الامتحان يُسجَّل ويظهر للأستاذ رامي عبد الفتاح.</li><li>محاولة واحدة فقط، ومن الجهاز نفسه.</li><li>إذا انقطع الإنترنت، فعُد إلى صفحة الامتحان من الجهاز نفسه وأكمل.</li></ul>" : '<ul class="ins"><li>لا يوجد وقت محدد لحل الواجب.</li><li>اضغط على رقم أي سؤال للانتقال إليه، ويمكنك تغيير إجابتك قبل التسليم.</li><li>التسليم مرة واحدة فقط.</li></ul>') + '<div class="note n-hint">لا تحاول الإجابة بالحظ أو بطريقة عشوائية، ولا تحاول الغش. إذا أخطأت في سؤال، فسينتقل إلى بنك أسئلتك بعد انتهاء موعد ' + (EXAM ? "الامتحان" : "التسليم") + '، وتستفيد منه مرة أخرى بمراجعته حتى تتقنه. أما إذا أصبت بالحظ أو بالغش، فلن يظهر لك السؤال مرة أخرى، ولن تستفيد منه.</div><button class="btn" id="go">' + (r.resume ? "متابعة " : "بدء ") + (EXAM ? "الامتحان" : "الواجب") + "</button>" + BACK);
    if (EXAM && !r.resume) {
     Q.$("go").onclick = function() {
      Q.$("go").disabled = true;
@@ -131,9 +132,9 @@
   if (S.i >= S.scr.length) return finish();
   var ks = S.scr[S.i], n = "";
   for (var j = 0; j < 14; j++) n += "<span>" + Q.esc(D.name) + "</span>";
-  Q.$("m").innerHTML = '<div class="card"' + (EX.lang === "en" ? ' dir="ltr"' : "") + '><div class="wm">' + n + '</div><div class="top"><span>' + (EX.lang === "en" ? "Question " + (S.i + 1) + " of " : "السؤال " + (S.i + 1) + " من ") + S.scr.length + "</span>" + (EXAM ? '<span class="clk" id="clk"></span>' : "") + "</div>" + ks.map(function(k) {
+  Q.$("m").innerHTML = '<div class="card"' + (EX.lang === "en" ? ' dir="ltr"' : "") + '><div class="wm">' + n + '</div><div class="top"><span>' + (EX.lang === "en" ? "Question " + (S.i + 1) + " of " : "السؤال " + (S.i + 1) + " من ") + S.scr.length + "</span>" + (EXAM ? '<span class="clk" id="clk"></span>' : "") + "</div>" + (EXAM ? "" : nums()) + ks.map(function(k) {
    return Q.html(qOf(k), S.o[k], S.ans[k]);
-  }).join("") + '<div class="nav">' + (!EXAM && S.i ? '<button class="btn alt" id="pv">السابق</button>' : "") + '<button class="btn" id="nx">' + (S.i === S.scr.length - 1 ? EX.lang === "en" ? "Submit" : "تسليم" : EX.lang === "en" ? "Next" : "التالي") + "</button></div></div>";
+  }).join("") + '<div class="nav">' + (!EXAM && S.i ? '<button class="btn alt" id="pv">السابق</button>' : "") + '<button class="btn" id="nx">' + (S.i === S.scr.length - 1 ? EX.lang === "en" ? "Submit" : EXAM ? "تسليم" : "تسليم الواجب" : EX.lang === "en" ? "Next" : "التالي") + "</button></div></div>";
   [].forEach.call(document.querySelectorAll(".op"), function(b) {
    b.onclick = function() {
     var q = b.closest(".q");
@@ -142,13 +143,19 @@
      x.classList.toggle("on", x === b);
     });
     save();
+    if (!EXAM) document.querySelector(".nums .on").classList.add("ok");
+   };
+  });
+  [].forEach.call(document.querySelectorAll(".nums button"), function(b) {
+   b.onclick = function() {
+    next(b.getAttribute("data-i") - S.i);
    };
   });
   Q.$("nx").onclick = function() {
    var miss = ks.some(function(k) {
     return !S.ans[k];
    });
-   if (miss && !confirm(EXAM ? "لم تجب عن هذا السؤال. هل تريد الانتقال دون إجابة؟ لن تتمكن من الرجوع إليه." : "لم تجب عن هذا السؤال. هل تريد المتابعة؟")) return;
+   if (EXAM && miss && !confirm("لم تجب عن هذا السؤال. هل تريد الانتقال دون إجابة؟ لن تتمكن من الرجوع إليه.")) return;
    if (!EXAM && S.i === S.scr.length - 1) {
     var left = EX.q.filter(function(q) {
      return !S.ans[q.k];
@@ -163,6 +170,15 @@
   window.scrollTo(0, 0);
   save();
   tick();
+ }
+ /* مربعات أرقام الأسئلة في الواجب: الأخضر تمت الإجابة عنه */
+ function nums() {
+  return '<div class="nums">' + S.scr.map(function(ks, i) {
+   var ok = ks.every(function(k) {
+    return S.ans[k];
+   });
+   return '<button type="button" data-i="' + i + '" class="' + (i === S.i ? "on " : "") + (ok ? "ok" : "") + '" aria-label="السؤال ' + (i + 1) + (ok ? "، تمت الإجابة" : "") + '">' + (i + 1) + "</button>";
+  }).join("") + "</div>";
  }
  function next(d) {
   var el = (now() - S.at) / 1e3, ks = S.scr[S.i];

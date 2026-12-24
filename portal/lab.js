@@ -7,7 +7,7 @@
   function n(v) { return String(parseFloat(v.toPrecision(6))); }
   var R = "<i>R</i>", L = "<i>L</i>", A = "<i>A</i>", V = "Δ<i>V</i>", I = "<i>i</i>", RO = "<i>ρ</i>", SL = ar("الميل");
 
-  var Q = [
+  var Q = window.EGQ ? window.EGQ({ m: m, fr: fr, eq: eq, SL: SL }) : [
     { no: 5,
       text: "الجدول التالي يوضح العلاقة بين طول سلك (" + m(L) + ") ومقاومته (" + m(R) + ")، ومساحة مقطع السلك " + m("0.1 m<sup>2</sup>") + ". ارسم العلاقة البيانية، ثم أوجد المقاومة النوعية لمادة السلك، ومقاومة السلك الذي طوله " + m("25 m") + ".",
       x: { s: L, h: L + " (m)", u: "m", t: ["L", " (m)"], max: 35, maj: 5, min: 1 },
@@ -68,7 +68,7 @@
 
   var $ = function (i) { return document.getElementById(i); }, svg = $("g"), NS = svg.namespaceURI;
   var cur = 0, S, D = {}, HOLD = 0;
-  try { D = JSON.parse(localStorage.getItem("eg_lab_graph") || "{}") || {}; } catch (e) {}
+  try { D = JSON.parse(localStorage.getItem((window.EGQ ? "eg_lab_cap" : "eg_lab_graph")) || "{}") || {}; } catch (e) {}
 
   function el(t, a, p, txt) {
     var e = document.createElementNS(NS, t);
@@ -157,7 +157,7 @@
         "<p>حرّك المؤشر على ورقة الرسم حتى يصل إلى القيمتين، ثم اتركه لتثبيت النقطة.</p><p class=\"say\" id=\"say\"></p>" + (S.miss > 1 ? '<button class="btn alt" id="hp">أظهر مكان النقطة</button>' : "");
       if ($("hp")) $("hp").onclick = function () { put(true); };
     } else if (S.step === 1) {
-      b.innerHTML = "<p><b>النقط كلها في مكانها" + wire() + ".</b></p><p>النقط تقع على خط مستقيم يمر بنقطة الأصل.</p><button class=\"btn\" id=\"ln\">ارسم الخط المستقيم</button>";
+      b.innerHTML = "<p><b>النقط كلها في مكانها" + wire() + ".</b></p><p>" + (q.fit || "النقط تقع على خط مستقيم يمر بنقطة الأصل.") + "</p><button class=\"btn\" id=\"ln\">ارسم الخط المستقيم</button>";
       $("ln").onclick = function () { drawLine(s, true); S.pts.parentNode.appendChild(S.pts); S.step = 2; S.pk = []; show(); };
     } else if (S.step === 2) slope();
     else concl();
@@ -180,7 +180,7 @@
     var a = S.pk[0], c = S.pk[1], e = q.x.e ? " × 10<sup>6</sup>" : "", dy = n(c[1] - a[1]), dx = n(c[0] - a[0]);
     b.innerHTML = h + "<p>من السهم إلى محور " + m("<i>y</i>") + ":</p>" + eq("<i>y</i><sub>2</sub>", n(c[1]) + " " + q.y.u) + eq("<i>y</i><sub>1</sub>", n(a[1]) + " " + q.y.u) +
       "<p>من السهم إلى محور " + m("<i>x</i>") + ":</p>" + eq("<i>x</i><sub>2</sub>", n(c[0]) + " " + q.x.u) + eq("<i>x</i><sub>1</sub>", n(a[0]) + " " + q.x.u) +
-      eq(SL, fr(n(c[1]) + " − " + n(a[1]), (e ? "(" : "") + n(c[0]) + " − " + n(a[0]) + (e ? ")" + e : "")), fr(dy, dx + e), '<span class="res">' + q.slope[S.s] + "</span>") +
+      eq(SL, fr(q.y.e ? "(" + n(c[1]) + " − " + n(a[1]) + ") × " + q.y.e : n(c[1]) + " − " + n(a[1]), (e ? "(" : "") + n(c[0]) + " − " + n(a[0]) + (e ? ")" + e : "")), fr(dy + (q.y.e ? " × " + q.y.e : ""), dx + e), '<span class="res">' + q.slope[S.s] + "</span>") +
       '<p>إذا اخترت أي نقطتين أخريين على الخط، فستحصل على الميل نفسه.</p><button class="btn" id="nx">التالي</button><button class="lnk" id="re">اختر نقطتين أخريين</button>';
     $("re").onclick = function () { S.pk = []; S.leg.innerHTML = ""; show(); };
     $("nx").onclick = function () {
@@ -237,15 +237,15 @@
     if (S.sl < q.sol.length) {
       b.innerHTML = (S.sl ? h : "<p><b>" + (q.series.length > 1 ? "اكتملت الأسئلة." : "نستخدم الميل لإكمال الحل.") + "</b></p>") + '<button class="btn" id="nx">' + (S.sl ? "الخطوة التالية" : q.series.length > 1 ? "أظهر الخلاصة" : "أكمل الحل") + "</button>";
       $("nx").onclick = function () {
-        S.leg.innerHTML = ""; var rd = q.sol[S.sl][2]; S.crs.innerHTML = "";
+        S.leg.innerHTML = ""; var rd = q.sol[S.sl][2], ln = q.sol[S.sl][3]; S.crs.innerHTML = ""; if (ln) ln.forEach(function (z) { drawLine(z, true); });
         if (rd) { cross(rd, rd * q.series[0].k, "#b83a2b"); $("read").innerHTML = m(q.x.s + " = " + rd + " " + q.x.u) + " ، " + m(q.y.s + " = " + n(rd * q.series[0].k) + " " + q.y.u); } else $("read").innerHTML = "";
         S.sl++; show();
       };
       return;
     }
-    D[q.no] = 1; try { localStorage.setItem("eg_lab_graph", JSON.stringify(D)); } catch (e) {}
+    D[q.no] = 1; try { localStorage.setItem((window.EGQ ? "eg_lab_cap" : "eg_lab_graph"), JSON.stringify(D)); } catch (e) {}
     tabs();
-    b.innerHTML = h + '<p class="say ok st">انتهت المسألة ' + q.no + ".</p>" + (cur < Q.length - 1 ? '<button class="btn" id="nq">المسألة التالية</button>' : "") + '<button class="lnk" id="ag">أعد المسألة من البداية</button>';
+    b.innerHTML = h + '<p class="say ok st">انتهت المسألة' + (Q.length > 1 ? " " + q.no : "") + ".</p>" + (cur < Q.length - 1 ? '<button class="btn" id="nq">المسألة التالية</button>' : "") + '<button class="lnk" id="ag">أعد المسألة من البداية</button>';
     steps(); [].forEach.call($("steps").children, function (l) { l.className = "dn"; });
     if ($("nq")) $("nq").onclick = function () { go(cur + 1); window.scrollTo(0, 0); };
     $("ag").onclick = function () { go(cur); window.scrollTo(0, 0); };

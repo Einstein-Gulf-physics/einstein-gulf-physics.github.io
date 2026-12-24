@@ -10,7 +10,9 @@
   var DV = "Δ<i>V</i>", QT = "<i>q</i><sub>tot</sub>", Q1 = "<i>q</i><sub>1</sub>", V1 = "Δ<i>V</i><sub>1</sub>", U3 = "<i>U</i><sub>3</sub>";
   var BOX = { 1: [1, 29, 20, 18], 2: [43, 29, 20, 20], 3: [71.5, 29, 26, 21.5] };
 
-  var Q = [
+  var X = window.EGC ? window.EGC({ m: m, fr: fr, eq: eq, res: res, p10: p10 }) : null;
+  if (X) BOX = X.box;
+  var Q = X ? X.q : [
     { no: 21, mk: 6, t: "احسب السعة الكهربائية المكافئة للدائرة.", s: [
       { h: [2, 3], q: "كيف وُصّل المكثفان " + m(C(2)) + " و" + m(C(3)) + "؟", o: ["على التوازي", "على التوالي"],
         w: "<p>طرفا " + m(C(2)) + " متصلان مباشرة بطرفي " + m(C(3)) + "، فالتوصيل على التوازي.</p>" + eq(C("2,3"), C(2) + " + " + C(3)) + eq(C("2,3"), "6.0 + 9.0") + eq(C("2,3"), res("15 μF")) },
@@ -32,7 +34,7 @@
   var cur = 0, st = 0, D = {};
   function hl(a) { $("hl").innerHTML = a.map(function (k) { var b = BOX[k]; return '<i style="left:' + b[0] + "%;top:" + b[1] + "%;width:" + b[2] + "%;height:" + b[3] + '%"></i>'; }).join(""); }
   function tabs() {
-    $("tabs").innerHTML = Q.map(function (q, i) { return '<button type="button" class="' + (i === cur ? "on " : "") + (D[i] ? "done" : "") + '" data-i="' + i + '">س' + q.no + "</button>"; }).join("");
+    $("tabs").innerHTML = Q.map(function (q, i) { return '<button type="button" class="' + (i === cur ? "on " : "") + (D[i] ? "done" : "") + '" data-i="' + i + '">' + (X ? "المطلوب " : "س") + q.no + "</button>"; }).join("");
     [].forEach.call($("tabs").children, function (b) { b.onclick = function () { go(+b.dataset.i); }; });
   }
   function go(i) { cur = i; st = 0; tabs(); ask(""); }
@@ -40,7 +42,7 @@
   function ask(done) {
     var q = Q[cur], s = q.s[st], b = $("box"), tries = 0;
     hl(s.h);
-    b.innerHTML = '<p class="q">' + q.no + "- " + q.t + ' <span class="e2" style="display:inline">(' + q.mk + " درجات)</span></p>" + done + '<div class="st"><p><b class="n">' + s.q + "</b></p>" +
+    b.innerHTML = '<p class="q">' + q.no + "- " + q.t + (q.mk ? ' <span class="e2" style="display:inline">(' + q.mk + " درجات)</span>" : "") + "</p>" + done + '<div class="st"><p><b class="n">' + s.q + "</b></p>" +
       shuffle(s.o.map(function (o, i) { return '<button type="button" class="op" data-k="' + i + '"><span>' + o + "</span></button>"; })).join("") + '<p class="say" id="say"></p><div id="why"></div></div>';
     var ops = [].slice.call(b.querySelectorAll(".op"));
     ops.forEach(function (o) {
@@ -53,7 +55,7 @@
         e.textContent = ok ? "صح" : "الإجابة الصحيحة باللون الأخضر.";
         var last = st === q.s.length - 1;
         if (last) { D[cur] = 1; tabs(); }
-        $("why").innerHTML = s.w + (last ? '<p class="say ok">انتهى السؤال ' + q.no + ".</p>" + (cur < Q.length - 1 ? '<button class="btn" id="nx">السؤال التالي</button>' : '<button class="lnk" id="nx">أعد المسألة من البداية</button>') : '<button class="btn" id="nx">الخطوة التالية</button>');
+        $("why").innerHTML = s.w + (last ? '<p class="say ok">' + (X ? "انتهى المطلوب " : "انتهى السؤال ") + '' + q.no + ".</p>" + (cur < Q.length - 1 ? '<button class="btn" id="nx">' + (X ? "المطلوب التالي" : "السؤال التالي") + '</button>' : '<button class="lnk" id="nx">أعد المسألة من البداية</button>') : '<button class="btn" id="nx">الخطوة التالية</button>');
         $("nx").onclick = function () {
           if (!last) { st++; ask(done + '<div class="st">' + s.w + "</div>"); $("say").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
           else { go(cur < Q.length - 1 ? cur + 1 : 0); window.scrollTo(0, 0); }

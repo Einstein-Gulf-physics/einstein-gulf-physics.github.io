@@ -36,3 +36,7 @@ ul.ins{margin:10px 0;padding-inline-start:20px;line-height:1.9;font-size:16px}
 .part{margin-top:12px;border:1.5px solid var(--gold);border-radius:8px;padding:10px;background:#fffdf7}.part img{display:block;width:100%;border-radius:4px;margin-bottom:8px}.part small{color:var(--dim);font-weight:600}
 .nav{display:flex;gap:8px}.nav .btn{flex:1}
 .dim{color:var(--dim);font-size:15px;line-height:1.8}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;position:relative;z-index:3}
+.nums button{width:50px;height:50px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--g);font-size:19px;font-weight:800;cursor:pointer}
+.nums .ok{background:#e6f5ec;border-color:var(--ok);color:var(--ok)}.nums .on{border:3px solid var(--gold)}
+.op img{mix-blend-mode:multiply}.op span:empty{display:none}
