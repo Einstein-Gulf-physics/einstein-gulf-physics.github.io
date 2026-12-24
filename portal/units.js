@@ -9,7 +9,7 @@ var UN = {
   { no: /^$/, re: /خط مستقيم|حركة|سرعة|تسارع|motion|veloc|accel/i, t: "الحركة في خط مستقيم", e: "Motion in a Straight Line" }
  ],
  b11: [
-  { no: /الوحدة (10|العاشرة)/, re: /وحفظها|حفظ الطاقة|طاقة الوضع|الطاقة الحركية|تصادم|conservation|kinetic|potential/i, t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation" },
+  { no: /الوحدة (10|العاشرة)/, re: /وحفظها|حفظ الطاقة|طاقة الوضع|الطاقة الحركية|تصادم|conservation|kinetic|potential/i, t: "الوحدة 10: الطاقة وحفظها", e: "Energy and Its Conservation", p: [["سقوط جسم من السكون", "A Falling Body", "fall.html"]] },
   { no: /الوحدة (11|الحادية)/, re: /حراري|حرارة|انصهار|thermal|heat/i, t: "الوحدة 11: الطاقة الحرارية", e: "Thermal Energy" },
   { no: /الوحدة (12|الثانية عشرة)/, re: /موائع|حالات المادة|تماسك|تلاصق|ضغط|طفو|fluid|matter|cohes|pressure/i, t: "الوحدة 12: حالات المادة", e: "States of Matter", l: [["التماسك والتلاصق", "Cohesion and Adhesion", "coh.html"]] }
  ]

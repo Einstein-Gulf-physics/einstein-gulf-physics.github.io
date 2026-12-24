@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "88", BUSY = 0;
+ var V = "89", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -169,6 +169,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div class="labt" data-t="12 متقدم إنسباير" hidden>
       <div class="lu"><b>النواة</b><a href="half.html#teacher">عمر النصف<small>مختبر أينشتاين الخليج</small></a></div></div>
       <div class="labt" data-t="11 متقدم" hidden>
+      <div class="lu"><b>الوحدة 10: الطاقة وحفظها</b><a href="fall.html#teacher">سقوط جسم من السكون<small>مسائل تفاعلية</small></a></div>
       <div class="lu"><b>الوحدة 12: حالات المادة</b><a href="coh.html#teacher">التماسك والتلاصق<small>مختبر أينشتاين الخليج</small></a></div></div></div>
     <div id="qbox" class="pane card qb" data-p="secretary" hidden></div>
     <div class="pane" data-p="questions" data-c hidden><div id="chats"></div><div id="chOne" hidden></div></div>
@@ -194,7 +195,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <script src="msg.js?v=7"></script>
 <script src="report.js?v=4"></script>
 <script src="chat.js?v=3"></script>
-<script src="units.js?v=1"></script>
+<script src="units.js?v=2"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
 
@@ -2099,8 +2100,8 @@ if ("serviceWorker" in navigator) {
 <script>
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "88" + (m[2] || ""));
+  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|fall|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "89" + (m[2] || ""));
 }, true);
 </script>
 </body>

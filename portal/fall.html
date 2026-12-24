@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="author" content="الأستاذ رامي عبد الفتاح">
+<meta name="theme-color" content="#1b4535">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="lab.css?v=8">
+<title>مسائل تفاعلية · منصة أينشتاين الخليج في الفيزياء</title>
+<style>
+.pt,.qe ol{margin:0;padding-inline-start:26px}.pt{font-weight:700;font-size:17px}.pt li,.qe li{margin-bottom:3px}
+.qe{color:var(--dim);font-family:"Arimo",Arial,sans-serif;font-size:15px;line-height:1.6;text-align:left;margin:10px 0 16px}.qe p{margin:0 0 4px}
+.law{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:8px;padding:8px 4px;font:700 18px/1.7 "Arimo",Arial,sans-serif}.law s,.law u{text-decoration:none}.law u{color:#a11616;font-size:23px;line-height:1}
+.hit{background:#fbeecb;border-radius:6px;padding:9px 12px;margin-top:8px;font-weight:600}.hit.r{background:#fbe9e2}.hit .e2{color:#46534c}
+.hw{margin:8px 0 0;text-align:center;font-weight:700}
+.now{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;text-align:center;font-weight:700}.now div+div{border-inline-start:1px solid var(--line)}.now .m{font-size:21px;color:var(--g)}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pts small{display:block;font-weight:400;font-size:13px}.pts button{background:#fff;border:1.5px solid var(--g);border-radius:6px;padding:7px 2px;font-weight:700;color:var(--g)}.pts button.on{background:var(--g);color:#fff}
+#ball{cursor:grab;touch-action:none;outline:none}#ball:focus-visible circle{stroke:#16241e;stroke-width:3}
+.gp{color:#22688a}.ke{color:#b4500f}
+.rt{display:inline-flex;align-items:stretch}.rt svg{width:11px;height:auto;flex:none;overflow:visible}.rt>span{border-top:1.7px solid currentColor;padding:2px 3px 0 2px;margin-inline-start:-.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bas" style="opacity:1"><img src="/basmala.svg?v=2" alt="بسم الله الرحمن الرحيم" width="510" height="204" style="display:block;width:176px;height:auto;margin:0 auto 6px"></div>
+  <h1>مسائل تفاعلية <span class="en">Interactive Problems</span></h1>
+  <p>إذا ما تقدر ترفع راس أهلك… لا تنزّله.</p>
+</header>
+<div id="gate" class="gate">لحظة…</div>
+<main id="lab" hidden>
+  <h2 class="tt">سقوط جسم من السكون <span class="en">A Falling Body</span></h2>
+  <p class="q">جسم ساكن على ارتفاع <span class="m">30 m</span> فوق سطح الأرض، وطاقة وضعه الجاذبية <span class="m">1470 J</span>. إذا سقط الجسم إلى أسفل، وبإهمال مقاومة الهواء، فاحسب: <span class="m">(<i>g</i> = 9.8 m/s<sup>2</sup>)</span></p>
+  <ol class="pt"><li>طاقة الوضع الجاذبية والطاقة الحركية للجسم على ارتفاع <span class="m">20 m</span> فوق سطح الأرض.</li><li>سرعة الجسم لحظة اصطدامه بالأرض.</li></ol>
+  <div class="qe" lang="en" dir="ltr"><p>A body is at rest at a height of 30 m above the ground, where its <i>GPE</i> is 1470 J. The body falls downward. Ignore air resistance and take <span class="m"><i>g</i> = 9.8 m/s<sup>2</sup></span>. Calculate:</p>
+  <ol><li>its <i>GPE</i> and <i>KE</i> at a height of 20 m above the ground.</li><li>its speed at the instant it hits the ground.</li></ol></div>
+  <div class="grid">
+    <div class="lft">
+      <div class="paper"><svg id="v" viewBox="0 0 360 440" role="group" aria-label="جسم يسقط من ارتفاع 30 m مع أعمدة الطاقة"></svg></div>
+      <div class="law" id="law" dir="ltr"></div>
+      <div id="say2" class="hit" aria-live="polite" hidden></div>
+      <p class="hw">حرّك الكرة بإصبعك، أو اضغط «أسقط الكرة».<span class="e2 en" style="text-align:center">Move the ball with your finger, or press “Drop the ball”.</span></p>
+      <div class="now" id="now"></div>
+      <div class="pts" id="pts"></div>
+      <button type="button" class="btn" id="go">أسقط الكرة <span class="en" style="display:inline">Drop the ball</span></button>
+    </div>
+    <div><div class="box" id="box" aria-live="polite"></div>
+      <a class="bk" id="bk" href="/portal/">العودة إلى صفحتي</a></div>
+  </div>
+</main>
+<footer>منصة أينشتاين الخليج في الفيزياء · الأستاذ رامي عبد الفتاح</footer>
+<script src="msg.js?v=7"></script>
+<script src="portal.js?v=18"></script>
+<script src="labgate.js?v=5" data-track="b11" data-label="11 متقدم" data-src="fall.js?v=1"></script>
+</body>
+</html>
