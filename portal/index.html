@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "34";
+ var V = "35";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -88,6 +88,19 @@ input[type=tel]{direction:ltr;text-align:right}
 .open{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:8px}
 .empty{color:var(--dim);text-align:center;padding:18px 0;font-weight:600}
 .viewbar{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;font-size:15px;padding:10px}.viewbar a{color:#1b4535}
+.lmap{padding:18px 0 4px}#labA.on{display:none}
+.mc{display:block;border:0;cursor:pointer;width:max-content;margin:0 auto;background:var(--navy);color:var(--gold);font:700 20px "El Messiri","Plex Arabic";padding:11px 26px 13px;border-radius:50%/60%}
+.wr{display:block;width:100%;height:46px;overflow:visible}
+.wr path{fill:none;stroke:var(--gold);stroke-width:3;vector-effect:non-scaling-stroke}
+.mr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mn{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:12px 6px 13px;font-family:"Plex Arabic","Arimo";cursor:pointer;text-align:center}
+.mn b{display:block;font-size:16px;line-height:1.45}.mn small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:3px}
+.mn .pic{display:block;width:84px;height:60px;margin:0 auto 6px;fill:var(--navy)}
+.pic path{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pic .ln{stroke:#b98a2e;stroke-width:3}.pic .ds{stroke-width:1.3;stroke-dasharray:3 4;stroke:var(--dim)}.pic .mt{fill:#fff;stroke:var(--navy);stroke-width:2.4}
+.mn.on{background:#eef4f0;box-shadow:inset 0 0 0 2px var(--gold)}
+.lf{display:block;border:2px solid var(--gold);border-radius:8px;padding:13px 12px;text-align:center;font-weight:800;font-size:16px;color:var(--navy);text-decoration:none;background:#fffaf0;margin-bottom:8px}
+.lf small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.lf.no{border:2px dashed var(--line);background:none;color:var(--dim)}
+@media (prefers-reduced-motion:no-preference){.wr path{stroke-dasharray:1;animation:mdr .55s ease-out both}@keyframes mdr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
 .term{border:1.5px solid var(--line);border-radius:8px;margin-top:14px;overflow:hidden}
 .th{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border:0;font:800 18px "Plex Arabic","Arimo";padding:13px 16px;cursor:pointer}
 .th span{color:var(--gold);transition:transform .2s}.th.on span{transform:rotate(180deg)}
@@ -211,7 +224,16 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div id="list" class="list"></div>
     </div>
     <a class="tile bank" id="bankA" href="bank.html" style="text-decoration:none">بنك الأسئلة<small>أسئلتك التي أخطأت فيها، وأسئلة الصف</small></a>
-    <a class="tile bank hide" id="labA" href="lab.html" style="text-decoration:none">مختبر تفاعلي<small>بعض أسئلة المنهج</small></a></div></div>
+    <button class="tile bank hide" id="labA" type="button" aria-expanded="false" onclick="mapT()">التعلّم التفاعلي<small>مسائل وتجارب تعملها بنفسك</small></button>
+    <div id="lmap" class="lmap hide">
+      <button type="button" class="mc" onclick="mapT()" aria-label="إغلاق التعلّم التفاعلي">التعلّم التفاعلي</button>
+      <svg class="wr" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 0C150 34 225 12 225 48"/><path pathLength="1" d="M150 0C150 34 75 12 75 48"/></svg>
+      <div class="mr">
+        <button type="button" class="mn" data-m="p" onclick="mapN(this)"><svg class="pic" viewBox="0 0 84 60" aria-hidden="true"><path d="M14 6v44h62" class="ax"/><path d="M14 50 68 12" class="ln"/><path d="M32 37H14M32 37v13M56 20H14M56 20v30" class="ds"/><circle cx="32" cy="37" r="3.6"/><circle cx="56" cy="20" r="3.6"/></svg><b>مسائل تفاعلية</b><small>حل المسألة خطوة بخطوة</small></button>
+        <button type="button" class="mn" data-m="l" onclick="mapN(this)"><svg class="pic" viewBox="0 0 84 60" aria-hidden="true"><path d="M20 12v36M64 12v12M64 36v12M20 12h16M48 12h16M20 48h44" class="ax"/><path d="M36 12l2-5 4 10 4-10 2 5" class="ln"/><path d="M56 24h16M60 36h8" class="ax"/><circle cx="20" cy="30" r="8" class="mt"/><path d="M17 34l6-8" class="ln"/></svg><b>مختبر أينشتاين الخليج</b><small>تجارب تفاعلية</small></button>
+      </div>
+      <div id="mlf"></div>
+    </div></div></div>
     <div class="term"><button class="th" onclick="tg(this)">الفصل الدراسي الثالث<span>▾</span></button><div class="tb hide"><div class="soon">قريبًا إن شاء الله</div><button class="tile bank" onclick="bankT(this)">بنك الأسئلة<small>قريبًا إن شاء الله</small></button></div></div>
     <div id="supList"></div>
     <button class="sup" type="button" onclick="openSup()">واجهتك مشكلة؟ تواصل مع سكرتارية المنصة</button>
@@ -568,10 +590,42 @@ function lbl(t) {
 function renderT1(track) {
  if (track === "i11") track = "b11";
  renderWk(track);
- var lab = { b12: "lab.html", i12: "half.html" }[track];
+ MAPK = track;
  $("labA").classList.toggle("hide", !track);
- if (lab) $("labA").href = lab; else $("labA").removeAttribute("href");
- $("labA").querySelector("small").textContent = lab ? "بعض أسئلة المنهج" : "قريبًا إن شاء الله";
+}
+
+/* خريطة التعلّم التفاعلي: p المسائل، l تجارب المختبر */
+var MAPK = "", LMAP = {
+ b12: { p: [["التمثيل البياني: المقاومة وقانون أوم", "4 مسائل", "lab.html"]] },
+ i12: { l: [["عمر النصف", "Half-life", "half.html"]] }
+};
+
+function mapT() {
+ var o = $("lmap").classList.toggle("hide");
+ $("labA").classList.toggle("on", !o);
+ $("labA").setAttribute("aria-expanded", String(!o));
+ $("mlf").innerHTML = "";
+ [].forEach.call(document.querySelectorAll(".mn"), function(b) {
+  b.classList.remove("on");
+ });
+ if (!o) $("lmap").scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+ });
+}
+
+function mapN(b) {
+ var k = b.getAttribute("data-m"), a = (LMAP[MAPK] || {})[k] || [];
+ [].forEach.call(document.querySelectorAll(".mn"), function(x) {
+  x.classList.toggle("on", x === b);
+ });
+ $("mlf").innerHTML = '<svg class="wr" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M' + (k === "p" ? 225 : 75) + ' 0C' + (k === "p" ? 225 : 75) + ' 30 150 16 150 48"/></svg>' + (a.length ? a.map(function(x) {
+  return '<a class="lf" href="' + x[2] + '">' + esc(x[0]) + "<small>" + esc(x[1]) + "</small></a>";
+ }).join("") : '<div class="lf no">قريبًا إن شاء الله</div>');
+ $("mlf").scrollIntoView({
+  behavior: "smooth",
+  block: "nearest"
+ });
 }
 
 function renderMemo(m) {

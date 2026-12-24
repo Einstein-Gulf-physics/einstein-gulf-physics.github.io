@@ -44,6 +44,6 @@
    return;
   }
   var s = r.student || {};
-  if (s.track === me.track || s.trackLabel === me.label || s.track === me.label) open(); else no("هذا المختبر لطلاب الصف " + me.label + ".");
+  if (s.track === me.track || s.trackLabel === me.label || s.track === me.label) open(); else no("هذه الصفحة لطلاب الصف " + me.label + ".");
  });
 })();
