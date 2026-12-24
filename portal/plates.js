@@ -38,9 +38,12 @@
       }
     }
     t(AX + W / 2, AY - 6, "A", { "font-style": "italic", "font-size": 18 }); t(bx + W / 2, by - 6 < 14 ? 14 : by - 6, "B", { "font-style": "italic", "font-size": 18 });
-    var ya = 24; el("path", { d: "M" + (AX + W + 2) + " " + ya + "H" + (bx - 2), stroke: "#16241e", "stroke-width": 1.4 });
-    [[AX + W + 2, 1], [bx - 2, -1]].forEach(function (a) { el("path", { d: "M" + a[0] + " " + ya + "l" + 7 * a[1] + " -4v8z", fill: "#16241e" }); });
-    t((AX + W + bx) / 2, ya - 6, "d", { "font-style": "italic" });
+    /* المسافة d بين اللوحين نفسيهما، عند منتصف الجزء المتقابل */
+    var xa = AX + W, xb = bx, ya = AY + H * (1 + o) / 2 + SK / 2;
+    el("path", { d: "M" + (xa + 3) + " " + ya + "H" + (xb - 3), stroke: "#b83a2b", "stroke-width": 2.4 });
+    [[xa + 1, 1], [xb - 1, -1]].forEach(function (a) { el("path", { d: "M" + a[0] + " " + ya + "l" + 10 * a[1] + " -5.5v11z", fill: "#b83a2b" }); });
+    t((xa + xb) / 2, ya - 9, "d", { "font-style": "italic", "font-size": 22, fill: "#b83a2b", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+    el("rect", { x: 172, y: 254, width: 20, height: 16, fill: "#f3d27e", stroke: "#8a6414" }); t(164, 268, "المساحة المشتركة", { "text-anchor": "start", direction: "rtl", "font-size": 15 });
     meter();
   }
   function meter() {

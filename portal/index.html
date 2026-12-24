@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "51";
+ var V = "52";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -1106,6 +1106,13 @@ function demoApi(b) {
   }, 400);
  });
 }
+</script>
+<script>
+/* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates)\.html(#.*)?$/);
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "52" + (m[2] || ""));
+}, true);
 </script>
 </body>
 </html>
