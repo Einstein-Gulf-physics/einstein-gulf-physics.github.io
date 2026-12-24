@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "75";
+ var V = "76";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -910,7 +910,7 @@ function devId() {
 
 /* ملاحظات الوزارة على الحل الكتابي، وتظهر دائمًا مع الأسئلة الكتابية */
 function penNotes() {
- var en = MAPK === "i12", L = [ [ "يجب كتابة خطوات الحل التفصيلية كافة (أظهر حساباتك).", "Show all detailed solution steps and calculations." ], [ "اكتب القانون أولًا. الخطأ في المعادلة الفيزيائية المستخدمة لا يُعطى عليه أي درجة.", "Write the equation first. A wrong physics equation earns no marks." ], [ "تُخصم درجة عن كل تعويض غير صحيح.", "One mark is deducted for each incorrect substitution." ], [ "اكتب وحدة القياس في التعويض وفي الناتج النهائي.", "Write the units in the substitution and in the final answer." ], [ "الحل على ورقة، بخط يدك، وبخط واضح. الحل على التابلت مرفوض.", "Solve on paper in clear handwriting. Solutions written on a tablet are rejected." ] ];
+ var en = MAPK === "i12", L = [ [ "يجب كتابة خطوات الحل التفصيلية كافة (أظهر حساباتك).", "Show all detailed solution steps and calculations." ], [ "اكتب القانون أولًا. الخطأ في المعادلة الفيزيائية المستخدمة لا يُعطى عليه أي درجة.", "Write the equation first. A wrong physics equation earns no marks." ], [ "تُخصم درجة عن كل تعويض غير صحيح.", "One mark is deducted for each incorrect substitution." ], [ "اكتب وحدة القياس مع الناتج النهائي.", "Write the unit with the final answer." ], [ "الحل على ورقة، بخط يدك، وبخط واضح. الحل على التابلت مرفوض.", "Solve on paper in clear handwriting. Solutions written on a tablet are rejected." ] ];
  return '<div class="pen"><b>ملاحظات على حل الأسئلة الكتابية</b><ul>' + L.map(function(x) {
   return "<li>" + x[0] + (en ? '<span dir="ltr" lang="en">' + x[1] + "</span>" : "") + "</li>";
  }).join("") + "</ul></div>";
@@ -1088,7 +1088,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "75" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "76" + (m[2] || ""));
 }, true);
 </script>
 </body>
