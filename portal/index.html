@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "70";
+ var V = "71";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -113,6 +113,8 @@ input[type=tel]{direction:ltr;text-align:right}
 .lf small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.lf.no{border:2px dashed var(--line);color:var(--dim)}
 .term{border:1.5px solid var(--line);border-radius:8px;margin-top:14px;overflow:hidden}
 .th{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border:0;font:800 18px "Plex Arabic","Arimo";padding:13px 16px;cursor:pointer}
+.askI{width:44px;height:44px;flex:none}.askI path{fill:var(--gold)}.askI text{fill:var(--navy);font:800 24px "Plex Arabic",Tahoma,sans-serif}
+.askT{flex:1;text-align:right;padding:0 12px}.askT b{display:block;font:inherit}.askT small{display:block;margin-top:3px;font:400 13px/1.6 "Plex Arabic","Arimo";color:#E9E3CF}
 .th span{color:var(--gold);transition:transform .2s}.th.on span{transform:rotate(180deg)}
 .tb{padding:12px 14px}
 .memo{margin:12px 0 4px}.memo h3{font-size:17px;color:var(--navy);margin:0 0 8px}.memo a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--gold);background:#fffaf0;border-radius:8px;padding:12px 14px;margin-bottom:8px;color:var(--navy);font-weight:800;font-size:16px;text-decoration:none}.memo a small{color:var(--dim);font-weight:600;font-size:12px}
@@ -211,8 +213,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <div id="parBox" class="warn hide"></div>
     <div id="warnBox" class="warn hide"><h3>إنذارات</h3><ul id="warnList"></ul></div>
     <div id="nowBox" class="now hide"></div>
-    <div class="term"><button class="th" id="askTh" onclick="tg(this);askGo()"><b id="askHd" style="font:inherit">اسأل الأستاذ رامي عبد الفتاح</b><span>▾</span></button><div class="tb hide ask">
-      <p style="margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--dim)">أرسل صورة السؤال، أو ملف PDF، أو رسالة صوتية، أو اكتب رسالتك. وسيرد عليك الأستاذ هنا.</p>
+    <div class="term"><button class="th" id="askTh" onclick="tg(this);askGo()"><svg class="askI" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 7h32a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H23l-10 8v-8H8a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z"/><text x="24" y="30" text-anchor="middle">؟</text></svg><div class="askT"><b id="askHd">أستاذي، عندي سؤال</b><small>اكتب سؤالك، أو أرسله صورة أو صوتًا أو ملف PDF، ويصلك الرد هنا</small></div><span>▾</span></button><div class="tb hide ask">
+      <p style="margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--dim)">+ للصورة والملف، والميكروفون للصوت</p>
       <div id="askBox"></div>
     </div></div>
     <div class="term"><button class="th on" onclick="tg(this)">الفصل الدراسي الثاني<span>▾</span></button><div class="tb" id="t2">
@@ -860,7 +862,7 @@ function askOn() {
 }
 
 function askHead(n) {
- $("askHd").innerHTML = "اسأل الأستاذ رامي عبد الفتاح" + (n ? ' <em style="font-style:normal;background:var(--gold);color:var(--navy);border-radius:8px;padding:1px 8px;font-size:13px">رد جديد</em>' : "");
+ $("askHd").innerHTML = "أستاذي، عندي سؤال" + (n ? ' <em style="font-style:normal;background:var(--gold);color:var(--navy);border-radius:8px;padding:1px 8px;font-size:13px">رد جديد</em>' : "");
 }
 
 function askGo() {
@@ -1094,7 +1096,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "70" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "71" + (m[2] || ""));
 }, true);
 </script>
 </body>

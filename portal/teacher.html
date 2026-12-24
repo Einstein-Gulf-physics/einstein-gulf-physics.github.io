@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=1">
 <script>
 (function() {
- var V = "70";
+ var V = "71";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -1771,7 +1771,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "70" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "71" + (m[2] || ""));
 }, true);
 </script>
 </body>
