@@ -37,9 +37,6 @@
   }
 
   function render(r) {
-    var trend = r.trend === 'تحسّن' ? '<b style="color:#0f6e56">تحسّن</b>' : r.trend === 'تراجع' ? '<b style="color:#a32d2d">تراجع</b>' : r.trend === 'ثابت' ? '<b>ثابت</b>' : '';
-    var diff = r.all != null && r.classAvg != null ? r.all - r.classAvg : null;
-    var pos = diff == null ? '' : diff > 0 ? 'أعلى من متوسط الصف بـ ' + diff : diff < 0 ? 'أقل من متوسط الصف بـ ' + (-diff) : 'مثل متوسط الصف';
     var weak = r.weak ? 'نقطة ضعف الطالب: درس ' + esc(r.weak) + '. برجاء مراجعته مرة أخرى.' :
       (r.hw && r.hw.count ? 'لا توجد نقطة ضعف واضحة في واجبات هذا الشهر.' : '');
     var rows = (r.rows || []).map(function (x) {
@@ -52,7 +49,7 @@
       '<div class="rc"><small>نسبة الواجبات</small><b>' + pctText(r.hw) + '</b><small>' + (r.hw && r.hw.count ? 'سلّم ' + r.hw.onTime + ' من ' + r.hw.count + ' في الميعاد' : 'لا توجد واجبات') + '</small></div>' +
       '<div class="rc"><small>نسبة الامتحانات</small><b>' + pctText(r.ex) + '</b>' + (r.ex && r.ex.pct != null ? '' : '<small>لا توجد امتحانات</small>') + '</div>' +
       '</div>' +
-      (r.all != null ? '<p class="rl">مستواه العام ' + r.all + '٪ · ' + pos + (trend ? ' · مقارنة بالشهر السابق: ' + trend : '') + '</p>' : '') +
+      (r.all != null ? '<p class="rl">المستوى العام: ' + r.all + '٪</p>' : '') +
       '<p class="rl"><b>الالتزام بحضور الحصص:</b> ' + attText(r.att) + '</p>' +
       (rows ? '<table class="rt"><tr class="h"><td>الواجب / الامتحان</td><td class="c">الدرجة</td><td class="l">الحالة</td></tr>' + rows + '</table>' : '') +
       (weak ? '<div class="rw"><small>ملاحظة الأستاذ رامي عبد الفتاح</small>' + weak + '</div>' : '') +
