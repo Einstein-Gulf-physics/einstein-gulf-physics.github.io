@@ -60,8 +60,10 @@
   el("rect", { x: 296, y: TOP, width: 60, height: HT, fill: "#fbf1ec", stroke: "#a8401f", "stroke-width": 1.6, "stroke-dasharray": "5 4" }, heat);
   ["طاقة", "حرارية", "وصوت"].forEach(function (s, n) { tx(326, 190 + n * 21, s, { "font-size": 15, "font-family": "Plex Arabic,Arimo", direction: "rtl", fill: "#a8401f" }, heat); });
   ["Thermal", "energy", "and sound"].forEach(function (s, n) { tx(326, 256 + n * 15, s, { "font-size": 11.5, "font-weight": 400, fill: "#a8401f" }, heat); });
+  ["ليست طاقة", "ميكانيكية"].forEach(function (s, n) { tx(326, 97 + n * 16, s, { "font-size": 11.5, "font-family": "Plex Arabic,Arimo", direction: "rtl" }, heat); });
+  ["Not", "mechanical", "energy"].forEach(function (s, n) { tx(326, 130 + n * 12, s, { "font-size": 10.5, "font-weight": 400 }, heat); });
   tx(326, 312, "1470 J", { "font-size": 15, fill: "#a8401f" }, heat);
-  tx(226, BOT + 42, "A", { "font-size": 15 }); var at = tx(324, BOT + 42, "", { "font-size": 12.5 });
+  tx(226, BOT + 42, "A", { "font-size": 15 }); var at = tx(324, BOT + 42, "", { "font-size": 12.5, "font-family": "Arimo,Plex Arabic" }), at2 = tx(324, BOT + 51, "", { "font-size": 9.5, "font-weight": 400 });
   function lab(k, g, a) { /* الكتابة داخل كل جزء تظهر عندما يتسع لها */
     B[k].setAttribute("height", HT - a);
     B[k + "gv"].textContent = g + " J"; B[k + "kv"].textContent = E - g + " J";
@@ -69,6 +71,13 @@
     set(B[k + "k"], { transform: "translate(0," + (TOP + (HT - a) / 2 - 3) + ")", opacity: HT - a > 38 ? 1 : 0 });
   }
 
+  /* نوع التصادم يحدد الطاقة الميكانيكية بعد الاصطدام مباشرة */
+  var COL = '<p class="ch">الطاقة الميكانيكية للجسم ' + m("<i>GPE</i> + <i>KE</i>") + ' بعد الاصطدام مباشرة تعتمد على نوع التصادم:<span class="e2 en">The body’s ME (GPE + KE) just after the impact depends on the type of collision:</span></p><table class="ct"><tr><th>نوع التصادم<span class="en">Collision</span></th><th>الجسم<span class="en">The body</span></th><th>' + m("<i>ME</i><sub>f</sub>") + "</th></tr>" + [
+    ["مرن", "Elastic", "يرتد بسرعة الاصطدام نفسها", "bounces at the same speed it hit with", "= 1470 J"],
+    ["غير مرن", "Inelastic", "يرتد بسرعة أقل", "bounces more slowly", "&lt; 1470 J<br>&gt; 0"],
+    ["عديم المرونة", "Perfectly inelastic", "لا يرتد ويتوقف", "stops, no bounce", "= 0"],
+    ["فوق مرن (انفجاري)", "Superelastic (explosive)", "يرتد بسرعة أكبر، لأن طاقة مختزنة تحررت، كطاقة نابض مضغوط", "bounces faster, because stored energy is released, such as in a compressed spring", "&gt; 1470 J"]
+  ].map(function (c, i) { return "<tr" + (i === 2 ? ' class="now2"' : "") + "><td><b>" + c[0] + '</b><span class="en">' + c[1] + "</span></td><td>" + c[2] + '<span class="en">' + c[3] + "</span></td><td>" + m(c[4]) + "</td></tr>"; }).join("") + "</table>";
   function row(a) { return '<b class="gp">' + a[0] + "</b><s>+</s><b class=\"ke\">" + a[1] + '</b><u>=</u><b class="gp">' + a[2] + "</b><s>+</s><b class=\"ke\">" + a[3] + "</b>"; }
   function draw() {
     var g = Math.round(M * G * h), k = rest ? 0 : E - g, v = rest ? 0 : spd(h), y = Y(h) - R, a = HT * h / H, L = v / 24.25 * 46, up = h > 29.99;
@@ -81,12 +90,14 @@
     as.setAttribute("d", "M" + ax + " " + y1 + "V" + Math.max(y1, y2 - 9)); ah.setAttribute("d", "M" + ax + " " + y2 + "l-6 -11h12z"); set(av, { x: ax, y: y1 - 6 });
     lab("i", E, HT); lab("f", g, a);
     heat.setAttribute("opacity", rest ? 1 : 0); B.ft.textContent = rest ? "0 J" : "1470 J"; EQ.forEach(function (e) { e.textContent = rest ? "≠" : "="; });
-    at.textContent = up ? "A" : raf || h % 20 ? "h = " + (raf ? h.toFixed(1) : h) + " m" : h ? "B" : "C";
+    at2.textContent = rest ? "After stopping" : ""; set(at, { y: BOT + (rest ? 38 : 42) });
+    at.textContent = rest ? "بعد التوقف" : up ? "A" : raf || h % 20 ? "h = " + (raf ? h.toFixed(1) : h) + " m" : h ? "B" : "C";
     $("law").innerHTML = row(["<i>GPE</i><sub>i</sub>", "<i>KE</i><sub>i</sub>", "<i>GPE</i><sub>f</sub>", "<i>KE</i><sub>f</sub>"]) + row([E, 0, g, k]);
     if (rest) $("law").innerHTML = $("law").innerHTML.replace(/<u>=/g, "<u>≠");
-    var hit = !raf && h === 0, a2 = rest ? "إذا اصطدم الجسم بالأرض <b>ولم يرتد</b> وتوقف: " + m("<i>v</i> = 0") + "، فتكون " + m("<i>KE</i> = 0") + ". وعند سطح الأرض " + m("<i>h</i> = 0") + "، فتكون " + m("<i>GPE</i> = 0") + ". إذن " + m("<i>ME</i> = 0") + ".<br>الطاقة الميكانيكية ليست محفوظة في هذا التصادم، أما الطاقة الكلية فمحفوظة. الطاقة لم تختفِ، بل تحولت إلى طاقة حرارية وصوت.<br><b>أما إذا ارتد الجسم</b>، فيحتفظ بجزء من الطاقة الحركية، وتكون الطاقة الميكانيكية أكبر من صفر وأقل من " + m("1470 J") + "." : "لحظة ملامسة الأرض، وقبل أن يتوقف الجسم: السرعة والطاقة الحركية عند <b>القيمة العظمى</b>.",
-      e2 = rest ? "If the body hits the ground and stops without bouncing, v = 0, so KE = 0. At the ground h = 0, so GPE = 0. Therefore ME = 0. Mechanical energy is not conserved in this collision, but total energy is conserved. The energy did not disappear; it was transformed into thermal energy and sound. If the body bounces, it keeps some of its KE, so ME is greater than zero but less than 1470 J." : "At the instant of touching the ground, before the body stops, the speed and KE are maximum.";
-    $("say2").hidden = !hit; $("say2").className = "hit" + (rest ? " r" : ""); $("say2").innerHTML = hit ? a2 + '<span class="e2 en">' + e2 + "</span>" : "";
+    var hit = !raf && h === 0, a2 = rest ? "إذا اصطدم الجسم بالأرض <b>ولم يرتد</b> وتوقف: " + m("<i>v</i> = 0") + "، فتكون " + m("<i>KE</i> = 0") + ". وعند سطح الأرض " + m("<i>h</i> = 0") + "، فتكون " + m("<i>GPE</i> = 0") + ". إذن " + m("<i>ME</i> = 0") + ".<br>الطاقة الميكانيكية ليست محفوظة في هذا التصادم، أما الطاقة الكلية فمحفوظة. الطاقة لم تختفِ، بل تحولت إلى طاقة حرارية وصوت." : "لحظة ملامسة الأرض، وقبل أن يتوقف الجسم: السرعة والطاقة الحركية عند <b>القيمة العظمى</b> أثناء السقوط.",
+      e2 = rest ? "If the body hits the ground and stops without bouncing, v = 0, so KE = 0. At the ground h = 0, so GPE = 0. Therefore ME = 0. Mechanical energy is not conserved in this collision, but total energy is conserved. The energy did not disappear; it was transformed into thermal energy and sound." : "At the instant of touching the ground, before the body stops, the speed and KE are at their maximum for the fall.";
+    $("vn").hidden = rest;
+    $("say2").hidden = !hit; $("say2").className = "hit" + (rest ? " r" : ""); $("say2").innerHTML = hit ? a2 + '<span class="e2 en">' + e2 + "</span>" + (rest ? COL : "") : "";
     ghosts.forEach(function (z) { z.e.setAttribute("opacity", trail && z.h > h + 1 ? 0.2 : 0); });
     $("now").innerHTML = "<div>الارتفاع " + m("Height") + "<br>" + m("<i>h</i> = " + (raf ? h.toFixed(1) : Math.round(h)) + " m") + "</div><div>السرعة " + m("Speed") + "<br>" + m("<i>v</i> = " + (v ? v.toFixed(2) : "0") + " m/s") + "</div>";
     [].forEach.call($("pts").children, function (b) { b.classList.toggle("on", !raf && +b.dataset.h === h && !!b.dataset.r === rest); });
@@ -133,7 +144,7 @@
     [30, "كتلة الجسم من النقطة A", "Mass of the body, from point A", eq(gA, "<i>m g h</i><sub>A</sub>") + eq("1470", "<i>m</i> × 9.8 × 30") + eq("<i>m</i>", fr("1470", "9.8 × 30"), '<span class="res">5 kg</span>')],
     [20, "طاقة الوضع الجاذبية عند B", "GPE at point B", eq(gB, "<i>m g h</i><sub>B</sub>") + eq(gB, "5 × 9.8 × 20", '<span class="res gp">980 J</span>')],
     [20, "الطاقة الحركية عند B", "KE at point B", s2("الجسم ساكن عند A، فطاقته الحركية " + m(kA + " = 0") + ". والطاقة الميكانيكية محفوظة بين A وB، لأننا أهملنا مقاومة الهواء:", "The body is at rest at A, so KE<sub>A</sub> = 0. Mechanical energy is conserved between A and B, because air resistance is ignored:") + eq("<i>ME</i><sub>i</sub>", "<i>ME</i><sub>f</sub>") + eq("<i>ME</i><sub>A</sub>", "<i>ME</i><sub>B</sub>") + eq(gA + " + " + kA, gB + " + " + kB) + eq("1470 + 0", "980 + " + kB) + eq(kB, "1470 − 980", '<span class="res ke">490 J</span>')],
-    [0, "السرعة لحظة الاصطدام بالأرض (C)", "Speed at the instant of hitting the ground (C)", s2("عند سطح الأرض " + m("<i>h</i> = 0") + "، فتكون " + m(gC + " = 0") + ":", "At the ground h = 0, so GPE<sub>C</sub> = 0:") + eq("<i>ME</i><sub>i</sub>", "<i>ME</i><sub>f</sub>") + eq("<i>ME</i><sub>A</sub>", "<i>ME</i><sub>C</sub>") + eq(gA + " + " + kA, gC + " + " + kC) + eq("1470 + 0", "0 + " + fr("1", "2") + " <i>m</i> " + v2) + eq("1470", fr("1", "2") + " × 5 × " + v2) + eq(v2, fr("2 × 1470", "5"), "588 m<sup>2</sup>/s<sup>2</sup>") + eq("<i>v</i><sub>C</sub>", rt("588"), '<span class="res">24.25 m/s</span>') + '<div class="hit">' + "هذه أكبر سرعة للجسم، وتكون لحظة ملامسة الأرض وقبل أن يتوقف. إذا توقف ولم يرتد تصبح " + m("<i>v</i> = 0") + '.<span class="e2 en">This is the maximum speed, at the instant of touching the ground before the body stops. If it stops without bouncing, v = 0.</span></div>']
+    [0, "السرعة لحظة الاصطدام بالأرض (C)", "Speed at the instant of hitting the ground (C)", s2("عند سطح الأرض " + m("<i>h</i> = 0") + "، فتكون " + m(gC + " = 0") + ":", "At the ground h = 0, so GPE<sub>C</sub> = 0:") + eq("<i>ME</i><sub>i</sub>", "<i>ME</i><sub>f</sub>") + eq("<i>ME</i><sub>A</sub>", "<i>ME</i><sub>C</sub>") + eq(gA + " + " + kA, gC + " + " + kC) + eq("1470 + 0", "0 + " + fr("1", "2") + " <i>m</i> " + v2) + eq("1470", fr("1", "2") + " × 5 × " + v2) + eq(v2, fr("2 × 1470", "5"), "588 m<sup>2</sup>/s<sup>2</sup>") + eq("<i>v</i><sub>C</sub>", rt("588"), '<span class="res">24.25 m/s</span>') + '<div class="hit">' + "هذه أكبر سرعة للجسم أثناء السقوط، وتكون لحظة ملامسة الأرض وقبل أن يتوقف. إذا توقف ولم يرتد تصبح " + m("<i>v</i> = 0") + '.<span class="e2 en">This is the maximum speed during the fall, at the instant of touching the ground before the body stops. If it stops without bouncing, v = 0.</span></div>']
   ];
   function box() {
     var o = '<p style="font-size:18px"><b class="n" style="color:var(--g)">الحل خطوة بخطوة <span class="en">Solution</span></b></p>';
