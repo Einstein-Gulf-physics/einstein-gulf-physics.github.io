@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "84", BUSY = 0;
+ var V = "85", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -452,7 +452,12 @@ function go() {
   NEWQ = null;
   $("newMsg").classList.add("hide");
   sndLabel();
-  PKEY = pendKeys(ALL);
+  /* حد مستني الموافقة وقت الدخول: رنة مرة واحدة لكل اسم */
+  var pk = pendKeys(ALL), nk = Object.keys(pk).filter(function(k) {
+   return !PKEY[k];
+  });
+  PKEY = pk;
+  if (nk.length) ding(nk[0].charAt(0));
   if (!POLL) {
    POLL = setInterval(poll, 60000);
    setInterval(pollPend, 120000);
@@ -1559,8 +1564,15 @@ document.addEventListener("pointerdown", toneStop);
 
 toneLoad();
 
+/* المتصفح بيمنع الصوت قبل أول لمسة، فالرنة بتستنى اللمسة */
+var RQ = "";
+
 function ding(k) {
- if (!AC || AC.state !== "running") return;
+ if (!AC || AC.state !== "running") {
+  RQ = k || "msg";
+  return;
+ }
+ RQ = "";
  var b = TONES[k || "msg"];
  if (!b) return beep();
  AC.decodeAudioData(b.slice(0)).then(function(d) {
@@ -1589,11 +1601,17 @@ function beep() {
 function sndWake() {
  try {
   AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-  if (AC.state !== "running") AC.resume();
+  if (AC.state !== "running") AC.resume().then(ringQ).catch(function() {}); else ringQ();
  } catch (e) {}
 }
 
+function ringQ() {
+ if (RQ) ding(RQ);
+}
+
 document.addEventListener("pointerdown", sndWake);
+
+document.addEventListener("click", sndWake);
 
 function sndLabel() {
  var ok = !("Notification" in window) || Notification.permission === "granted";
@@ -2082,7 +2100,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "84" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "85" + (m[2] || ""));
 }, true);
 </script>
 </body>
