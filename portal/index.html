@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="torn.css?v=1">
 <script>
 (function() {
- var V = "74";
+ var V = "75";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -113,6 +113,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .lf small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}.lf.no{border:2px dashed var(--line);color:var(--dim)}
 .term{border:1.5px solid var(--line);border-radius:8px;margin-top:14px;overflow:hidden}
 .th{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border:0;font:800 18px "Plex Arabic","Arimo";padding:13px 16px;cursor:pointer}
+.pen{margin:12px 0 4px;padding:10px 14px;background:#fff8e8;border:1.5px solid var(--gold);border-radius:8px;text-align:right}.pen b{color:var(--navy);font-size:16px}.pen ul{margin:6px 0 0;padding-inline-start:18px}.pen li{font-size:14px;font-weight:600;line-height:1.8;margin-bottom:4px}.pen li span{display:block;text-align:left;font-size:13px;font-weight:400;color:var(--dim);line-height:1.6}
 .askI{width:44px;height:44px;flex:none}.askI path{fill:var(--gold)}.askI text{fill:var(--navy);font:800 24px "Plex Arabic",Tahoma,sans-serif}
 .askT{flex:1;text-align:right;padding:0 12px}.askT b{display:block;font:inherit}.askT small{display:block;margin-top:3px;font:400 13px/1.6 "Plex Arabic","Arimo";color:#E9E3CF}
 .th span{color:var(--gold);transition:transform .2s}.th.on span{transform:rotate(180deg)}
@@ -907,8 +908,16 @@ function devId() {
  return d;
 }
 
+/* ملاحظات الوزارة على الحل الكتابي، وتظهر دائمًا مع الأسئلة الكتابية */
+function penNotes() {
+ var en = MAPK === "i12", L = [ [ "يجب كتابة خطوات الحل التفصيلية كافة (أظهر حساباتك).", "Show all detailed solution steps and calculations." ], [ "اكتب القانون أولًا. الخطأ في المعادلة الفيزيائية المستخدمة لا يُعطى عليه أي درجة.", "Write the equation first. A wrong physics equation earns no marks." ], [ "تُخصم درجة عن كل تعويض غير صحيح.", "One mark is deducted for each incorrect substitution." ], [ "اكتب وحدة القياس في التعويض وفي الناتج النهائي.", "Write the units in the substitution and in the final answer." ], [ "الحل على ورقة، بخط يدك، وبخط واضح. الحل على التابلت مرفوض.", "Solve on paper in clear handwriting. Solutions written on a tablet are rejected." ] ];
+ return '<div class="pen"><b>ملاحظات على حل الأسئلة الكتابية</b><ul>' + L.map(function(x) {
+  return "<li>" + x[0] + (en ? '<span dir="ltr" lang="en">' + x[1] + "</span>" : "") + "</li>";
+ }).join("") + "</ul></div>";
+}
+
 function picHtml(i) {
- return '<div class="qs">' + i.questions.map(function(q) {
+ return penNotes() + '<div class="qs">' + i.questions.map(function(q) {
   var st = q.grade !== "" ? '<span class="badge b-ok">' + esc(q.grade) + " من 10</span>" : q.up ? '<span class="badge b-wait">تم الرفع · قيد التصحيح</span>' : '<span class="badge b-late">لم ترفع الحل بعد</span>';
   var up = q.grade === "" && !VIEWDATA ? '<label class="upl">' + (q.up ? "غيّر الصورة" : "ارفع صورة الحل") + '<input type="file" accept="image/*" onchange="upPic(this,\'' + esc(i.id) + "'," + q.q + ')"></label>' : "";
   return '<div class="qrow"><b>السؤال ' + q.q + "</b> " + st + up + EGAnn.btn(q, "اسمع تعليق الأستاذ على حلك", "voFile") + "</div>";
@@ -1079,7 +1088,7 @@ function demoApi(b) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "74" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "75" + (m[2] || ""));
 }, true);
 </script>
 </body>
