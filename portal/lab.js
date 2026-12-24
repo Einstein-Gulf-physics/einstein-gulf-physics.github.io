@@ -15,7 +15,7 @@
       snap: 5, rx: 0.5, ry: 0.5, yfirst: 1,
       series: [{ c: "var(--a)", k: 0.5, p: [[5, 2.5], [10, 5], [15, 7.5], [20, 10], [30, 15]] }],
       unit: "Ω/m", slope: ["0.5 Ω/m"],
-      mcq: [{ q: "ماذا يمثّل ميل الخط البياني؟", o: [m(fr(RO, A)), m(RO + L), m(fr(A, RO)), m(RO)],
+      mcq: [{ q: "ميل الخط البياني يمثّل:", a: m(fr(RO, A)),
         why: eq(R, "(" + fr(RO, A) + ")&nbsp;" + L) + "<p>ما ضُرب في " + m(L) + " هو الميل.</p>" }],
       sol: [
         ["المقاومة النوعية", eq(SL, fr(RO, A)) + eq(RO, SL + "&nbsp;× " + A) + eq(A, "0.1 m<sup>2</sup>") + eq(RO, "0.5 × 0.1", '<span class="res">0.05 Ω·m</span>')],
@@ -28,7 +28,7 @@
       snap: 1, rx: 0.1, ry: 0.5, yfirst: 1,
       series: [{ c: "var(--a)", k: 3, p: [[2, 6], [2.5, 7.5], [3.3, 10], [5, 15], [7.7, 23], [10, 30]] }],
       unit: "Ω·m²", slope: ["3 × 10<sup>−6</sup> Ω·m<sup>2</sup>"],
-      mcq: [{ q: "ماذا يمثّل ميل الخط البياني؟", o: [m(RO + L), m(fr(RO, A)), m(RO), m(fr(L, RO))],
+      mcq: [{ q: "ميل الخط البياني يمثّل:", a: m(RO + L),
         why: eq(R, "(" + RO + L + ")&nbsp;" + fr("1", A)) + "<p>ما ضُرب في " + m("1/" + A) + " هو الميل.</p>" }],
       sol: [
         ["مقاومة السلك", "<p>نحوّل المساحة إلى " + m("m<sup>2</sup>") + ":</p>" + eq("1 cm<sup>2</sup>", "10<sup>−4</sup> m<sup>2</sup>") + eq(A, "0.0025 × 10<sup>−4</sup>", "2.5 × 10<sup>−7</sup> m<sup>2</sup>") + eq(fr("1", A), fr("1", "2.5 × 10<sup>−7</sup>"), "4 × 10<sup>6</sup> m<sup>−2</sup>") + "<p>من الرسم عند " + m("4 × 10<sup>6</sup>") + ":</p>" + eq(R, '<span class="res">12 Ω</span>'), 4],
@@ -41,7 +41,7 @@
       snap: 0.05, rx: 0.01, ry: 0.2, yfirst: 1,
       series: [{ c: "var(--a)", k: 20, p: [[0.1, 2], [0.2, 4], [0.3, 6], [0.4, 8], [0.5, 10]] }],
       unit: "Ω", slope: ["20 Ω"],
-      mcq: [{ q: "ماذا يمثّل ميل الخط البياني؟", o: ["المقاومة " + m(R), "مقلوب المقاومة " + m(fr("1", R)), "المقاومة النوعية " + m(RO), "شدة التيار " + m(I)],
+      mcq: [{ q: "ميل الخط البياني يمثّل:", a: "المقاومة " + m(R),
         why: eq(V, R + "&nbsp;" + I) + "<p>ما ضُرب في " + m(I) + " هو الميل.</p>" }],
       sol: [
         ["المقاومة الكهربائية", eq(SL, R) + eq(R, '<span class="res">20 Ω</span>')],
@@ -55,11 +55,11 @@
       series: [{ nm: "A", lx: -8, ly: 32, c: "var(--a)", k: 2, p: [[0.25, 0.5], [0.5, 1], [0.75, 1.5], [1, 2]] },
         { nm: "B", lx: 8, ly: 22, c: "var(--b)", k: 3, p: [[0.2, 0.6], [0.3, 0.9], [0.4, 1.2], [0.6, 1.8]] }],
       unit: "Ω", slope: ["2 Ω", "3 Ω"],
-      mcq: [{ q: "ماذا يمثّل ميل كل خط؟", o: ["مقاومة السلك " + m(R), "مقلوب المقاومة " + m(fr("1", R)), "المقاومة النوعية " + m(RO), "شدة التيار " + m(I)],
+      mcq: [{ q: "ميل كل خط يمثّل:", a: "مقاومة السلك " + m(R),
           why: eq(V, R + "&nbsp;" + I) },
-        { q: "أي السلكين أكبر مقاومة؟ ولماذا؟", o: ["السلك " + m("B") + "، لأن ميل خطه أكبر", "السلك " + m("A") + "، لأن ميل خطه أكبر", "السلك " + m("A") + "، لأن شدة التيار فيه أكبر", "المقاومتان متساويتان"],
+        { q: "أي السلكين أكبر مقاومة؟ ولماذا؟", a: "السلك " + m("B") + "، لأن ميل خطه أكبر",
           why: eq("<i>R</i><sub>B</sub>", "3 Ω") + eq("<i>R</i><sub>A</sub>", "2 Ω") },
-        { q: "إذا كان السلكان من نفس المادة ولهما نفس الطول، فأيهما أكبر سمكًا؟ ولماذا؟", o: ["السلك " + m("A") + "، لأن مقاومته أقل", "السلك " + m("B") + "، لأن مقاومته أكبر", "السلك " + m("B") + "، لأن مقاومته أقل", "السمك متساوٍ لأن المادة واحدة"],
+        { q: "إذا كان السلكان من نفس المادة ولهما نفس الطول، فأيهما أكبر سمكًا؟ ولماذا؟", a: "السلك " + m("A") + "، لأن مقاومته أقل",
           why: eq(R, RO + fr(L, A)) + "<p>عند ثبوت " + m(RO) + " و" + m(L) + " تقل المقاومة كلما زادت مساحة المقطع.</p>" }],
       sol: [
         ["الخلاصة", eq("<i>R</i><sub>A</sub>", '<span class="res">2 Ω</span>') + eq("<i>R</i><sub>B</sub>", '<span class="res">3 Ω</span>') + "<p>السلك " + m("B") + " أكبر مقاومة لأن ميل خطه أكبر، والسلك " + m("A") + " أكبر سمكًا لأن مقاومته أقل.</p>"]
@@ -212,25 +212,12 @@
     el("text", { x: x, y: y, "font-size": /y|x/.test(t) ? 16 : 13, "font-weight": 700, "font-style": /y|x/.test(t) ? "italic" : "normal", fill: /y|x/.test(t) ? "#b83a2b" : "#6f4700", "text-anchor": an, direction: "ltr", stroke: "#fff", "stroke-width": 3.5, "paint-order": "stroke" }, S.leg, t);
   }
 
-  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function concl() {
     var q = Q[cur], b = $("box");
     if (S.mq < q.mcq.length) {
-      var c = q.mcq[S.mq], tries = 0;
-      b.innerHTML = "<p><b>" + c.q + "</b></p>" + shuffle(c.o.map(function (o, i) { return '<button type="button" class="op" data-k="' + i + '"><span>' + o + "</span></button>"; })).join("") + '<p class="say" id="say"></p><div id="why"></div>';
-      var ops = [].slice.call(b.querySelectorAll(".op"));
-      ops.forEach(function (o) {
-        o.onclick = function () {
-          var ok = o.dataset.k === "0"; tries++;
-          if (!ok) { o.classList.add("no"); o.disabled = true; }
-          if (ok || tries > 1) {
-            ops.forEach(function (z) { z.disabled = true; if (z.dataset.k === "0") z.classList.add("good"); });
-            say(ok ? "صح" : "الإجابة الصحيحة باللون الأخضر.", ok);
-            $("why").innerHTML = c.why + '<button class="btn" id="nx">التالي</button>';
-            $("nx").onclick = function () { S.mq++; show(); };
-          } else say("خطأ، حاول مرة ثانية");
-        };
-      });
+      var c = q.mcq[S.mq];
+      b.innerHTML = '<p><b class="n">' + c.q + "</b></p><p><b>" + c.a + "</b></p>" + c.why + '<button class="btn" id="nx">التالي</button>';
+      $("nx").onclick = function () { S.mq++; show(); };
       return;
     }
     var h = q.sol.slice(0, S.sl).map(function (s, i) { return '<div class="' + (i ? "st" : "") + '"><p><b class="n">' + s[0] + "</b></p>" + s[1] + "</div>"; }).join("");

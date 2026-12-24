@@ -61,30 +61,21 @@
   var P = Wire("b", 3, 100, false, function () { ask(0); });
 
   var A1 = v("A", 1), A2 = v("A", 2), L1 = v("L", 1), L2 = v("L", 2), R1 = v("R", 1), R2 = v("R", 2), Q = [
-    { q: "أصبح الطول " + m("3<i>L</i>") + "، فكم أصبحت مساحة المقطع؟", o: [m(fr("<i>A</i>", "3")), m("3<i>A</i>"), m("<i>A</i>"), m(fr("<i>A</i>", "9"))],
-      w: "<p>الحجم ثابت:</p>" + eq(A1 + "&nbsp;" + L1, A2 + "&nbsp;" + L2) + eq("<i>A</i>&nbsp;<i>L</i>", A2 + " (3<i>L</i>)") + eq(A2, "<b>" + fr("<i>A</i>", "3") + "</b>") },
-    { q: "كم تصبح المقاومة الكهربائية للسلك؟", o: ["9<i>R</i>", "3<i>R</i>", "6<i>R</i>", "12<i>R</i>"].map(m),
-      w: eq(fr(R1, R2), fr(v("L", 1, 2), v("L", 2, 2))) + eq(fr("<i>R</i>", R2), fr("<i>L</i><sup>2</sup>", "(3<i>L</i>)<sup>2</sup>"), fr("1", "9")) + eq(R2, res("9<i>R</i>")) }
+    "<p>الحجم ثابت:</p>" + eq(A1 + "&nbsp;" + L1, A2 + "&nbsp;" + L2) + eq("<i>A</i>&nbsp;<i>L</i>", A2 + " (3<i>L</i>)") + eq(A2, "<b>" + fr("<i>A</i>", "3") + "</b>"),
+    eq(fr(R1, R2), fr(v("L", 1, 2), v("L", 2, 2))) + eq(fr("<i>R</i>", R2), fr("<i>L</i><sup>2</sup>", "(3<i>L</i>)<sup>2</sup>"), fr("1", "9")) + eq(R2, res("9<i>R</i>"))
   ];
-  function sh(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* i: عدد الخطوات الظاهرة */
   function ask(i) {
-    var c = Q[i], b = $("box"), tr = 0;
-    b.innerHTML = '<p><b class="n">' + c.q + "</b></p>" + sh(c.o.map(function (o, j) { return '<button type="button" class="op" data-k="' + j + '"><span>' + o + "</span></button>"; })).join("") + '<p class="say" id="say"></p><div id="why"></div>';
-    var ops = [].slice.call(b.querySelectorAll(".op"));
-    ops.forEach(function (x) { x.onclick = function () {
-      var ok = x.dataset.k === "0", e = $("say"); tr++; e.className = "say " + (ok ? "ok" : "bad");
-      if (!ok) { x.classList.add("no"); x.disabled = true; if (tr < 2) { e.textContent = "خطأ، حاول مرة ثانية"; return; } }
-      ops.forEach(function (z) { z.disabled = true; if (z.dataset.k === "0") z.classList.add("good"); });
-      e.textContent = ok ? "صح" : "الإجابة الصحيحة باللون الأخضر.";
-      $("why").innerHTML = c.w + '<button class="btn" id="nx">' + (i ? "شاهد كيف تغيّرت المقاومة" : "التالي") + "</button>" + (i ? '<button class="lnk" id="ag">أعد المسألة من البداية</button>' : "");
-      $("nx").onclick = function () {
-        if (!i) return ask(1);
-        var n = this; n.disabled = true; $("bv").scrollIntoView({ block: "center", behavior: "smooth" });
-        P.play(function () { n.disabled = false; n.textContent = "شاهدها مرة أخرى"; });
-      };
-      if (i) $("ag").onclick = function () { P.reset(); start(); $("prob").scrollIntoView({ behavior: "smooth" }); };
-    }; });
+    var b = $("box");
+    b.innerHTML = "<p><b>أصبح الطول " + m("3<i>L</i>") + "</b></p>" + Q.slice(0, i).map(function (w) { return '<div class="st">' + w + "</div>"; }).join("") +
+      '<button class="btn" id="nx">' + (i < 2 ? "الخطوة التالية" : "شاهد كيف تغيّرت المقاومة") + "</button>" + (i === 2 ? '<button class="lnk" id="ag">أعد المسألة من البداية</button>' : "");
+    $("nx").onclick = function () {
+      if (i < 2) { ask(i + 1); $("nx").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+      var n = this; n.disabled = true; $("bv").scrollIntoView({ block: "center", behavior: "smooth" });
+      P.play(function () { n.disabled = false; n.textContent = "شاهدها مرة أخرى"; });
+    };
+    if (i === 2) $("ag").onclick = function () { P.reset(); start(); $("prob").scrollIntoView({ behavior: "smooth" }); };
   }
-  function start() { $("box").innerHTML = "<p><b>اسحب السلك حتى يصبح طوله " + m("3<i>L</i>") + "</b></p><p>راقب الطول ومساحة المقطع، ثم أجب.</p>"; }
+  function start() { $("box").innerHTML = "<p><b>اسحب السلك حتى يصبح طوله " + m("3<i>L</i>") + "</b></p><p>راقب الطول ومساحة المقطع.</p>"; }
   start();
 })();
