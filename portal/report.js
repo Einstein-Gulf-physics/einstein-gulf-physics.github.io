@@ -1,6 +1,5 @@
 (function () {
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-  var RANKS = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
 
   function esc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
@@ -13,9 +12,8 @@
     return m ? MONTHS[Number(m[2]) - 1] + ' ' + m[1] : '';
   }
 
-  function rankText(r) {
-    if (!r) return '—';
-    return (RANKS[r.rank] || r.rank) + ' من ' + r.of;
+  function pctText(x) {
+    return x && x.pct != null ? x.pct + '٪' : '—';
   }
 
   function times(n, one, two, many) {
@@ -51,8 +49,8 @@
       '<div class="rh"><small>منصة أينشتاين الخليج في الفيزياء</small><b>التقرير الشهري · ' + esc(monthName(r.month)) + '</b></div>' +
       '<div class="rn"><span>الطالب/ة: <b>' + esc(r.name) + '</b></span><span>' + esc(/^11 متقدم/.test(r.track) ? '11 متقدم' : r.track) + '</span></div>' +
       '<div class="rg">' +
-      '<div class="rc"><small>ترتيب الواجبات</small><b>' + rankText(r.hw && r.hw.rank) + '</b><small>' + (r.hw && r.hw.count ? 'سلّم ' + r.hw.onTime + ' من ' + r.hw.count + ' في الميعاد' : 'لا توجد واجبات') + '</small></div>' +
-      '<div class="rc"><small>ترتيب الامتحانات</small><b>' + rankText(r.ex && r.ex.rank) + '</b><small>' + (r.ex && r.ex.pct != null ? 'نسبته ' + r.ex.pct + '٪' : 'لا توجد امتحانات') + '</small></div>' +
+      '<div class="rc"><small>نسبة الواجبات</small><b>' + pctText(r.hw) + '</b><small>' + (r.hw && r.hw.count ? 'سلّم ' + r.hw.onTime + ' من ' + r.hw.count + ' في الميعاد' : 'لا توجد واجبات') + '</small></div>' +
+      '<div class="rc"><small>نسبة الامتحانات</small><b>' + pctText(r.ex) + '</b>' + (r.ex && r.ex.pct != null ? '' : '<small>لا توجد امتحانات</small>') + '</div>' +
       '</div>' +
       (r.all != null ? '<p class="rl">مستواه العام ' + r.all + '٪ · ' + pos + (trend ? ' · مقارنة بالشهر السابق: ' + trend : '') + '</p>' : '') +
       '<p class="rl"><b>الالتزام بحضور الحصص:</b> ' + attText(r.att) + '</p>' +
@@ -66,8 +64,8 @@
   function wa(r) {
     var L = ['السلام عليكم ورحمة الله،', 'معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.', '',
       'التقرير الشهري للطالب/ة: ' + r.name + ' · ' + monthName(r.month)];
-    L.push('ترتيب الواجبات: ' + rankText(r.hw && r.hw.rank));
-    L.push('ترتيب الامتحانات: ' + rankText(r.ex && r.ex.rank));
+    L.push('نسبة الواجبات: ' + pctText(r.hw));
+    L.push('نسبة الامتحانات: ' + pctText(r.ex));
     L.push('الالتزام بحضور الحصص: ' + attText(r.att));
     if (r.weak) L.push('نقطة ضعف الطالب: درس ' + r.weak + '. برجاء مراجعته مرة أخرى.');
     L.push('', 'التقرير كامل موجود في حساب ولي الأمر على المنصة.', 'شاكرين متابعتكم.');
