@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "80";
+ var V = "81";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -47,7 +47,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 details.mm{padding:4px 14px;margin-bottom:8px;box-shadow:none}details.mm[open]{padding-bottom:12px}
 .qts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.qt svg{width:62px;height:50px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.qt .ln{stroke:#b98a35}.qt b{font-size:16px}.qt small{font-size:13px;color:var(--dim);font-weight:600}.qt em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}.qt[aria-expanded=true]{background:var(--navy);color:#fff}.qt[aria-expanded=true] svg{stroke:#fff}.qt[aria-expanded=true] .ln{stroke:#e2c07a}.qt[aria-expanded=true] small{color:#e2c07a}.qp[hidden]{display:none}.qp{margin-top:10px}
 .lb .cls{margin:10px 0 0}.cb.lt{padding:10px 14px 4px;background:#fff}.ch em.k2{background:#e4f3ea;color:#176b3b}
-.stt .ug{background:#e9f2ec;color:var(--navy);font-weight:800;text-align:right}.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tls.three{grid-template-columns:repeat(3,1fr)}.tls[hidden],.pane[hidden],.labt[hidden],#hub[hidden]{display:none}
+.who{margin-top:12px}.who summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--navy);min-height:32px}.who ol{margin:2px 0 0;padding-inline-start:26px}.who li{font-size:15px;font-weight:600;line-height:2}.who li small{display:block;font-size:12.5px;font-weight:400;color:#5a6b62;line-height:1.5}.stt .ug{background:#e9f2ec;color:var(--navy);font-weight:800;text-align:right}.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tls.three{grid-template-columns:repeat(3,1fr)}.tls[hidden],.pane[hidden],.labt[hidden],#hub[hidden]{display:none}
 .tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:122px;padding:14px 6px 12px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}.tl:active{background:#e9f2ec}.tl svg{width:64px;height:53px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.tl .ln{stroke:#b98a35}.tl .mt{fill:#fff}.tl b{font-size:16px;line-height:1.4;color:var(--navy)}.tl small{font-size:13px;color:var(--dim);font-weight:600;line-height:1.4}.tl .no{font:700 34px/1.1 "Arimo",sans-serif;color:#b98a35}
 .tl em{position:absolute;top:8px;inset-inline-end:8px;min-width:26px;height:26px;border-radius:13px;background:var(--bad);color:#fff;font:700 14px/26px "Arimo",sans-serif;padding:0 7px}
 #bar2{display:flex;align-items:center;gap:12px;margin-bottom:12px}#bar2.hide{display:none}#bar2 button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}#bar2 h2{margin:0;font-size:18px;line-height:1.4;color:var(--navy)}
@@ -1007,10 +1007,9 @@ function memoHtml(t) {
  }), st = ALL.filter(function(s) {
   return lbl(s.track) === t && s.status === "موافق";
  });
- var nm = function(L) {
-  return '<div class="hide dl"><ol>' + L.join("") + "</ol></div>";
- }, bt = function(x) {
-  return '<button class="sm" style="margin:6px 0 0 6px" onclick="this.nextElementSibling.classList.toggle(\'hide\')">' + x + "</button>";
+ /* الأسماء ظاهرة على طول، ولو الصف كبير تظهر بضغطة على العنوان */
+ var who = function(h, L) {
+  return L.length ? '<details class="who"' + (L.length < 11 ? " open" : "") + "><summary>" + h + " (" + L.length + ")</summary><ol>" + L.join("") + "</ol></details>" : "";
  };
  return (M.length ? M.map(function(m) {
   var L = MLOG[m.n] || {}, yes = st.filter(function(s) {
@@ -1018,12 +1017,11 @@ function memoHtml(t) {
   }), no = st.filter(function(s) {
    return !L[s.phone];
   });
-  return '<div class="qi"><b>' + esc(m.t) + "</b>" + (m.ready ? "" : '<div class="k">لسه بتتجهز</div>') + '<div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div>' + (st.length ? '<div class="k" style="margin-top:8px">استلم الملزمة: <b>' + yes.length + " من " + st.length + (st.length > 2 && st.length < 11 ? " طلاب" : " طالب") + "</b></div>" : "") + (yes.length ? bt("مين استلمها؟") + nm(yes.map(function(s) {
-   var c = L[s.phone][0];
-   return "<li>" + esc(s.name) + "<small>" + (c === 1 ? "مرة واحدة" : c === 2 ? "مرتين" : c + (c < 11 ? " مرات" : " مرة")) + " · آخر مرة " + esc(L[s.phone][1]) + "</small></li>";
-  })) : "") + (no.length ? bt("مين لسه ما استلمهاش؟") + nm(no.map(function(s) {
+  return '<div class="qi"><b>' + esc(m.t) + "</b>" + (m.ready ? "" : '<div class="k">لسه بتتجهز</div>') + '<div class="acts"><button class="sm" onclick="memoOpen(this,' + MEMO.indexOf(m) + ')">داونلود الملزمة</button></div>' + who("الملزمة مش عندهم ❌", no.map(function(s) {
    return "<li>" + esc(s.name) + "</li>";
-  })) : "") + "</div>";
+  })) + who("الملزمة عندهم ✅", yes.map(function(s) {
+   return "<li>" + esc(s.name) + "<small>آخر مرة " + esc(L[s.phone][1]) + "</small></li>";
+  })) + "</div>";
  }).join("") : '<div style="color:#5a6b62;font-size:14px">لا يوجد ملازم</div>');
 }
 
@@ -2005,7 +2003,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|graph4|half|lab|plates|qt|slope|tube)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "80" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "81" + (m[2] || ""));
 }, true);
 </script>
 </body>
