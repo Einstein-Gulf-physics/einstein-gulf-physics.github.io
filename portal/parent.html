@@ -64,7 +64,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <label>الباسورد</label>
     <input id="p1" type="password" autocomplete="current-password">
     <div id="p2w" style="display:none"><label>اكتب الباسورد مرة ثانية</label><input id="p2" type="password" autocomplete="new-password"></div>
-    <button class="go" id="gob" onclick="send()">دخول</button>
+    <button class="go" id="gob" onclick="send()">تسجيل الدخول</button>
     <div class="err" id="err"></div>
     <a href="./?sup=1&amp;who=p" style="display:block;text-align:center;margin-top:12px;color:#1f8a4c;font-weight:800">واجهتك مشكلة؟ تواصل مع سكرتارية المنصة</a>
     <a href="/faq.html" style="display:block;text-align:center;margin-top:10px;color:#1f8a4c;font-weight:800">الأسئلة الشائعة</a>
@@ -72,7 +72,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="msg" class="card msg hide">لحظة…</div>
   <div id="box" class="hide"></div>
 </main>
-<script src="msg.js?v=5"></script>
+<script src="msg.js?v=6"></script>
 <script src="report.js?v=4"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbwCfMyJD597L2zrF6EGo1h8XXwmeFvHcI8btgpRaAZzm0GqwPC9NC_mzj-iLsh-tN05Ag/exec";
@@ -153,7 +153,7 @@ function tab(n) {
  $("t2").classList.toggle("on", n == 2);
  $("p2w").style.display = n == 2 ? "" : "none";
  $("hint").style.display = n == 2 ? "" : "none";
- $("gob").textContent = n == 2 ? "إنشاء الحساب" : "دخول";
+ $("gob").textContent = n == 2 ? "إنشاء الحساب" : "تسجيل الدخول";
  $("err").textContent = "";
  $("err").className = "err";
 }
@@ -275,7 +275,7 @@ function load() {
   }
   $("msg").classList.add("hide");
   $("box").classList.remove("hide");
-  $("box").innerHTML = (r.kids.length ? r.kids.map(kidHtml).join("") : '<div class="card msg">حساب ابنك لسه بانتظار موافقة الأستاذ رامي عبد الفتاح</div>') + '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
+  $("box").innerHTML = (r.kids.length ? r.kids.map(kidHtml).join("") : '<div class="card msg">حساب الطالب ما زال بانتظار موافقة الأستاذ رامي عبد الفتاح</div>') + '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
  }).catch(function() {
   $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى";
  });

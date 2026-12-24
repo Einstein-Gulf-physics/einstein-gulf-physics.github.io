@@ -154,7 +154,7 @@
     if (S.step === 0) {
       var p = s.p[S.i];
       b.innerHTML = "<p><b>حدّد النقطة " + (S.i + 1) + " من " + s.p.length + wire() + "</b></p>" + eq(q.x.s, p[0] + " " + q.x.u) + eq(q.y.s, p[1] + " " + q.y.u) +
-        "<p>حرّك إصبعك على ورقة الرسم حتى تصل إلى القيمتين، ثم ارفعه لتثبيت النقطة.</p><p class=\"say\" id=\"say\"></p>" + (S.miss > 1 ? '<button class="btn alt" id="hp">أظهر مكان النقطة</button>' : "");
+        "<p>حرّك المؤشر على ورقة الرسم حتى يصل إلى القيمتين، ثم اتركه لتثبيت النقطة.</p><p class=\"say\" id=\"say\"></p>" + (S.miss > 1 ? '<button class="btn alt" id="hp">أظهر مكان النقطة</button>' : "");
       if ($("hp")) $("hp").onclick = function () { put(true); };
     } else if (S.step === 1) {
       b.innerHTML = "<p><b>النقط كلها في مكانها" + wire() + ".</b></p><p>النقط تقع على خط مستقيم يمر بنقطة الأصل.</p><button class=\"btn\" id=\"ln\">ارسم الخط المستقيم</button>";
@@ -174,7 +174,7 @@
   function slope() {
     var q = Q[cur], s = q.series[S.s], b = $("box"), h = "<p><b>احسب الميل" + wire() + "</b></p>" + eq(SL, fr("<i>y</i><sub>2</sub> − <i>y</i><sub>1</sub>", "<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>"));
     if (S.pk.length < 2) {
-      b.innerHTML = h + "<p>" + (S.pk.length ? "اختر النقطة الثانية على الخط، بعيدة عن الأولى." : "اختر نقطتين على الخط. المس الخط لاختيار النقطة الأولى.") + '</p><p class="say" id="say"></p>';
+      b.innerHTML = h + "<p>" + (S.pk.length ? "اختر النقطة الثانية على الخط، بعيدة عن الأولى." : "اختر نقطتين على الخط. اضغط على الخط لاختيار النقطة الأولى.") + '</p><p class="say" id="say"></p>';
       return;
     }
     var a = S.pk[0], c = S.pk[1], e = q.x.e ? " × 10<sup>6</sup>" : "", dy = n(c[1] - a[1]), dx = n(c[0] - a[0]);
@@ -288,7 +288,7 @@
         var x = parseFloat((i * q.snap).toPrecision(6)), d = Math.hypot(px(x) - p.X, py(s.k * x) - p.Y);
         if (d < bd) { bd = d; best = [x, parseFloat((s.k * x).toPrecision(6))]; }
       }
-      if (bd > 26) return say("النقطة ليست على الخط. المس الخط نفسه.");
+      if (bd > 26) return say("النقطة ليست على الخط. اضغط على الخط نفسه.");
       if (S.pk.length && S.pk[0][0] === best[0]) return say("اختر نقطة مختلفة عن الأولى.");
       S.pk.push(best); S.pk.sort(function (a, b) { return a[0] - b[0]; });
       legs(); show();

@@ -23,7 +23,7 @@
 <title>منصة أينشتاين الخليج في الفيزياء · حساب الطالب</title>
 <script>
 (function() {
- var V = "31";
+ var V = "32";
  fetch("ver.txt?" + Date.now(), {
   cache: "no-store"
  }).then(function(r) {
@@ -144,7 +144,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <input id="lPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="username" required>
       <label>الباسورد</label>
       <input id="lPass" type="password" autocomplete="current-password" required>
-      <button class="btn" type="submit">دخول</button>
+      <button class="btn" type="submit">تسجيل الدخول</button>
       <div class="hint" style="margin-top:12px">نسيت الباسورد؟ تواصل مع سكرتارية المنصة من الزر الموجود في الأسفل.</div>
     </form>
 
@@ -154,7 +154,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <div class="hint">اكتب اسمك الحقيقي، لأنه سيُكتب على كل صفحة من ملازمك.</div>
       <label>رقم موبايل الطالب</label>
       <input id="rPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required>
-      <div class="hint">ستدخل المنصة بهذا الرقم.</div>
+      <div class="hint">ستستخدم هذا الرقم في تسجيل الدخول.</div>
       <div class="row2">
         <div><label>رقم موبايل ولي الأمر</label><input id="rFather" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required></div>
         <div><label>رقم آخر (اختياري)</label><input id="rMother" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></div>
@@ -237,8 +237,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
   <div id="supOut2"></div>
 </div></div>
 <script src="weekly.js?v=1"></script>
-<script src="msg.js?v=5"></script>
-<script src="portal.js?v=14"></script>
+<script src="msg.js?v=6"></script>
+<script src="portal.js?v=15"></script>
 <script src="q.js?v=2"></script>
 <script src="stamp.js?v=2"></script>
 <script src="sound.js?v=2"></script>
@@ -432,7 +432,7 @@ function api1(body) {
 function busy(form, on) {
  var b = form.querySelector(".btn");
  b.disabled = on;
- b.textContent = on ? "لحظة…" : form.id === "fLogin" ? "دخول" : "سجّل";
+ b.textContent = on ? "لحظة…" : form.id === "fLogin" ? "تسجيل الدخول" : "سجّل";
 }
 
 function doReg(e) {
@@ -841,7 +841,7 @@ function show_(k) {
   var b = i.done ? i.pending || i.score === "" ? '<span class="badge b-wait">تم التسليم · قيد التصحيح</span>' : '<span class="badge b-ok">تم التسليم · ' + esc(i.score) + " من " + esc(i.total) + "</span>" : i.state === "closed" ? '<span class="badge b-late">انتهى وقت الامتحان</span>' : i.state === "early" ? '<span class="badge b-wait">يبدأ يوم ' + esc(dmy(i.open)) + " الساعة " + esc(i.open.slice(11)) + " بتوقيت الإمارات" + "</span>" : i.late ? '<span class="badge b-late">لم يتم التسليم · متأخر ' + dayWord(i.late) + "</span>" : '<span class="badge b-wait">لم يتم التسليم بعد</span>';
   var late2 = i.done && i.late ? ' <span class="badge b-late">تم التسليم متأخرًا ' + dayWord(i.late) + "</span>" : "";
   var url = i.exam ? "exam.html?id=" + encodeURIComponent(i.id) : i.url;
-  var btn = url && i.state !== "closed" && k !== "درجاتي" && (i.mode === "صور" || !i.done) ? '<a class="open" href="' + esc(url) + '">' + (i.mode === "صور" ? "عرض الأسئلة" : i.exam && i.state === "early" ? "موعد الامتحان" : "دخول") + "</a>" : "";
+  var btn = url && i.state !== "closed" && k !== "درجاتي" && (i.mode === "صور" || !i.done) ? '<a class="open" href="' + esc(url) + '">' + (i.mode === "صور" ? "عرض الأسئلة" : i.exam && i.state === "early" ? "موعد الامتحان" : i.exam ? "ابدأ" : "عرض") + "</a>" : "";
   var pics = i.mode === "صور" && i.questions && k !== "درجاتي" ? picHtml(i) : "";
   return '<div class="item"><div class="t">' + esc(i.title) + "</div>" + (i.due ? '<div class="m">آخر موعد للتسليم: ' + esc(dmy(i.due)) + "</div>" : "") + b + late2 + "<br>" + btn + pics + solHtml(i) + partBtns(i) + "</div>";
  }).join("");
@@ -930,7 +930,7 @@ function demoApi(b) {
    };
    r = {
     ok: true,
-    msg: "تم التسجيل حسابك بانتظار موافقة الأستاذ رامي عبد الفتاح (في التجربة: ادخل مباشرة)"
+    msg: "تم التسجيل حسابك بانتظار موافقة الأستاذ رامي عبد الفتاح (في التجربة: سجّل الدخول مباشرة)"
    };
   }
  } else if (b.action === "login") {
