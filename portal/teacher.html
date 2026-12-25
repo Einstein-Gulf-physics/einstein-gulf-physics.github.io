@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "95", BUSY = 0;
+ var V = "96", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -47,6 +47,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 .btn{border:0;border-radius:8px;background:var(--gold);color:var(--navy);font:800 17px "Plex Arabic","Arimo";padding:11px;width:100%;margin-top:12px;cursor:pointer}
 .msg{color:var(--bad);font-weight:700;margin-top:10px}
 .hide{display:none}
+#pill{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;max-width:92vw;background:var(--navy);color:#fff;border:0;border-radius:20px;padding:8px 18px;font:600 14px "Plex Arabic","Arimo";box-shadow:0 2px 8px rgba(0,0,0,.25)}#pill[hidden]{display:none}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1;min-width:150px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
 .sum i{flex-basis:100%;height:0;margin-top:-8px}.sum span{background:#eef4f0;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
@@ -117,6 +118,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <body>
 <header><img src="/basmala.svg?v=2" alt="بسم الله الرحمن الرحيم" width="510" height="204" style="display:block;width:176px;height:auto;margin:0 auto 8px"><h1>صفحة الأستاذ <span>رامي عبد الفتاح</span></h1></header>
 <main>
+  <button id="pill" type="button" hidden></button>
   <section id="wait" class="card hide" style="text-align:center;font-size:18px;line-height:1.9"></section>
   <section id="lock" class="card">
     <label for="pw" style="font-weight:800">باسورد الأستاذ</label>
@@ -363,7 +365,7 @@ function route() {
 
 window.addEventListener("hashchange", function() {
  if ($("box").classList.contains("hide")) return;
- route();
+ if (HOLD) show(HOLD); else route();
  scrollTo(0, 0);
 });
 
@@ -384,12 +386,77 @@ function waitUi(t, again) {
  if (again) w.querySelector("button").onclick = go;
 }
 
-function go() {
+/* آخر نسخة محفوظة على جهاز الأستاذ: الصفحة تظهر بها فورًا، ثم تتحدّث */
+var TC = "", OLD = false, HOLD = null, USED = false, GN = 0;
+
+function tcPut(r) {
+ var o = {}, k;
+ for (k in r) if (k !== "ttoken") o[k] = r[k];
+ TC = JSON.stringify(o);
+ try {
+  localStorage.setItem("eg_tdata", TC);
+ } catch (e) {
+  tcDel();
+ }
+}
+
+function tcDel() {
+ try {
+  localStorage.removeItem("eg_tdata");
+ } catch (e) {}
+}
+
+/* الموافقة أو الإيقاف أو المسح يتسجّل في النسخة المحفوظة أيضًا */
+function tcSync() {
+ if (!TC || HOLD || $("box").classList.contains("hide")) return;
+ try {
+  var r = JSON.parse(TC), m = {};
+  ALL.forEach(function(x) {
+   m[x.phone] = x;
+  });
+  r.students = (r.students || []).filter(function(x) {
+   return m[x.phone];
+  });
+  r.students.forEach(function(x) {
+   [ "status", "fatherAcc", "motherAcc", "stopAbs" ].forEach(function(k) {
+    if (m[x.phone][k] !== undefined) x[k] = m[x.phone][k];
+   });
+  });
+  tcPut(r);
+ } catch (e) {}
+}
+
+document.addEventListener("visibilitychange", function() {
+ if (document.hidden) tcSync();
+});
+
+window.addEventListener("pagehide", tcSync);
+
+[ "pointerdown", "keydown" ].forEach(function(n) {
+ document.addEventListener(n, function() {
+  USED = true;
+ }, true);
+});
+
+function pill(t, again) {
+ var p = $("pill");
+ p.hidden = !t;
+ p.disabled = !again;
+ p.textContent = t || "";
+ p.onclick = again ? function() {
+  go(true);
+ } : null;
+}
+
+function go(boot) {
+ var id = ++GN;
+ boot = boot === true;
+ if (OLD) pill("بتتحدّث البيانات…");
  $("msg").textContent = "لحظة…";
  if ($("lock").classList.contains("hide") && $("box").classList.contains("hide")) {
   waitUi("بيجهّز صفحتك… لحظة");
   WT = setTimeout(function() {
-   waitUi("أول مرة بعد التحديث بتاخد وقت أطول شوية… استنى");
+   waitUi("بياخد وقت شوية… استنى");
   }, 8000);
  }
  var Q0 = tAuth({
@@ -406,7 +473,13 @@ function go() {
  }).then(function(r) {
   return egAuth(API, Q0, r);
  }).then(function(r) {
+  if (id !== GN) return;
+  if (!r.ok && r.code === "busy" && OLD) return pill("مش قادر يحدّث دلوقتي · اضغط وحاول تاني", true);
   if (!r.ok) {
+   if (r.code !== "busy") tcDel();
+   OLD = false;
+   pill("");
+   $("box").classList.add("hide");
    if (r.code !== "busy") try {
     localStorage.removeItem("eg_ttok");
     localStorage.removeItem("eg_tpw");
@@ -423,6 +496,37 @@ function go() {
    } else if ($("pw").value) localStorage.setItem("eg_tpw", $("pw").value);
   } catch (e) {}
   if (r.ttoken) $("pw").value = "";
+  var was = TC, old = OLD;
+  tcPut(r);
+  pill("");
+  OLD = false;
+  if (!POLL) {
+   POLL = setInterval(poll, 60000);
+   setInterval(pollPend, 120000);
+  }
+  pendRing(r.students || []);
+  if (old && boot && was === TC) return;
+  /* لو الأستاذ شغال في قسم، البيانات الجديدة تتعرض أول ما ينتقل منه */
+  if (old && boot && PN && USED) HOLD = r; else show(r);
+ }).catch(function(e) {
+  if (id !== GN) return;
+  if (OLD) return pill("النت ضعيف، ودي آخر بيانات محفوظة · اضغط وحاول تاني", true);
+  if ($("lock").classList.contains("hide")) waitUi("الصفحة ما اكتملتش. " + (e && e.message ? "السبب: " + e.message : ""), true);
+  $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
+ });
+}
+
+/* حد مستني الموافقة وقت الدخول: رنة مرة واحدة لكل اسم */
+function pendRing(L) {
+ var pk = pendKeys(L), nk = Object.keys(pk).filter(function(k) {
+  return !PKEY[k];
+ });
+ PKEY = pk;
+ if (nk.length) ding(nk[0].charAt(0));
+}
+
+function show(r) {
+  HOLD = null;
   LASTBK = r.lastBackup || "";
   MEMO = r.memos || [];
   MLOG = r.mlog || {};
@@ -454,16 +558,6 @@ function go() {
   NEWQ = null;
   $("newMsg").classList.add("hide");
   sndLabel();
-  /* حد مستني الموافقة وقت الدخول: رنة مرة واحدة لكل اسم */
-  var pk = pendKeys(ALL), nk = Object.keys(pk).filter(function(k) {
-   return !PKEY[k];
-  });
-  PKEY = pk;
-  if (nk.length) ding(nk[0].charAt(0));
-  if (!POLL) {
-   POLL = setInterval(poll, 60000);
-   setInterval(pollPend, 120000);
-  }
   QST = r.qstats || {};
   TODAY = r.today || {};
   NEWS = r.news || [];
@@ -480,10 +574,6 @@ function go() {
    GOPEND = false;
    if (!$("pendBox").classList.contains("hide")) $("pendBox").onclick();
   }
- }).catch(function(e) {
-  if ($("lock").classList.contains("hide")) waitUi("الصفحة ما اكتملتش. " + (e && e.message ? "السبب: " + e.message : ""), true);
-  $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
- });
 }
 
 $("pw").addEventListener("keydown", function(e) {
@@ -499,7 +589,7 @@ function tAuth(o) {
  return o;
 }
 
-(function() {
+document.addEventListener("DOMContentLoaded", function() {
  var p = null, t = null;
  try {
   p = localStorage.getItem("eg_tpw");
@@ -508,9 +598,22 @@ function tAuth(o) {
  if (p && !t) $("pw").value = p;
  if (p || t) {
   $("lock").classList.add("hide");
-  go();
+  if (t) try {
+   var c = localStorage.getItem("eg_tdata");
+   if (c) {
+    OLD = true;
+    show(JSON.parse(c));
+    TC = c;
+    USED = false;
+   }
+  } catch (e) {
+   OLD = false;
+   tcDel();
+   $("box").classList.add("hide");
+  }
+  go(true);
  }
-})();
+});
 
 function message(s) {
  var lines = [ "السلام عليكم ورحمة الله،", "معكم الأستاذ رامي عبد الفتاح، مدرس الفيزياء.", "", "تقرير الطالب/ة: " + s.name + " (" + lbl(s.track) + ")", "" ];
@@ -2102,7 +2205,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|fall|graph4|half|lab|plates|qt|slope|tube|xt)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "95" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "96" + (m[2] || ""));
 }, true);
 </script>
 </body>
