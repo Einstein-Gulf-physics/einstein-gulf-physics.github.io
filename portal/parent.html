@@ -238,6 +238,7 @@ function send() {
 
 function out() {
  store(TK, null);
+ store("eg_plast", null);
  location.reload();
 }
 
@@ -292,12 +293,28 @@ function kidHtml(k) {
  }).join("") + "</div>" : "") + (w ? '<div class="card warn"><h3>إنذارات</h3><ul>' + w + "</ul></div>" : "") + repCard(k) + '<div class="card"><h2>الدرجات والواجبات</h2>' + list + "</div></div>";
 }
 
+/* آخر نسخة محفوظة على جهاز ولي الأمر تظهر فورًا، ثم تتحدّث */
+function draw(r) {
+ $("msg").classList.add("hide");
+ $("box").classList.remove("hide");
+ $("box").innerHTML = (r.kids.length ? r.kids.map(kidHtml).join("") : '<div class="card msg">حساب الطالب ما زال بانتظار موافقة الأستاذ رامي عبد الفتاح</div>') + '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
+}
+
 function load() {
- var t = read(TK);
+ var t = read(TK), old = "", id = String(t || "").split(".")[0];
  if (!t) return;
  $("auth").classList.add("hide");
  $("msg").classList.remove("hide");
  $("msg").textContent = "لحظة…";
+ try {
+  var c = JSON.parse(read("eg_plast") || "null");
+  if (c && c.t === id) {
+   draw(c.r);
+   old = JSON.stringify(c.r);
+  }
+ } catch (e) {
+  old = "";
+ }
  api({
   action: "pHome",
   token: t
@@ -305,15 +322,21 @@ function load() {
   if (!r.ok) {
    if (r.code === "auth") {
     store(TK, null);
+    store("eg_plast", null);
+    $("box").classList.add("hide");
     $("auth").classList.remove("hide");
     $("msg").classList.add("hide");
     $("err").textContent = r.msg;
-   } else $("msg").textContent = r.msg;
+   } else if (!old) $("msg").textContent = r.msg;
    return;
   }
-  $("msg").classList.add("hide");
-  $("box").classList.remove("hide");
-  $("box").innerHTML = (r.kids.length ? r.kids.map(kidHtml).join("") : '<div class="card msg">حساب الطالب ما زال بانتظار موافقة الأستاذ رامي عبد الفتاح</div>') + '<div style="text-align:center"><button class="out" style="color:var(--navy)" onclick="out()">تسجيل الخروج</button></div>';
+  var now = JSON.stringify(r);
+  store("eg_plast", JSON.stringify({
+   t: id,
+   r: r
+  }));
+  /* لا يُعاد الرسم إذا لم يتغير شيء، أو كان التقرير معروضًا أمامه */
+  if (now !== old && !document.querySelector("#box .rwrap")) draw(r);
  }).catch(function() {
   $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى";
  });

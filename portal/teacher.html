@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "96", BUSY = 0;
+ var V = "97", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -347,6 +347,14 @@ function route() {
  [].forEach.call(document.querySelectorAll("#box .pane"), function(e) {
   e.hidden = e.dataset.p.split(" ").indexOf(p) < 0 || "c" in e.dataset && !t;
  });
+ /* أول زيارة على الجهاز: الأيقونات تظهر فورًا، والأقسام تستنى البيانات */
+ waitUi(EMPTY && p ? "بيانات القسم بتتجهّز… لحظة" : "");
+ if (EMPTY) {
+  [].forEach.call(document.querySelectorAll("#box .pane, .labt"), function(e) {
+   e.hidden = true;
+  });
+  return;
+ }
  if (p === "students" && t) $("stTop").hidden = true;
  [].forEach.call(document.querySelectorAll(".labt"), function(e) {
   e.hidden = e.dataset.t !== t;
@@ -387,7 +395,7 @@ function waitUi(t, again) {
 }
 
 /* آخر نسخة محفوظة على جهاز الأستاذ: الصفحة تظهر بها فورًا، ثم تتحدّث */
-var TC = "", OLD = false, HOLD = null, USED = false, GN = 0;
+var TC = "", EMPTY = false, OLD = false, HOLD = null, USED = false, GN = 0;
 
 function tcPut(r) {
  var o = {}, k;
@@ -448,10 +456,45 @@ function pill(t, again) {
  } : null;
 }
 
+/* لو جوجل اتأخر عن 12 ثانية يتبعت طلب تاني، واللي يوصل الأول هو اللي يتعرض */
+function ask2(q) {
+ return new Promise(function(ok, no) {
+  var sent = 0, bad = 0, t = 0, end = setTimeout(function() {
+   clearTimeout(t);
+   no(new Error("جوجل ما ردّش"));
+  }, 75000);
+  function one() {
+   sent++;
+   fetch(API, {
+    method: "POST",
+    headers: {
+     "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(q)
+   }).then(function(r) {
+    return r.json();
+   }).then(function(r) {
+    return egAuth(API, q, r);
+   }).then(function(r) {
+    clearTimeout(t);
+    clearTimeout(end);
+    ok(r);
+   }).catch(function(e) {
+    if (++bad < sent) return;
+    clearTimeout(t);
+    clearTimeout(end);
+    no(e);
+   });
+  }
+  one();
+  t = setTimeout(one, 12000);
+ });
+}
+
 function go(boot) {
  var id = ++GN;
  boot = boot === true;
- if (OLD) pill("بتتحدّث البيانات…");
+ if (OLD) pill(EMPTY ? "بتتجهّز البيانات…" : "بتتحدّث البيانات…");
  $("msg").textContent = "لحظة…";
  if ($("lock").classList.contains("hide") && $("box").classList.contains("hide")) {
   waitUi("بيجهّز صفحتك… لحظة");
@@ -462,17 +505,7 @@ function go(boot) {
  var Q0 = tAuth({
   action: "teacher"
  });
- fetch(API, {
-  method: "POST",
-  headers: {
-   "Content-Type": "text/plain;charset=utf-8"
-  },
-  body: JSON.stringify(Q0)
- }).then(function(r) {
-  return r.json();
- }).then(function(r) {
-  return egAuth(API, Q0, r);
- }).then(function(r) {
+ ask2(Q0).then(function(r) {
   if (id !== GN) return;
   if (!r.ok && r.code === "busy" && OLD) return pill("مش قادر يحدّث دلوقتي · اضغط وحاول تاني", true);
   if (!r.ok) {
@@ -507,10 +540,10 @@ function go(boot) {
   pendRing(r.students || []);
   if (old && boot && was === TC) return;
   /* لو الأستاذ شغال في قسم، البيانات الجديدة تتعرض أول ما ينتقل منه */
-  if (old && boot && PN && USED) HOLD = r; else show(r);
+  if (old && boot && PN && USED && !EMPTY) HOLD = r; else show(r);
  }).catch(function(e) {
   if (id !== GN) return;
-  if (OLD) return pill("النت ضعيف، ودي آخر بيانات محفوظة · اضغط وحاول تاني", true);
+  if (OLD) return pill(EMPTY ? "البيانات ما وصلتش · اضغط وحاول تاني" : "النت ضعيف، ودي آخر بيانات محفوظة · اضغط وحاول تاني", true);
   if ($("lock").classList.contains("hide")) waitUi("الصفحة ما اكتملتش. " + (e && e.message ? "السبب: " + e.message : ""), true);
   $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول تاني";
  });
@@ -525,8 +558,9 @@ function pendRing(L) {
  if (nk.length) ding(nk[0].charAt(0));
 }
 
-function show(r) {
+function show(r, none) {
   HOLD = null;
+  EMPTY = !!none;
   LASTBK = r.lastBackup || "";
   MEMO = r.memos || [];
   MLOG = r.mlog || {};
@@ -600,12 +634,10 @@ document.addEventListener("DOMContentLoaded", function() {
   $("lock").classList.add("hide");
   if (t) try {
    var c = localStorage.getItem("eg_tdata");
-   if (c) {
-    OLD = true;
-    show(JSON.parse(c));
-    TC = c;
-    USED = false;
-   }
+   OLD = true;
+   show(c ? JSON.parse(c) : {}, !c);
+   TC = c || "";
+   USED = false;
   } catch (e) {
    OLD = false;
    tcDel();
@@ -2205,7 +2237,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|fall|graph4|half|lab|plates|qt|slope|tube|xt)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "96" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "97" + (m[2] || ""));
 }, true);
 </script>
 </body>
