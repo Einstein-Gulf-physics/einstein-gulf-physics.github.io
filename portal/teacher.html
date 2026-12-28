@@ -46,7 +46,7 @@ input,select{width:100%;font:600 17px "Plex Arabic","Arimo";padding:10px 12px;bo
 .lu{border:1.5px solid var(--navy);border-radius:8px;padding:0 12px 4px;margin-top:8px;overflow:hidden}.lu>b{display:block;background:var(--navy);color:#fff;margin:0 -12px;padding:9px 12px;font-size:16px}.labs .lu a{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:11px 0}.labs .lu a:last-child{border-bottom:0}.labs .lg{margin:16px 0 0;font-size:16px;color:#8a6414}.labs a,.labs .soonl{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;font-weight:800;color:var(--navy);text-decoration:none}.labs small{display:block;font-weight:700;font-size:14px;color:#5a6b62;margin-top:2px}.labs .soonl{opacity:.65}
 .btn{border:0;border-radius:8px;background:var(--gold);color:var(--navy);font:800 17px "Plex Arabic","Arimo";padding:11px;width:100%;margin-top:12px;cursor:pointer}
 .msg{color:var(--bad);font-weight:700;margin-top:10px}
-.hide{display:none}
+.hide,.see.hide{display:none}
 #pill{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;max-width:92vw;background:var(--navy);color:#fff;border:0;border-radius:20px;padding:8px 18px;font:600 14px "Plex Arabic","Arimo";box-shadow:0 2px 8px rgba(0,0,0,.25)}#pill[hidden]{display:none}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1;min-width:150px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
@@ -1774,6 +1774,23 @@ function sndOn() {
 
 /* إشعار يوصل موبايل الأستاذ والصفحة مقفولة */
 var PUSHED = false;
+
+/* أول ما الأستاذ يشوف الصفحة، الإشعارات القديمة ورقمها على الأيقونة يختفوا */
+function pushClear() {
+ if (document.hidden || !("serviceWorker" in navigator)) return;
+ navigator.serviceWorker.ready.then(function(g) {
+  return g.getNotifications();
+ }).then(function(L) {
+  L.forEach(function(n) {
+   n.close();
+  });
+ }).catch(function() {});
+ if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function() {});
+}
+
+document.addEventListener("visibilitychange", pushClear);
+
+window.addEventListener("load", pushClear);
 
 function pushOn() {
  if (!("serviceWorker" in navigator) || !("PushManager" in window) || Notification.permission !== "granted") return Promise.resolve(false);
