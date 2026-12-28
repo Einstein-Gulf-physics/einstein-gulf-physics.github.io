@@ -1919,7 +1919,8 @@ function pollPend() {
 
 function alertBar(m, kind, tone) {
  BAR = kind === "pend" || BAR === "pend" ? "pend" : "msg";
- ding(tone || "msg");
+ /* الموبايل بيرن لوحده بالإشعار، فالصفحة تعرض الشريط من غير رنة تانية */
+ if (!PUSHED) ding(tone || "msg");
  $("newMsg").textContent = m + " · اضغط للعرض";
  $("newMsg").classList.remove("hide");
  try {
