@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="chat.css?v=3">
 <script>
 (function() {
- var V = "98", BUSY = 0;
+ var V = "99", BUSY = 0;
  [ "pointerdown", "keydown" ].forEach(function(e) {
   window.addEventListener(e, function() {
    BUSY = 1;
@@ -202,7 +202,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
 <script src="chat.js?v=3"></script>
 <script src="units.js?v=3"></script>
 <script>
-var API = "https://script.google.com/macros/s/AKfycbyyg0yt_krtZiVeVPEvpPCpahQpJOF3egcftPK-1Jq2wHAZxc-dq086jnAEbj8fReOb/exec";
+var API = "https://script.google.com/macros/s/AKfycbx1dSCpSHRfDhk2IjaaUB23Yy2aATulIXZi8CjaEEXLFsK3tnBEYMCwpSQqzpdDHGkQLA/exec";
 
 var ALL = [], VIEW = [], SHOWN = 30;
 
@@ -2308,7 +2308,7 @@ if ("serviceWorker" in navigator) {
 /* صفحات المسائل والتجارب تُطلب دائمًا بآخر نسخة */
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"), m = h && h.match(/^(area|cap|capcd|capsw|clay|coh|fall|graph4|half|lab|plates|qt|slope|tube|xt)\.html(#.*)?$/);
-  if (m) a.setAttribute("href", m[1] + ".html?v=" + "98" + (m[2] || ""));
+  if (m) a.setAttribute("href", m[1] + ".html?v=" + "99" + (m[2] || ""));
 }, true);
 </script>
 </body>
