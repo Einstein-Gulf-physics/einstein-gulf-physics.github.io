@@ -183,6 +183,8 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
       <button class="btn" style="margin-top:0" id="annGo" onclick="annSend()">انشر الإعلان</button>
       <div id="annList"></div></div></div>
     <div class="pane" data-p="settings" hidden><div id="sndBox" class="card" style="padding:10px 14px"><button class="see" style="margin:0" onclick="sndOn()" id="sndBtn">شغّل الصوت والإشعارات</button>
+      <button class="see hide" style="margin:8px 0 0" onclick="pushTry()" id="pushBtn">جرّب الرنة والصفحة مقفولة</button>
+      <div id="pushMsg" style="color:#5a6b62;font-size:14px;margin-top:6px"></div>
       <label class="see" style="display:block;text-align:center;margin:8px 0 0;cursor:pointer">اختار رنة من موبايلك<input id="tnFile" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav" style="display:none" onchange="tonePick(this)"></label>
       <select id="tnFor" style="margin-top:8px"><option value="all">الرنة دي لكل التنبيهات</option><option value="msg">للرسايل بس</option><option value="s">لتسجيل طالب جديد بس</option><option value="p">لتسجيل ولي أمر بس</option></select>
       <div id="tnMsg" style="color:#5a6b62;font-size:14px;margin-top:6px"></div>
@@ -536,6 +538,7 @@ function go(boot) {
   if (!POLL) {
    POLL = setInterval(poll, 60000);
    setInterval(pollPend, 120000);
+   setTimeout(pushOn, 4000);
   }
   pendRing(r.students || []);
   if (old && boot && was === TC) return;
@@ -1760,7 +1763,75 @@ function sndOn() {
  setTimeout(function() {
   ding("msg");
  }, 250);
- if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(sndLabel); else sndLabel();
+ if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(function() {
+  sndLabel();
+  pushOn();
+ }); else {
+  sndLabel();
+  pushOn();
+ }
+}
+
+/* إشعار يوصل موبايل الأستاذ والصفحة مقفولة */
+var PUSHED = false;
+
+function pushOn() {
+ if (!("serviceWorker" in navigator) || !("PushManager" in window) || Notification.permission !== "granted") return Promise.resolve(false);
+ return post1({
+  action: "pushKey"
+ }).then(function(r) {
+  if (!r || !r.ok || !r.key) return false;
+  var b = atob(r.key.replace(/-/g, "+").replace(/_/g, "/")), key = new Uint8Array(b.length), reg, my;
+  for (var i = 0; i < b.length; i++) key[i] = b.charCodeAt(i);
+  return navigator.serviceWorker.ready.then(function(g) {
+   reg = g;
+   return caches.open("eg-push");
+  }).then(function(c) {
+   return c.match("/portal/push-me").then(function(x) {
+    return x ? x.json() : {};
+   }).then(function(o) {
+    my = o;
+    if (!my.k) my.k = [].map.call(crypto.getRandomValues(new Uint8Array(16)), function(n) {
+     return ("0" + n.toString(16)).slice(-2);
+    }).join("");
+    my.api = API;
+    if (!my.t) my.t = Date.now();
+    return c.put("/portal/push-me", new Response(JSON.stringify(my)));
+   });
+  }).then(function() {
+   return reg.pushManager.getSubscription();
+  }).then(function(s) {
+   var old = s && s.options && s.options.applicationServerKey, same = old && String(new Uint8Array(old)) === String(key);
+   if (s && same) return s;
+   return (s ? s.unsubscribe() : Promise.resolve()).then(function() {
+    return reg.pushManager.subscribe({
+     userVisibleOnly: true,
+     applicationServerKey: key
+    });
+   });
+  }).then(function(s) {
+   return post1({
+    action: "pushSub",
+    url: s.endpoint,
+    k: my.k
+   });
+  }).then(function(q) {
+   PUSHED = !!(q && q.ok);
+   $("pushBtn").classList.toggle("hide", !PUSHED);
+   return PUSHED;
+  });
+ }).catch(function() {
+  return false;
+ });
+}
+
+function pushTry() {
+ $("pushMsg").textContent = "اقفل الصفحة دلوقتي. الرنة هتوصلك خلال نص دقيقة تقريبًا.";
+ post1({
+  action: "pushTest"
+ }).then(function(r) {
+  $("pushMsg").textContent = r && r.ok ? "التجربة اتبعتت لموبايلك." : "التجربة ما اتبعتتش" + (r && r.code ? " (" + r.code + ")" : "") + ". ابعت صورة الشاشة دي.";
+ });
 }
 
 function chatT(C) {
@@ -1835,7 +1906,7 @@ function alertBar(m, kind, tone) {
  $("newMsg").textContent = m + " · اضغط للعرض";
  $("newMsg").classList.remove("hide");
  try {
-  if (document.hidden && Notification.permission === "granted") navigator.serviceWorker.ready.then(function(g) {
+  if (document.hidden && !PUSHED && Notification.permission === "granted") navigator.serviceWorker.ready.then(function(g) {
    g.showNotification("منصة أينشتاين الخليج", {
     body: m,
     icon: "icon-ramy-192.png",
