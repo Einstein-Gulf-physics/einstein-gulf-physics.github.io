@@ -841,6 +841,7 @@ function renderUnits() {
    return m.un === u;
   });
   return [ "m", "الملازم", "m", cnt(l.length, "ملزمة واحدة", "ملزمتان", "ملازم"), function() {
+   if (l.length && noPar()) return '<div class="okb"><b>سجّل ولي الأمر أولًا، ثم ابدأ بتنزيل الملازم</b>سجّله برقم موبايل ولي الأمر الذي كتبته عند التسجيل، وليس برقمك. ستظهر الملازم بعد تسجيله مباشرة.<a class="btn" style="display:block;margin-top:10px;text-decoration:none" href="parent.html?new=1">تسجيل ولي الأمر</a></div>';
    return l.length ? '<div class="memo">' + l.map(function(x) {
     return '<button type="button" onclick="openMemo(this,' + memos.indexOf(x) + ')">' + esc(x.t) + "<small>PDF" + (x.s ? " · " + (x.s / 1048576).toFixed(1) + " ميجا" : "") + "</small></button>";
    }).join("") + "</div>" : no();
@@ -876,6 +877,11 @@ function renderUnits() {
  } ], [ "gb", "بنك الأسئلة", "b", "أسئلتك التي أخطأت فيها، وأسئلة الصف", null, VIEWDATA ? "#" : "bank.html" ]);
  renderNow();
  $("uBox").innerHTML = h + '<div class="gen">' + tiles(g, "g") + "</div>";
+}
+
+/* الملازم تظهر بعد تسجيل ولي الأمر، ولا يُشترط انتظار الموافقة عليه */
+function noPar() {
+ return !!DATA && DATA.parentAcc === "";
 }
 
 function openMemo(b, i) {
@@ -955,6 +961,7 @@ function render(r) {
   return "<li>" + (x.done ? "تم تسليم واجب «" + esc(x.title) + "» متأخرًا " + dayWord(x.days) + (d ? " (آخر موعد كان " + d + ")" : "") : "لم يتم تسليم واجب «" + esc(x.title) + "»" + (d ? "، وكان آخر موعد لتسليمه " + d : "") + " (متأخر " + dayWord(x.days) + ")") + "</li>";
  }).join("");
  $("warnBox").classList.toggle("hide", !w.length);
+ if (noPar() && !$("okHome").classList.contains("hide")) $("okHome").innerHTML = "<b>تمت الموافقة على حسابك</b>سجّل ولي الأمر أولًا، ثم ابدأ بتنزيل الملازم.";
  renderUnits();
 }
 
