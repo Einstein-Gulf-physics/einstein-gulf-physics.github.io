@@ -350,9 +350,16 @@ function supTks() {
  }
 }
 
+/* الروابط داخل رد السكرتارية تُفتح بالضغط */
+function linkify(t) {
+ return esc(t).replace(/https?:\/\/[^\s<>"']*[^\s<>"'.,،:;)]/g, function(u) {
+  return '<a href="' + u + '" target="_blank" rel="noopener" dir="ltr" style="color:#1f8a4c;text-decoration:underline;overflow-wrap:anywhere">' + u + "</a>";
+ });
+}
+
 function supCards(L) {
  return L.length ? '<div class="card" style="margin-top:12px"><h4 style="margin:0 0 4px;color:var(--navy)">رسائلك إلى سكرتارية المنصة</h4>' + L.map(function(q) {
-  return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(String(q.note).replace(SUPTAG.trim(), "").trim()) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">رد سكرتارية المنصة</span>' + (q.reply ? '<div class="rep">' + esc(q.reply) + "</div>" : '<div class="rep">تمت مراجعة رسالتك.</div>') : '<span class="badge b-wait">بانتظار الرد</span>') + "</div>";
+  return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(String(q.note).replace(SUPTAG.trim(), "").trim()) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">رد سكرتارية المنصة</span>' + (q.reply ? '<div class="rep">' + linkify(q.reply) + "</div>" : '<div class="rep">تمت مراجعة رسالتك.</div>') : '<span class="badge b-wait">بانتظار الرد</span>') + "</div>";
  }).join("") + "</div>" : "";
 }
 

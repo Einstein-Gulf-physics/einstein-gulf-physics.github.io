@@ -43,6 +43,7 @@ label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;font:inhe
 .quote{font-size:14px;color:#fbe3a6;margin-top:6px}
 .news{background:#ebf4ee;border:1.5px solid #bcd6c8}.news h3{margin:0 0 4px;color:var(--navy);font-size:17px}.n1{border-top:1px dashed #bcd6c8;padding:6px 0;white-space:pre-wrap;font-weight:700;line-height:1.7}.n1:first-of-type{border-top:0}.n1 small{display:block;color:var(--dim);font-weight:600}
 .hide{display:none}
+.qa{border-top:1px dashed var(--line);padding:10px 0;line-height:1.7}.qa .m{font-size:13px;color:var(--dim)}.qa .rep{background:#e6f5ec;border-radius:8px;padding:8px 10px;margin-top:6px;font-weight:700;white-space:pre-wrap}
 .vbtn{display:block;width:100%;margin:0 0 14px;border:2px solid var(--gold);background:#fffaf0;color:var(--navy);font:inherit;font-weight:800;font-size:16px;border-radius:8px;padding:11px;cursor:pointer}
 .mod{position:fixed;inset:0;z-index:80;background:rgba(12,32,25,.82);display:flex;align-items:center;justify-content:center;padding:14px}
 .mod.hide{display:none}
@@ -78,6 +79,7 @@ h1,h2,h3,h4,.h1,.brand .bt b,.th,header h1,.hello,.cd-g b{font-family:"El Messir
     <a href="./?sup=1&amp;who=p" style="display:block;text-align:center;margin-top:12px;color:#1f8a4c;font-weight:800">واجهتك مشكلة؟ تواصل مع سكرتارية المنصة</a>
     <a href="/faq.html" style="display:block;text-align:center;margin-top:10px;color:#1f8a4c;font-weight:800">الأسئلة الشائعة</a>
   </div>
+  <div id="supOut"></div>
   <div id="msg" class="card msg hide">لحظة…</div>
   <div id="box" class="hide"></div>
 </main>
@@ -341,6 +343,32 @@ function load() {
   $("msg").textContent = "مشكلة في الاتصال بالإنترنت، حاول مرة أخرى";
  });
 }
+
+/* الروابط داخل رد السكرتارية تُفتح بالضغط */
+function linkify(t) {
+ return esc(t).replace(/https?:\/\/[^\s<>"']*[^\s<>"'.,،:;)]/g, function(u) {
+  return '<a href="' + u + '" target="_blank" rel="noopener" dir="ltr" style="color:#1f8a4c;text-decoration:underline;overflow-wrap:anywhere">' + u + "</a>";
+ });
+}
+
+/* رد السكرتارية على رسالة أُرسلت من هذا الجهاز */
+function supLoad() {
+ var t = [];
+ try {
+  t = JSON.parse(read("eg_sup") || "[]").slice(-3);
+ } catch (e) {}
+ if (t.length) api({
+  action: "supGet",
+  tks: t
+ }).then(function(r) {
+  var L = r.ok && r.list || [];
+  if (L.length) $("supOut").innerHTML = '<div class="card"><h2>رسائلك إلى سكرتارية المنصة</h2>' + L.slice().reverse().map(function(q) {
+   return '<div class="qa"><div class="m">' + esc(q.time) + "</div><div>" + esc(String(q.note).replace("[دعم]", "").trim()) + "</div>" + (q.status === "تم الرد" ? '<span class="badge b-ok">رد سكرتارية المنصة</span><div class="rep">' + (q.reply ? linkify(q.reply) : "تمت مراجعة رسالتك.") + "</div>" : '<span class="badge b-wait">بانتظار الرد</span>') + "</div>";
+  }).join("") + "</div>";
+ });
+}
+
+supLoad();
 
 if (/[?&]new=1/.test(location.search) && !read(TK)) tab(2);
 
