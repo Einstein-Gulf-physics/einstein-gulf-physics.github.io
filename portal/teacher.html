@@ -543,7 +543,10 @@ function go(boot) {
   pendRing(r.students || []);
   if (old && boot && was === TC) return;
   /* لو الأستاذ شغال في قسم، البيانات الجديدة تتعرض أول ما ينتقل منه */
-  if (old && boot && PN && USED && !EMPTY) HOLD = r; else show(r);
+  if (old && boot && PN && USED && !EMPTY) {
+   HOLD = r;
+   freshStuds(r);
+  } else show(r);
  }).catch(function(e) {
   if (id !== GN) return;
   if (OLD) return pill(EMPTY ? "البيانات ما وصلتش · اضغط وحاول تاني" : "النت ضعيف، ودي آخر بيانات محفوظة · اضغط وحاول تاني", true);
@@ -561,15 +564,10 @@ function pendRing(L) {
  if (nk.length) ding(nk[0].charAt(0));
 }
 
-function show(r, none) {
-  HOLD = null;
-  EMPTY = !!none;
-  LASTBK = r.lastBackup || "";
-  MEMO = r.memos || [];
-  MLOG = r.mlog || {};
-  LABS = r.labs || {};
+/* بيانات الطلبة كما وصلت، مع تفاصيل كل واجب */
+function studs(r) {
   var D = IDEF = r.idef || {};
-  ALL = (r.students || []).map(function(s) {
+  return (r.students || []).map(function(s) {
    s.items = (s.items || []).map(function(x) {
     var o = {}, k, d = D[x.id] || {};
     for (k in d) o[k] = d[k];
@@ -587,6 +585,31 @@ function show(r, none) {
    });
    return s;
   });
+}
+
+/* طالب أو ولي أمر جديد يظهر في القايمة فورًا، من غير ما الأستاذ يقفل الصفحة */
+function freshStuds(r) {
+ var a = document.activeElement;
+ if (HOLD) HOLD = r;
+ if (PN === "students" && a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+  HOLD = r;
+  return;
+ }
+ tcPut(r);
+ ALL = studs(r);
+ drawPend();
+ drawNav();
+ if (PN === "students") draw();
+}
+
+function show(r, none) {
+  HOLD = null;
+  EMPTY = !!none;
+  LASTBK = r.lastBackup || "";
+  MEMO = r.memos || [];
+  MLOG = r.mlog || {};
+  LABS = r.labs || {};
+  ALL = studs(r);
   SHOWN = 30;
   QS = r.questions || [];
   SEEN = newest(QS);
@@ -1903,19 +1926,35 @@ function pendKeys(L) {
  return o;
 }
 
+var PPT = 0;
+
 function pollPend() {
- if ($("box").classList.contains("hide")) return;
- post1({
+ if ($("box").classList.contains("hide") || OLD) return;
+ PPT = Date.now();
+ var was = JSON.stringify(pendKeys(ALL)), id = GN;
+ post1(tAuth({
   action: "teacher"
- }).then(function(r) {
-  if (!r.ok) return;
+ })).then(function(r) {
+  if (!r.ok || id !== GN) return;
+  /* لو الأستاذ وافق على حد أثناء التحميل، ننتظر المرة الجاية */
+  if (JSON.stringify(pendKeys(ALL)) !== was) return;
   var now = pendKeys(r.students || []), n = Object.keys(now).filter(function(k) {
    return !PKEY[k];
   });
   PKEY = now;
+  if (JSON.stringify(now) !== was || (r.students || []).length !== ALL.length) freshStuds(r);
   if (n.length) alertBar(now[n[0]] + (n.length > 1 ? " (ومعاه " + (n.length - 1) + ")" : ""), "pend", n[0].charAt(0));
- });
+ }).catch(function() {});
 }
+
+/* أول ما يوصل إشعار أو الأستاذ يرجع للصفحة، القايمة تتحدّث على طول */
+document.addEventListener("visibilitychange", function() {
+ if (!document.hidden && POLL && Date.now() - PPT > 15000) pollPend();
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function(e) {
+ if (e.data === "eg-new" && POLL) pollPend();
+});
 
 function alertBar(m, kind, tone) {
  BAR = kind === "pend" || BAR === "pend" ? "pend" : "msg";

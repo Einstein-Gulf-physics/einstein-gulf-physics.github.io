@@ -54,6 +54,14 @@ function pushText() {
 }
 
 self.addEventListener("push", function(e) {
+ e.waitUntil(self.clients.matchAll({
+  type: "window",
+  includeUncontrolled: true
+ }).then(function(L) {
+  L.forEach(function(c) {
+   c.postMessage("eg-new");
+  });
+ }));
  e.waitUntil(pushText().then(function(L) {
   return self.registration.showNotification("منصة أينشتاين الخليج", {
    body: L ? L.slice(-4).join("\n") : "فيه جديد على المنصة",
