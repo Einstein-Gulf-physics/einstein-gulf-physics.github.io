@@ -893,11 +893,20 @@ function attStudents() {
  });
 }
 
+/* قائمة الحضور بالترتيب الأبجدي، والهمزات والتشكيل لا تؤثر على الترتيب */
+function attKey(s) {
+ return String(s.name || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/\s+/g, " ").trim();
+}
+
+function attAbc(a, b) {
+ return attKey(a).localeCompare(attKey(b), "ar");
+}
+
 var ASV;
 
 function attDraw(saved) {
  ASV = saved;
- var L = attStudents();
+ var L = attStudents().sort(attAbc);
  if (!L.length) {
   $("aSum").textContent = "لا يوجد طلبة موافق عليهم في الصف ده";
   return;
